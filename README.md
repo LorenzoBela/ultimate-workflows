@@ -1,10 +1,10 @@
-# ⚡ Ultimate Workflows: 40 AI Engineering Workflows
+# ⚡ Ultimate Workflows: 46 AI Engineering Workflows
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Workflows: 40](https://img.shields.io/badge/Workflows-40%20Total-brightgreen.svg)](./universal/)
+[![Workflows: 46](https://img.shields.io/badge/Workflows-46%20Total-brightgreen.svg)](./universal/)
 [![Compatibility](https://img.shields.io/badge/Supports-Codex%20%7C%20Cursor%20%7C%20Claude%20Code%20(CC)%20%7C%20Antigravity%20(AGY)%20%7C%20Windsurf%20%7C%20Cline%20%7C%20VS%20Code-orange.svg)](#-one-line-installers)
 
-A suite of **40 engineering workflows** crafted for autonomous AI agents, coding assistants, and pair-programming environments.
+A suite of **46 engineering workflows** crafted for autonomous AI agents, coding assistants, and pair-programming environments.
 
 Workflow instructions cover scoped execution, domain-specific decisions, evidence, failure recovery, and verification. Runnable examples have targeted checks; device, production-service, visual, and live-provider results require their own evidence.
 
@@ -22,7 +22,7 @@ Install into your current project repository. Commands replace matching workflow
 npx github:LorenzoBela/ultimate-workflows codex
 ```
 
-The command installs all 40 universal workflows and their linked resources into the current project. It creates one folder per skill, preserving the workflow's `name` and `description`:
+The command installs all 46 universal workflows and their linked resources into the current project. It creates one folder per skill, preserving the workflow's `name` and `description`:
 
 ```text
 your-project/
@@ -167,7 +167,7 @@ Includes Codex's `.agents/skills/<name>/SKILL.md` folders alongside the other ID
 - [Codex setup and usage](#codex-desktop-app-cli-and-ide-extension)
 - [What Are Ultimate Workflows?](#-what-are-ultimate-workflows)
 - [Two Editions: Universal vs. Original](#-two-editions-universal-vs-original)
-- [Complete 40-Workflow Catalog](#-complete-40-workflow-catalog)
+- [Complete 46-Workflow Catalog](#-complete-46-workflow-catalog)
   - [1. AI & Autonomous Agent Engineering](#1-ai--autonomous-agent-engineering)
   - [2. System Architecture & Technical Planning](#2-system-architecture--technical-planning)
   - [3. Fullstack & Application Engineering](#3-fullstack--application-engineering)
@@ -215,7 +215,7 @@ ultimate-workflows/
 
 ---
 
-## 📚 Complete 40-Workflow Catalog
+## 📚 Complete 46-Workflow Catalog
 
 ### 1. AI & Autonomous Agent Engineering
 
@@ -258,6 +258,12 @@ ultimate-workflows/
 | :--- | :---: | :--- |
 | **Caching Architectures** | [`ultimate-caching-workflow.md`](./universal/ultimate-caching-workflow.md) | Unique lock ownership and atomic conditional release; bounded waits and cancellation; documented stale/fallback policy and tenant key scope. |
 | **Performance Booster** | [`ultimate-performance-booster-workflow.md`](./universal/ultimate-performance-booster-workflow.md) | Reproducible production baselines, chokepoint profiling & ranking, version-accurate best-practices research, isolated fixes, and before/after proof |
+| **Observability & SLOs** | [`ultimate-observability-workflow.md`](./universal/ultimate-observability-workflow.md) | Structured JSON logging, OpenTelemetry distributed tracing, RED/USE metrics, PII redaction, and low-noise SLO alerting |
+| **Mobile Engineering** | [`ultimate-mobile-workflow.md`](./universal/ultimate-mobile-workflow.md) | Expo/React Native/Android/iOS lifecycle: offline-first sync & mutation queues, EAS builds + OTA updates, native permissions, and store release gates |
+| **Zero-Downtime Migrations** | [`ultimate-migration-workflow.md`](./universal/ultimate-migration-workflow.md) | Expand-contract DB schema evolution, checkpointed backfills, API version cutovers, and major framework/SDK upgrades with rehearsed rollbacks |
+| **Incident Response** | [`ultimate-incident-response-workflow.md`](./universal/ultimate-incident-response-workflow.md) | Live production outage triage, fast containment (rollback, flags, rate limits), forensic capture, stakeholder comms, and blameless postmortems |
+| **Cost Optimization (FinOps)** | [`ultimate-cost-optimization-workflow.md`](./universal/ultimate-cost-optimization-workflow.md) | Auditing and cutting Vercel, Supabase, cloud egress, serverless, DB compute, and LLM API token spend without regressing SLOs |
+| **Dependency Upgrades** | [`ultimate-dependency-upgrade-workflow.md`](./universal/ultimate-dependency-upgrade-workflow.md) | Safe CVE patching, changelog/codemod analysis, isolated major-version upgrades, and full build/test/lockfile verification |
 | **Data Pipelines & ETL** | [`ultimate-data-workflow.md`](./universal/ultimate-data-workflow.md) | Correct stream error forwarding, byte/record bounds, transactional checkpoints and replay. |
 | **Database Engineering** | [`ultimate-database-workflow.md`](./universal/ultimate-database-workflow.md) | Guard executing diagnostics; remove blanket scan/index heuristics; identify actual blockers; define migration compatibility and restoration evidence. |
 
@@ -405,7 +411,7 @@ python scripts/build.py
 npm test
 ```
 
-The build exports 40 bundles and SHA-256 provenance; validation checks metadata,
+The build exports 46 bundles and SHA-256 provenance; validation checks metadata,
 resource links and edition parity. Tests cover checkpoint/consensus behavior,
 corrected examples where executable, and isolated installer/update behavior.
 See [v4 verification status](docs/verification-v4.md) and the

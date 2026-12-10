@@ -57,6 +57,12 @@
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
+    "ultimate-cost-optimization-workflow": {
+      "files": {
+        "SKILL.md": "b0da44b4b9b41e284c7ba2dfe20dcd723497a21cbae7da81dfcaace3b22d3c13",
+        "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
+      }
+    },
     "ultimate-data-workflow": {
       "files": {
         "SKILL.md": "3f550c19f26e4235f08da2f07f83832930ad15415556f5245cd47574bb7eedd5",
@@ -75,6 +81,12 @@
         "resources/ultimate-quality/casebook.py": "8c591dcea0091d240885afddaf46c274dddbdadf218379c0eb00980d753dea29",
         "resources/ultimate-quality/guide.md": "4c063b561dfdc4c73d5ff2eaba93b4cf838fc36be63af3b963df7cdb0b3ac7e1",
         "resources/ultimate-research-workflow/research_state.py": "ddbff8d029719b0f3b73a0d9c026db0720f312f0679b11012f7012432daebe48",
+        "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
+      }
+    },
+    "ultimate-dependency-upgrade-workflow": {
+      "files": {
+        "SKILL.md": "9ad82c3ba1534dc41b0a61ead30fa7b26e0e44568e0ecf06822f7b7e92882b26",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
@@ -138,6 +150,12 @@
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
+    "ultimate-incident-response-workflow": {
+      "files": {
+        "SKILL.md": "558be55ad9f078f99d5e4bfdf74fa6f271facc53868aa5d3eae6d71f8dd3282c",
+        "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
+      }
+    },
     "ultimate-iot-hardware-workflow": {
       "files": {
         "SKILL.md": "67427132b5e5f26552c8e2ad59d720a3494021e07157a859d80ad0f959e45703",
@@ -147,6 +165,18 @@
     "ultimate-iot-software-workflow": {
       "files": {
         "SKILL.md": "9062c63a4c7fbb346298e24b9a96efd7591ae814ae6e813fa45833db0698097f",
+        "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
+      }
+    },
+    "ultimate-migration-workflow": {
+      "files": {
+        "SKILL.md": "2ac24727dee6913c288956514cbc03c1926199816893123f96d2db51b0273a0b",
+        "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
+      }
+    },
+    "ultimate-mobile-workflow": {
+      "files": {
+        "SKILL.md": "4e1c7b9eb4d42666afc233e016d5e0ac000bf5ba5dea356a078b46dd7d744df2",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
@@ -180,6 +210,12 @@
     "ultimate-notion-workflow": {
       "files": {
         "SKILL.md": "11d93d634c888aaefacaa75fd9f548ac4323017c2fd291e34aa9631d52e4995c",
+        "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
+      }
+    },
+    "ultimate-observability-workflow": {
+      "files": {
+        "SKILL.md": "2cd06ff8d9c9db54f1c99aa0e8c27e97fafaa54b18938a8addf2cdd49bc0c97d",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
