@@ -34,6 +34,7 @@ The authoring source is Gemini; review and verify changes before the separate gu
 - [`ultimate-multi-agent-invoker.md`](./ultimate-multi-agent-invoker.md)
 - [`ultimate-natural-english-workflow.md`](./ultimate-natural-english-workflow.md)
 - [`ultimate-notebooklm-workflow.md`](./ultimate-notebooklm-workflow.md)
+- [`ultimate-performance-booster-workflow.md`](./ultimate-performance-booster-workflow.md)
 - [`ultimate-planning-workflow.md`](./ultimate-planning-workflow.md)
 - [`ultimate-project-workflow.md`](./ultimate-project-workflow.md)
 - [`ultimate-refactoring-workflow.md`](./ultimate-refactoring-workflow.md)
