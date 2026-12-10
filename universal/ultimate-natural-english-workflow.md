@@ -1,7 +1,6 @@
 ---
 name: ultimate-natural-english-workflow
-description: >
-  Draft or rewrite natural, clear English while preserving facts, names, code, quotations and calibrated uncertainty. Use for requested prose polishing or tone adjustment.
+description: "Draft or rewrite natural, clear English while preserving facts, names, code, quotations and calibrated uncertainty. Use for requested prose polishing or tone adjustment."
 argument-hint: "[text | target-file | tone]"
 ---
 
@@ -17,6 +16,10 @@ Use for requested prose drafting, rewriting or tone adjustment. Choose audience 
 Identify intended reader, purpose, format, tone and text to revise. Preserve names, numbers, dates, units, URLs, citations, API identifiers, code, direct quotations, requirements and permission boundaries. If a factual claim looks unsupported, flag it or preserve its uncertainty; do not invent evidence while polishing.
 
 Calibrated uncertainty is substantive. “May fail under load” must not become “will fail under load” without evidence. “We plan to test” must not become “tests pass.” Keep estimates, conditions, limitations and attribution intact.
+
+## Depth
+
+Quick (default): edit the supplied text and compare claims. Full: high-consequence documents, long files or multi-audience rewrites with a reviewer.
 
 ## Editing process
 
@@ -44,19 +47,19 @@ Words such as “robust,” “facilitate” or “moreover” are not inherentl
 
 Deliver usable text in the requested format. Mention material ambiguity outside the artifact if it affects meaning. For file edits preserve unrelated content and inspect the diff; for a high-consequence document have an appropriate reviewer verify substantive meaning. No claim of human authorship or guaranteed AI-detection evasion is implied.
 
-## Deterministic UI & marketing copy gates (`hallmark`, `taste-skill`, `impeccable`)
+## UI and marketing copy checks (`design-taste-frontend`, `impeccable`)
 
-When drafting or polishing web UI copy, landing pages, product microcopy, or agent instructions, enforce these machine-checked copy invariants while preserving protected facts (`copy: verbatim` when the user requires exact wording):
+When drafting or polishing web UI copy, landing pages, product microcopy, or agent instructions, apply these checks while preserving protected facts (keep exact wording when the user requires it). Never invent a metric, testimonial, logo wall or case-study count.
 
-- **Hallmark Copy Gates ([gates.md](../hallmark/references/gates.md)):**
-  - **Gate 46a (Floor):** Never invent a metric, customer testimonial, logo wall, or case-study count.
-  - **Gate 54 & 67 (Floor):** Never use an eyebrow label above headings, and never set labels, captions, table headers, nav links, or chips (`<= 15px`) in tracked capitals or small caps; use sentence case in the body face.
-  - **Gate 63 (Floor):** Never use middle-dot-joined meta strings (`Fast · Secure · Scalable`) or decorative arrows glued to link text.
-  - **Gate 58 (Floor):** Keep screen copy density within ~80 words per screen; hero copy is one headline (`<= 7` words / `50` chars) and one sentence (`<= 12` words).
 - **Taste-Skill Copy Linter ([copy.md](../design-taste-frontend/references/copy.md), [copy-tells.md](../design-taste-frontend/references/copy-tells.md), [copy-registers.md](../design-taste-frontend/references/copy-registers.md)):**
   - Run `node "../design-taste-frontend/scripts/copy-lint.mjs" <file>` on HTML/UI files.
   - Never place captions or descriptions beneath photographs/visuals (license credits belong in one expandable footer line). Use `.example` domains and street+district-only addresses when placeholder contact details are required.
 - **UX Microcopy & Agent Instructions:** Use Impeccable's [clarify.md](../impeccable/reference/clarify.md) for actionable error messages, empty states, and control labels, and Matt Pocock's [writing-for-agents](../mattpocock-skills/references/productivity/writing-for-agents/PLAYBOOK.md) when authoring `SKILL.md` or `AGENTS.md` files.
+
+## Verify and stop
+
+- **Verify:** compare protected spans and claim strength against the original; for files inspect the diff.
+- **Stop:** ask when meaning is ambiguous, or before overwriting a file the user has not named. Done when the text is delivered in the requested format.
 
 ## Role and handoffs
 

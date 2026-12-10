@@ -9,7 +9,7 @@ import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
 QUALITY_WORKFLOWS = {f"ultimate-{name}" for name in (
-    "research-workflow", "planning-workflow", "multi-agent-invoker",
+    "research-workflow", "planning-workflow",
     "debugging-workflow", "review-workflow")}
 
 def guard(path):
@@ -49,10 +49,15 @@ def build():
     if not sources: raise ValueError("No workflow sources found")
     manifest_path=guard(ROOT / "workflow-manifest.json")
     previous=json.loads(manifest_path.read_text(encoding="utf-8")) if manifest_path.exists() else {"workflows":{}}
-    missing = set(previous["workflows"]) - {source.stem for source in sources}
+    # Retired workflows are listed in the manifest's "removed" list; installers prune them.
+    removed = sorted(set(previous.get("removed", [])))
+    missing = set(previous["workflows"]) - {source.stem for source in sources} - set(removed)
     if missing:
         raise ValueError(f"Previously published workflow sources are missing: {sorted(missing)}")
+    if revived := set(removed) & {source.stem for source in sources}:
+        raise ValueError(f"Removed workflows still have sources: {sorted(revived)}")
     manifest={"schema_version":1,"authoring_source":"Gemini workflow skills","full_research_provider_count":15,"workflows":{}}
+    if removed: manifest["removed"] = removed
     outputs={}
     for source in sources:
         data=source_bytes(source)
@@ -85,6 +90,13 @@ def build():
             if not obsolete.is_file() or hashlib.sha256(obsolete.read_bytes()).hexdigest()!=old_resources[relative]:
                 raise ValueError(f"Modified obsolete export requires reconciliation: {relative}")
             removals.append(obsolete)
+    for name in removed:
+        export = guard(universal/f"{name}.md")
+        old_hash = previous["workflows"].get(name, {}).get("files", {}).get("SKILL.md")
+        if export.exists():
+            if old_hash and hashlib.sha256(export.read_bytes()).hexdigest() != old_hash:
+                raise ValueError(f"Modified removed export requires reconciliation: {name}")
+            removals.append(export)
     outputs[manifest_path]=(json.dumps(manifest,indent=2,sort_keys=True)+"\n").encode("utf-8")
     for path in outputs:
         guard(path)

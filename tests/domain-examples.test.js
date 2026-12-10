@@ -7,11 +7,15 @@ const { pipeline } = require('node:stream/promises');
 const { spawnSync } = require('node:child_process');
 const root = path.resolve(__dirname, '../original');
 function source(name, index = 0) {
-  const text = fs.readFileSync(path.join(root, `ultimate-${name}-workflow.md`), 'utf8');
+  const skill = `ultimate-${name}-workflow`;
+  const resources = path.join(root, 'resources', skill);
+  const files = [path.join(root, `${skill}.md`), ...(fs.existsSync(resources)
+    ? fs.readdirSync(resources).filter(f => f.endsWith('.md')).sort().map(f => path.join(resources, f)) : [])];
+  const text = files.map(f => fs.readFileSync(f, 'utf8')).join(String.fromCharCode(10));
   return [...text.matchAll(/```javascript\r?\n([\s\S]*?)```/g)][index][1];
 }
 function url(src) { return `data:text/javascript;base64,${Buffer.from(src).toString('base64')}`; }
-function load(name) { return import(url(source(name, name === "automation" ? 1 : 0))); }
+function load(name) { return import(url(source(name, name === "automation" ? 2 : 0))); }
 class Loader {
   constructor(batch) { this.batch = batch; this.cache = new Map(); }
   async load(id) {

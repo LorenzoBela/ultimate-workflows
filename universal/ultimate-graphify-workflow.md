@@ -1,7 +1,7 @@
 ---
 name: ultimate-graphify-workflow
 description: >
-  Use a maintained Graphify graph for code navigation, impact analysis and architecture investigation. Verify source freshness and dynamic coverage; corroborate consequential findings with source and runtime evidence.
+  Navigate code and assess change impact with a fresh Graphify graph. With no graph or a stale one, use Grep/Glob search. Corroborate dynamic reachability with source and runtime evidence.
 argument-hint: "[symbol | call-path | graph-freshness]"
 ---
 
@@ -10,7 +10,12 @@ Apply the [shared execution and evidence contract](resources/ultimate-shared/exe
 
 # Graphify-assisted code intelligence
 
-Use a maintained graph for symbol navigation, architecture, blast radius and call-path investigation. It supplements source/runtime evidence. Graph degree alone does not authorize deletion or refactoring, and a static path is not proof of the runtime cause of a failure.
+No graph, or a stale graph (source changed since build), means use Grep/Glob search instead. Graph presence does not prove completeness: corroborate dynamic reachability (reflection, config, plugins, remote events) with source. Graph degree never alone justifies deletion or refactoring, and a static path is not proof of a runtime cause.
+
+## Depth
+
+- **Quick (default):** one symbol or call path; check freshness, query, confirm with a source search.
+- **Full:** cross-module impact or architecture review; record freshness, trace inbound/outbound edges, corroborate dynamic consumers.
 
 ## Inputs and capability verification
 
@@ -49,7 +54,15 @@ Report target definition, freshness/coverage limits, relevant callers/callees wi
 - **Code graph slicing and taint modeling (`trailofbits-security`):** When tracing security-sensitive call paths, attacker-controlled data flows, or bounded subagent context slices, combine Graphify queries with Trail of Bits' [trailmark](../trailofbits-security/plugins/trailmark/skills/trailmark/PLAYBOOK.md), [slicing-code-context](../trailofbits-security/plugins/trailmark/skills/slicing-code-context/PLAYBOOK.md), [taint-trace](../trailofbits-security/plugins/trailmark/skills/taint-trace/PLAYBOOK.md), [diagramming-code](../trailofbits-security/plugins/trailmark/skills/diagramming-code/PLAYBOOK.md), and [graph-evolution](../trailofbits-security/plugins/trailmark/skills/graph-evolution/PLAYBOOK.md).
 - **Interactive architecture output (`archify`):** Use [archify](../archify/SKILL.md) when the caller wants graph-corroborated module relationships rendered as an interactive HTML explorer.
 
-## Role and handoffs
+## Verify
+
+Check `git status` against the build time, then spot-check representative nodes/edges against current source. Run only the affected tests. Never run suites that hit live services.
+
+## Stop
+
+Ask before deleting code, regenerating shared graph files owned by others, or any push/deploy. Done when the target is resolved, freshness and coverage limits are stated, and dynamic consumers are checked.
+
+## Handoffs
 
 **Code intelligence analyst.** Own graph freshness and corroborated impact. Use [ultimate-code-cleaner](../ultimate-code-cleaner/SKILL.md) and [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
 

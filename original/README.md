@@ -1,39 +1,41 @@
 # Gemini authoring mirror
 
-38 reviewed workflow entry points with linked, packaged resources. The same mandatory 15-provider research contract applies across editions. Run `python scripts/build.py` from the repository root to regenerate portable exports and bundle hashes.
+40 reviewed workflow entry points with linked, packaged resources. Run `python scripts/build.py` from the repository root to regenerate portable exports and bundle hashes.
 
 The authoring source is Gemini; review and verify changes before the separate guarded installation sync. These instructions do not install external provider connections or specialist tools.
 
 ## Catalog
 
 - [`ultimate-agent-dev-workflow.md`](./ultimate-agent-dev-workflow.md)
-- [`ultimate-agent-workflow.md`](./ultimate-agent-workflow.md)
 - [`ultimate-api-workflow.md`](./ultimate-api-workflow.md)
 - [`ultimate-architecture-workflow.md`](./ultimate-architecture-workflow.md)
 - [`ultimate-automation-workflow.md`](./ultimate-automation-workflow.md)
 - [`ultimate-best-practices-workflow.md`](./ultimate-best-practices-workflow.md)
-- [`ultimate-brainstorm-workflow.md`](./ultimate-brainstorm-workflow.md)
 - [`ultimate-caching-workflow.md`](./ultimate-caching-workflow.md)
 - [`ultimate-code-cleaner.md`](./ultimate-code-cleaner.md)
+- [`ultimate-cost-optimization-workflow.md`](./ultimate-cost-optimization-workflow.md)
 - [`ultimate-data-workflow.md`](./ultimate-data-workflow.md)
 - [`ultimate-database-workflow.md`](./ultimate-database-workflow.md)
 - [`ultimate-debugging-workflow.md`](./ultimate-debugging-workflow.md)
+- [`ultimate-dependency-upgrade-workflow.md`](./ultimate-dependency-upgrade-workflow.md)
 - [`ultimate-deployment-workflow.md`](./ultimate-deployment-workflow.md)
-- [`ultimate-document-intelligence-workflow.md`](./ultimate-document-intelligence-workflow.md)
 - [`ultimate-document-workflow.md`](./ultimate-document-workflow.md)
 - [`ultimate-documentation-workflow.md`](./ultimate-documentation-workflow.md)
-- [`ultimate-embedded-programming-workflow.md`](./ultimate-embedded-programming-workflow.md)
 - [`ultimate-frontend-workflow.md`](./ultimate-frontend-workflow.md)
 - [`ultimate-fullstack-workflow.md`](./ultimate-fullstack-workflow.md)
 - [`ultimate-git-workflow.md`](./ultimate-git-workflow.md)
 - [`ultimate-graphify-workflow.md`](./ultimate-graphify-workflow.md)
-- [`ultimate-hardware-design-workflow.md`](./ultimate-hardware-design-workflow.md)
-- [`ultimate-iot-hardware-workflow.md`](./ultimate-iot-hardware-workflow.md)
+- [`ultimate-hardware-firmware-workflow.md`](./ultimate-hardware-firmware-workflow.md)
+- [`ultimate-incident-response-workflow.md`](./ultimate-incident-response-workflow.md)
 - [`ultimate-iot-software-workflow.md`](./ultimate-iot-software-workflow.md)
+- [`ultimate-migration-workflow.md`](./ultimate-migration-workflow.md)
+- [`ultimate-mobile-workflow.md`](./ultimate-mobile-workflow.md)
 - [`ultimate-monorepo-workflow.md`](./ultimate-monorepo-workflow.md)
-- [`ultimate-multi-agent-invoker.md`](./ultimate-multi-agent-invoker.md)
 - [`ultimate-natural-english-workflow.md`](./ultimate-natural-english-workflow.md)
 - [`ultimate-notebooklm-workflow.md`](./ultimate-notebooklm-workflow.md)
+- [`ultimate-notion-workflow.md`](./ultimate-notion-workflow.md)
+- [`ultimate-observability-workflow.md`](./ultimate-observability-workflow.md)
+- [`ultimate-performance-booster-workflow.md`](./ultimate-performance-booster-workflow.md)
 - [`ultimate-planning-workflow.md`](./ultimate-planning-workflow.md)
 - [`ultimate-project-workflow.md`](./ultimate-project-workflow.md)
 - [`ultimate-refactoring-workflow.md`](./ultimate-refactoring-workflow.md)

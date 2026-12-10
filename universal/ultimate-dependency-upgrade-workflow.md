@@ -1,6 +1,6 @@
 ---
 name: ultimate-dependency-upgrade-workflow
-description: Safely audit, triage, and execute dependency upgrades, reachable CVE security patches, and breaking major-version updates with SemVer/peer-dep checks, official changelog/codemod analysis, lockfile integrity verification, and isolated regression testing. Triggers on "upgrade dependencies", "patch cve", "update packages", "npm audit", "outdated deps", or "/ultimate-dependency-upgrade-workflow".
+description: Audit and upgrade dependencies - triage CVEs by reachability, batch minor/patch updates, move major versions one at a time with changelog and codemod checks, and verify build and tests. Use for outdated packages or npm audit.
 argument-hint: "[cve | minor | major | package-name | audit]"
 ---
 
@@ -8,54 +8,51 @@ Apply the [shared execution and evidence contract](resources/ultimate-shared/exe
 
 # Dependency upgrade workflow
 
-Upgrade intentionally: triage real CVE reachability over raw scanner noise, isolate risky major bumps from routine patches, read official changelogs before editing, and prove green builds/tests before merging.
+Upgrade on purpose: triage real CVE reachability over scanner noise, keep risky majors apart from routine updates, read official changelogs first, and prove build and tests before merging.
 
-## 1. Audit & reachability triage
+## Depth
 
-Inspect the actual manifest and lockfile (`package.json` + `bun.lock`/`package-lock.json`/`pnpm-lock.yaml`, `pyproject.toml`, `Cargo.toml`, `go.mod`):
-1. Run native audit & outdated commands:
-   - JS/TS: `npm audit` / `pnpm audit`, `npm outdated` / `bun outdated`, and `npx expo-doctor` (for Expo repos).
-   - Python: `pip-audit`, `pip list --outdated`.
-   - Rust/Go: `cargo audit`, `govulncheck ./...`.
-2. **Triage by risk & reachability (never blindly bump everything)**:
+- **Quick** (default): minor/patch batch or one CVE patch.
+- **Full**: one or more majors, framework/runtime/ORM bumps, or peer-dependency conflicts. One major per change.
+
+## 1. Audit and triage
+
+Inspect the manifest and lockfile (`package.json` + `package-lock.json`/`pnpm-lock.yaml`/`bun.lock`, `pyproject.toml`, `Cargo.toml`, `go.mod`). Run the native commands:
+- JS/TS: `npm audit` / `pnpm audit`, `npm outdated` / `bun outdated`; Expo repos also `npx expo-doctor`.
+- Python: `pip-audit`, `pip list --outdated`. Rust/Go: `cargo audit`, `govulncheck ./...`.
 
 | Bucket | Criteria | Action |
 |---|---|---|
-| **P0 — Urgent CVE** | Critical/High CVSS **AND** reachable in production runtime path (not dev/test-only) | Patch immediately in its own isolated commit/PR |
-| **P1 — Patch / Minor** | SemVer patch/minor updates, non-breaking bugfixes, or Expo SDK patch alignment | Batch cleanly, verify lockfile & tests |
-| **P2 — Major / Breaking** | Framework, runtime, ORM, or core SDK major bumps (`1.x -> 2.x`) | Upgrade **one major package per isolated commit/PR** |
-| **Defer / Document** | Unreachable transitive dev-only CVE with no upstream fix | Record reachability rationale; do not force broken overrides |
+| P0 urgent CVE | Critical/High and reachable in the production runtime path | Patch now, in its own commit/PR |
+| P1 patch/minor | Non-breaking updates | Batch (section 2) |
+| P2 major | Framework, runtime, ORM or core SDK majors | One major per commit/PR (section 3) |
+| Defer | Unreachable dev-only transitive CVE, no upstream fix | Record the reasoning; no broken overrides |
 
-## 2. Changelog, peer-dep & supply-chain checks
+## 2. Batch minor updates
 
-Before modifying versions:
-- Read official release notes, breaking changes, and migration guides via [ultimate-research-workflow](../ultimate-research-workflow/SKILL.md).
-- Check peer-dependency compatibility (especially React / Next.js / Expo SDK — always use `npx expo install --fix` in Expo projects).
-- Check for official codemods (`npx @next/codemod`, `npx jscodeshift`, etc.).
-- **Supply-chain hygiene**: Prefer well-maintained packages with verified provenance/lockfile hashes; never add unverified forks or `--force` / `--legacy-peer-deps` hacks without documenting the exact conflict.
+1. List what would change: `npx npm-check-updates --target minor`.
+2. Apply it: `npx npm-check-updates --target minor -u`, then the install command (`npm install`, `pnpm install` or `bun install`).
+3. Run typecheck, build and targeted tests. If something breaks, bisect by reverting half the batch.
+4. Review the lockfile diff for duplicate copies of core libraries (e.g. two `react`).
+In Expo repos run `npx expo install --fix` instead of picking versions by hand.
 
-## 3. Isolated execution & lockfile hygiene
+## 3. Majors, one at a time
 
-1. Apply P0 CVE patches first and verify green.
-2. For each P2 major upgrade:
-   - Update the target package + aligned peer deps.
-   - Run official codemods if available.
-   - Fix remaining type/API breaks cleanly — never silence breaking changes with `@ts-ignore`, `any`, or deleted tests.
-3. Inspect the lockfile diff: confirm no unintended duplicate major versions of core libs (e.g., two copies of `react` or `zod`) or extraneous transitive bloat.
+1. Read the official release notes and migration guide ([ultimate-research-workflow](../ultimate-research-workflow/SKILL.md)); check peer-dependency compatibility and official codemods (`npx @next/codemod`, `npx jscodeshift`, etc.).
+2. Update the package and its aligned peers; run the codemod.
+3. Fix remaining type/API breaks properly. Never hide them with `@ts-ignore`, `any` or deleted tests.
+4. Run the gate below before starting the next major.
 
-## 4. Full verification gate
+Supply-chain hygiene: prefer maintained packages with verified provenance; no unverified forks, and no `--force` or `--legacy-peer-deps` without documenting the exact conflict.
 
-Every upgrade batch must pass:
-1. **Typecheck**: `tsc --noEmit` / `mypy` / `cargo check`
-2. **Lint**: `eslint` / `expo lint` / `ruff`
-3. **Tests**: targeted tests for the changed code
-4. **Production build**: `npm run build` / `eas build` / `cargo build --release` (catches bundler/SSR/native breaks that dev mode misses)
-5. **Re-audit**: re-run `npm audit` / `pip-audit` / `govulncheck` / `expo-doctor` and report resolved CVEs plus any remaining non-reachable advisories.
+## Verify
 
-## Role and handoffs
+Every batch must pass: typecheck (`tsc --noEmit`, `mypy`, `cargo check`), lint (`eslint`, `ruff`), targeted tests for changed code, production build (`npm run build`, `cargo build --release`) and a re-audit showing resolved CVEs and remaining non-reachable advisories. Don't run suites that hit live services.
 
-**Dependency maintainer.** Own CVE triage, compatibility verification, and lockfile hygiene. Hand off multi-step framework/schema cutovers to [ultimate-migration-workflow](../ultimate-migration-workflow/SKILL.md), deep exploitability/reachability audits to [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md), and bundle-size regressions to [ultimate-performance-booster-workflow](../ultimate-performance-booster-workflow/SKILL.md).
+## Stop
 
-## Representative acceptance case
+Ask before force-resolving peer conflicts, adopting a fork, bumping a runtime or framework major without a plan, or pushing. Done when the gate passes, the lockfile diff is clean and the re-audit is reported.
 
-Patch a reachable High CVE in a production API dependency and upgrade a major framework package: land the CVE patch in commit 1 with green audit/tests, run the official codemod and fix breaking APIs for the major bump in commit 2, confirm clean lockfile diff, and pass typecheck, lint, tests, and production build.
+## Handoffs
+
+[ultimate-migration-workflow](../ultimate-migration-workflow/SKILL.md) for multi-step framework cutovers, [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md) for exploitability audits, [ultimate-performance-booster-workflow](../ultimate-performance-booster-workflow/SKILL.md) for bundle-size regressions.

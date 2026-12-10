@@ -1,17 +1,15 @@
 ---
 name: ultimate-refactoring-workflow
-description: >
-  Workflow for refactoring, debt eradication, Strangler Fig migrations,
-  Mikado dependency graphs, Characterization / Golden Master safety harnesses, and AST code simplification.
-  Triggers on "ultimate refactoring workflow", "/ultimate-refactoring-workflow", or when
-  refactoring or restructuring code.
+description: "Restructure code without changing behavior: characterization tests, incremental steps, optional strangler or Mikado plans, and rollback. Use for refactors, debt cleanup and modernization."
 argument-hint: "[target-component | refactor-goal | --strangler | --mikado | --golden-master]"
 ---
 
 Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve the user's established requirements and authorization.
 
 
-# Ultimate Refactoring and Modernization Workflow
+# Refactoring and modernization workflow
+
+**Depth.** Quick (default): local rename or extraction; check callers and run targeted tests. Full: subsystem replacement; characterization corpus, dependency plan, incremental routing and rollback gate.
 
 ## Inputs and behavioral boundary
 
@@ -43,13 +41,15 @@ Delete legacy paths after equivalence/usage evidence, client compatibility windo
 
 ## Validation, recovery and evidence
 
-Run frozen corpus, targeted contracts, failures/cancellation and relevant performance checks. Cover dynamic entrypoints/old clients. Verify unrelated edits survive failed experiments. Test mixed versions, resumed backfill and route rollback without duplicate effects/data loss.
+**Verify:** run the frozen corpus, targeted tests for changed code (never suites that hit live services), contracts, failures/cancellation and relevant performance checks. Cover dynamic entrypoints/old clients. Verify unrelated edits survive failed experiments. Test mixed versions, resumed backfill and route rollback without duplicate effects/data loss.
 
 Return structure changes, equivalence evidence, authorized differences, actual commands/results and unverified consumers. Compilation alone is not zero regressions. Don't migrate design tokens/framework or reformat unrelated files without need.
 
-## UI Golden Master harness (`sloplint --before` / `--kept`) and architectural simplification
+## UI harness and structural simplification
 
-When refactoring, restyling, or modernizing frontend interfaces or deep module boundaries:
+For code-level structural refactors, apply step 4. The sloplint harness (steps 1-3) applies to UI refactors only; skip it for backend, library or non-web code.
+
+When refactoring, restyling, or modernizing a web frontend:
 
 1. **Pre-edit DOM & Wiring Snapshot (`hallmark`):** Before modifying markup, components, or styles on an existing web UI, follow [redesign.md](../hallmark/references/redesign.md) and run:
    ```powershell
@@ -62,7 +62,14 @@ When refactoring, restyling, or modernizing frontend interfaces or deep module b
    node "../hallmark/scripts/sloplint.mjs" <target> --render --kept --json
    ```
    Assert `notRun == null` and zero unapproved `FAIL kept` findings. Any dropped link, field, handler, test hook, or script selector fails the gate (`FAIL kept`) unless explicitly authorized by the user and recorded in the CSS stamp (`/* Hallmark · dropped ... · reason */`). Inspect `.hallmark/compare.html` for side-by-side before/after verification.
-4. **Module & Dependency Simplification (`mattpocock-skills`, `addyosmani-skills`, `archify`):** For code-level structural refactors, apply [improve-codebase-architecture](../mattpocock-skills/references/engineering/improve-codebase-architecture/PLAYBOOK.md) (consolidating shallow coupled modules into deep testable interfaces), [code-simplification](../addyosmani-skills/references/code-simplification/PLAYBOOK.md), [deprecation-and-migration](../addyosmani-skills/references/deprecation-and-migration/PLAYBOOK.md), and [simplify-codebase](../archify/references/companion-skills/simplify-codebase/PLAYBOOK.md).
+
+Any refactor (step 4):
+
+4. **Module and dependency simplification:** apply [improve-codebase-architecture](../mattpocock-skills/references/engineering/improve-codebase-architecture/PLAYBOOK.md) (consolidating shallow coupled modules into deep testable interfaces), [code-simplification](../addyosmani-skills/references/code-simplification/PLAYBOOK.md), [deprecation-and-migration](../addyosmani-skills/references/deprecation-and-migration/PLAYBOOK.md), and [simplify-codebase](../archify/references/companion-skills/simplify-codebase/PLAYBOOK.md).
+
+## Stop
+
+Stop and ask before changing public behavior, removing a public API, running a data migration, or any push or deploy. Done when the baseline checks pass on the candidate, authorized differences are listed, and unverified consumers are named.
 
 ## Role and handoffs
 

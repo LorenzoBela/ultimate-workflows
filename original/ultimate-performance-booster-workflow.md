@@ -1,10 +1,10 @@
 ---
 name: ultimate-performance-booster-workflow
-description: End-to-end performance optimization workflow that establishes reproducible production baselines, profiles and ranks real chokepoints, researches version-accurate best practices across installed specialist skills and research engines, applies minimal isolated fixes, and proves statistically valid before/after gains with regression guardrails. Triggers on "performance booster", "boost performance", "optimize performance", "find chokepoints", or "/ultimate-performance-booster-workflow".
+description: "Find and fix real performance bottlenecks: measure a baseline, profile, apply one change at a time, and re-measure. Use for slow queries, endpoints, pages, screens, bundles or builds."
 argument-hint: "[target | route | query | bundle | screen | service | --budget]"
 ---
 
-Apply the [shared execution and evidence contract](../ultimate-review-workflow/resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve established authorization, correctness invariants, and existing stack choices.
+Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve established authorization, correctness invariants, and existing stack choices.
 
 # Performance booster workflow
 
@@ -12,8 +12,8 @@ Measure first, isolate proven chokepoints, research version-accurate best practi
 
 ## Choose the depth
 
-- **Focused pass** (single slow query, component re-render, endpoint, or bundle spike): capture a reproducible baseline on the target workload, profile the hot path, apply the smallest verified fix, rerun the exact baseline plus relevant tests, and report Before vs. After numbers with limits.
-- **Connected optimization campaign** (multi-layer latency, Core Web Vitals, mobile FPS/TTI, database scaling, or architectural bottlenecks): apply the [connected quality guide](../ultimate-review-workflow/resources/ultimate-quality/guide.md) with stable bottleneck/experiment IDs, version-bound baselines, explicit trade-off records, bounded repair/experiment budgets, and independent code-mode verification via [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md).
+- **Focused pass** (default; single slow query, component re-render, endpoint, or bundle spike): capture a reproducible baseline on the target workload, profile the hot path, apply the smallest verified fix, rerun the exact baseline plus relevant tests, and report Before vs. After numbers with limits. The `perf_ledger.py` gate is optional here.
+- **Connected optimization campaign** (also required whenever you claim a percentage gain; multi-layer latency, Core Web Vitals, mobile FPS/TTI, database scaling, or architectural bottlenecks): apply the [connected quality guide](../ultimate-review-workflow/resources/ultimate-quality/guide.md) with stable bottleneck/experiment IDs, version-bound baselines, explicit trade-off records, bounded repair/experiment budgets, and independent code-mode verification via [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md).
 
 ## Shared verdict, evidence and budget contract
 
@@ -29,7 +29,7 @@ Default experiment bounds: **3 optimization attempts per chokepoint** under exis
 Before editing any code:
 1. **Lock the target and primary metric**: name the exact route, screen, query, job, or build step and its concrete budget (e.g., p50/p95/p99 latency, FPS/frame-time distribution, LCP/INP/CLS/TTI, JS/CSS gzipped bundle bytes, RSS/heap retained bytes, SQL execution time + buffer hits, throughput req/s).
 2. **Record environment fingerprint**: OS, CPU/device class, runtime/framework/DB versions, build mode (`production` / release build unless explicitly optimizing dev/CI speed), dataset scale, and warm vs. cold cache state.
-3. **Capture a repeatable baseline**: run a deterministic benchmark or profiler command with **>= 3 warmup runs** and **>= 10 measured iterations** (report `p50`/`p95`/`p99` + `stddev`, never a single lucky run). Use [perf_ledger.py](resources/ultimate-performance-booster-workflow/perf_ledger.py) (`bench` and `compare`) to record JSON baselines and auto-check gains against the **>= 5% and > 1σ noise-floor** threshold. If no harness exists, write the smallest reusable benchmark script outside production code paths.
+3. **Capture a repeatable baseline**: run a deterministic benchmark or profiler command with **>= 3 warmup runs** and **>= 10 measured iterations** (report `p50`/`p95`/`p99` + `stddev`, never a single lucky run). Use [perf_ledger.py](resources/ultimate-performance-booster-workflow/perf_ledger.py) (`bench` and `compare`) to record JSON baselines and check gains against the **>= 5% and > 1σ noise-floor** threshold. It is required only for claimed % gains or multi-step campaigns; for a small fix, a before/after timing from any repeatable command is enough. If no harness exists, write the smallest reusable benchmark script outside production code paths.
 
 ## 2. Profile and rank chokepoints
 
@@ -51,7 +51,7 @@ Ground every optimization in the exact installed stack and version — never rel
 
 1. **Built-in playbook & installed specialist skills (consult first):**
    - **Core Best-Practices Playbook:** [best-practices-playbook.md](resources/ultimate-performance-booster-workflow/best-practices-playbook.md) — concrete high-leverage patterns for Web/Next.js, React Native/Expo, Backend/API, Postgres/Supabase (including RLS `initPlan`), Caching, and Build/CI.
-   - **React / Next.js:** [vercel-react-best-practices](../react-best-practices/SKILL.md), [next-best-practices](../next-best-practices/SKILL.md), [cdn-caching](../../plugins/vercel-plugin/skills/cdn-caching/SKILL.md), [runtime-cache](../../plugins/vercel-plugin/skills/runtime-cache/SKILL.md), and a write subagent for Vercel/Core Web Vitals/edge/bundle work.
+   - **React / Next.js:** [vercel-react-best-practices](../react-best-practices/SKILL.md), [next-best-practices](../next-best-practices/SKILL.md), [cdn-caching](../vercel-cdn-caching/SKILL.md), [runtime-cache](../vercel-runtime-cache/SKILL.md), and a write subagent for Vercel/Core Web Vitals/edge/bundle work.
    - **React Native / Expo / Android:** [react-native-best-practices](../react-native-best-practices/SKILL.md), [vercel-react-native-skills](../react-native-skills/SKILL.md), [android-native-dev](../android-native-dev/SKILL.md).
    - **Postgres / Supabase / Data:** [supabase-postgres-best-practices](../postgres-best-practices/SKILL.md), [ultimate-database-workflow](../ultimate-database-workflow/SKILL.md), [ultimate-caching-workflow](../ultimate-caching-workflow/SKILL.md).
    - **UI Motion & General Engineering:** [animation-performance](../emil-design-eng/references/animation-performance/PLAYBOOK.md), [performance-optimization](../addyosmani-skills/references/performance-optimization/PLAYBOOK.md).
@@ -93,6 +93,10 @@ Lock in durable wins without adding bloat:
 - Add or tighten measurable budgets where the repo supports them (bundle-size check, Lighthouse/Web Vitals budget, query-plan regression test, or benchmark script).
 - Document non-obvious invariants (e.g., composite index ordering, cache invalidation triggers, memoization boundaries) concisely near the code.
 - List remaining ranked chokepoints and unverified limits (e.g., production traffic shape, low-end device testing) for the next pass.
+
+## Stop
+
+Stop and ask before schema changes, new infrastructure, a new dependency, spend, or any push or deploy. Done when the target metric is re-measured on the same workload, tests pass (targeted to the changed code; never suites that hit live services), and losing changes are reverted.
 
 ## Role and handoffs
 

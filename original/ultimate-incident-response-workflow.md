@@ -1,6 +1,6 @@
 ---
 name: ultimate-incident-response-workflow
-description: Manage live production incidents using SRE Incident Command System (ICS), severity SLAs, safe containment decision trees (rollback, feature flags, traffic shedding, failover), forensic evidence preservation, structured stakeholder comms, and blameless postmortems. Triggers on "incident", "prod down", "outage", "sev1", "postmortem", or "/ultimate-incident-response-workflow".
+description: Handle a live production incident - triage severity, contain with the fastest reversible step, preserve evidence, communicate status and write a blameless postmortem. Solo-developer checklist first. Use for outages and prod errors.
 argument-hint: "[sev1 | outage | mitigation | postmortem]"
 ---
 
@@ -8,66 +8,69 @@ Apply the [shared execution and evidence contract](resources/ultimate-shared/exe
 
 # Incident response workflow
 
-Restore service first, preserve forensic evidence before restarting failing state, communicate on a fixed cadence, and fix systemic causes afterward without blame.
+Restore service first, save evidence before restarting failing state, communicate on a fixed cadence, and fix systemic causes afterward without blame.
 
-## 1. Triage, severity matrix & command roles
+## Depth
 
-Classify immediately using observed user impact — never guess severity from internal alarm noise:
+- **Quick** (default): solo-developer checklist.
+- **Full**: several responders or SEV-1/2. Add the severity table and team roles (both optional).
 
-| Severity | Definition | Response SLA | Comms Cadence | Postmortem |
+## 1. Solo-developer checklist
+
+1. **Confirm impact**: what is broken, for whom, since when (UTC). Check the status page of your host and database provider first.
+2. **Note the evidence** (2 minutes): current deploy SHA, last deploy/config/migration time, a failing request ID and error text, host logs, `pg_stat_activity` if the database is involved. Redact secrets and PII.
+3. **Contain** with the fastest reversible step (section 3).
+4. **Verify**: error rate, latency and queue depth back to normal for a full monitoring window before calling it fixed.
+5. **Tell users**: one short status line now, one when resolved.
+6. **Write it down**: 5-10 lines (timeline, cause, fix, one follow-up). Expand to the full postmortem for SEV-1/2.
+
+## 2. Severity (use observed user impact, not alarm noise)
+
+| Severity | Definition | Respond | Updates | Postmortem |
 |---|---|---|---|---|
-| **SEV-1** | Total outage, data loss/corruption, payment failure, or active security breach | Immediate (< 5m) | Every 15m | Mandatory (< 48h) |
-| **SEV-2** | Major feature degraded or elevated 5xx impacting many users, no clean workaround | < 15m | Every 30m | Mandatory (< 72h) |
-| **SEV-3** | Localized degradation, non-critical job failure, or viable workaround | Next business window | On state change | Optional |
-| **SEV-4** | Cosmetic/minor issue, zero SLO impact | Standard backlog | None | None |
+| SEV-1 | Total outage, data loss, payment failure, active breach | immediately | every 15m | required |
+| SEV-2 | Major feature degraded, many users, no workaround | < 15m | every 30m | required |
+| SEV-3 | Localized or workaround exists | next business window | on change | optional |
+| SEV-4 | Cosmetic, no SLO impact | backlog | none | none |
 
-**Incident Command Roles (scale to team size):**
-- **Incident Commander (IC)**: Owns decisions, severity, and mitigation approval.
-- **Operations Lead**: Executes diagnostics and approved mitigations.
-- **Comms / Scribe**: Posts time-boxed status updates and records exact UTC timeline + action receipts.
+## 3. Containment (fastest reversible first)
 
-## 2. Containment decision tree (restore service first)
+1. Recent deploy or config change: roll back (check DB schema is backward-compatible first).
+2. One feature or endpoint failing: flip a feature flag or kill switch.
+3. Traffic spike or saturated dependency: rate limit, circuit breaker or load shedding.
+4. One region, node or pool unhealthy: fail over, drain or add capacity.
+5. Leaked credentials or breach: revoke and rotate, isolate, hand off to [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md).
 
-Prefer the fastest **reversible** mitigation over speculative live code patches:
+Make production changes only within existing authorization; otherwise prepare the exact verified command and rollback target for the owner.
 
-1. **Recent deploy / config change?** -> **Rollback** deployment/config immediately (verify DB schema backward-compatibility before rolling back app code).
-2. **Isolated feature or endpoint failing?** -> Flip **feature flag / kill switch** to disable the failing path.
-3. **Traffic spike, bot flood, or downstream saturation?** -> Apply **rate limiting, WAF rule, circuit breaker, or load shedding** to protect core checkout/auth/DB paths.
-4. **Single region, node, or pool unhealthy?** -> **Failover / drain / scale up** healthy capacity.
-5. **Active security breach or leaked credentials?** -> **Revoke/rotate compromised credentials**, isolate affected hosts/tokens, and hand off to [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md).
+## 4. Evidence before wiping state
 
-**Authorization floor**: Execute production state changes only within established authorization; otherwise prepare the exact, verified command/rollback target and hand it to the incident owner.
+Before restarting containers, flushing queues or rotating nodes, capture UTC timestamps (start, detection, mitigation), deploy SHAs, config/migration IDs, sample failing trace/request IDs, stack traces, lock/connection snapshots and relevant metrics. Scrub secrets and PII before pasting anywhere.
 
-## 3. Forensic evidence preservation (before wiping state)
+## 5. Status updates
 
-Before restarting crashed containers, flushing queues, or rotating nodes, capture:
-- Exact UTC start/detection/mitigation timestamps, active deployment git SHAs, and recent config/migration IDs.
-- Sampled failing `trace_id` / `request_id` values, error stack traces, DB lock/connection snapshots (`pg_stat_activity`), and relevant metric screenshots.
-- **Redaction rule**: Scrub all secrets, tokens, and PII before pasting evidence into incident channels or postmortems.
+Status: `Investigating` | `Identified` | `Mitigated` | `Resolved`. Impact in plain words. What is being done now. Next update time.
 
-## 4. Structured stakeholder communication
+## 6. Postmortem (blameless)
 
-Use concise, predictable updates:
-- **Status**: `Investigating` | `Identified` | `Mitigated` | `Resolved`
-- **Impact**: Plain-English summary of who/what is affected (no internal jargon)
-- **Action**: What is being done right now
-- **Next Update**: Exact UTC/local timestamp
+Summary and impact; UTC timeline (trigger, detection, mitigation, resolution); root cause and contributing factors; what worked and what didn't; action items with owner, priority and a verifiable check (new alert, regression test, lock guard). Hand root-cause fixes to [ultimate-debugging-workflow](../ultimate-debugging-workflow/SKILL.md).
 
-## 5. Recovery verification & blameless postmortem
+## Optional: team roles (SEV-1/2 with several people)
 
-1. Confirm error rate, p95 latency, and queue depth have returned to baseline for at least one full monitoring window before declaring `Resolved`.
-2. Hand off permanent root-cause diagnosis and regression tests to [ultimate-debugging-workflow](../ultimate-debugging-workflow/SKILL.md).
-3. Author a **blameless postmortem** (focus on system/process gaps, never human blame):
-   - **Summary & Impact** (duration, affected users/requests, SLO budget consumed)
-   - **UTC Timeline** (trigger -> detection -> mitigation -> resolution)
-   - **Root Cause & Contributing Factors** (why did it happen, why wasn't it caught earlier?)
-   - **What Worked / What Didn't**
-   - **Concrete Action Items** (owner, priority, and verifiable acceptance check — e.g., new alert, migration lock guard, regression test)
+| Role | Owns |
+|---|---|
+| Incident Commander | severity, decisions, mitigation approval |
+| Operations lead | diagnostics and approved mitigations |
+| Comms / scribe | status updates, UTC timeline, action log |
 
-## Role and handoffs
+## Verify
 
-**Incident commander / responder.** Own triage, containment, comms, and postmortem quality. Hand off permanent code fixes to [ultimate-debugging-workflow](../ultimate-debugging-workflow/SKILL.md), missing alerts/traces to [ultimate-observability-workflow](../ultimate-observability-workflow/SKILL.md), and security breaches to [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md).
+Recovery is confirmed from actual metrics (error rate, p95 latency, queue depth at baseline for one window), not from a deploy finishing.
 
-## Representative acceptance case
+## Stop
 
-Respond to a post-deploy SEV-2 5xx spike: capture failing trace IDs and active deploy SHA, confirm schema backward-compatibility, execute rollback, verify error rate returns to baseline for 15 minutes, and deliver a redacted UTC timeline + blameless postmortem with owned preventive action items.
+Ask before rollback, data restore, credential rotation, failover or deleting anything unless already authorized. Done when metrics are at baseline for a full window, users are told and the follow-up items are written.
+
+## Handoffs
+
+[ultimate-debugging-workflow](../ultimate-debugging-workflow/SKILL.md) for permanent fixes, [ultimate-observability-workflow](../ultimate-observability-workflow/SKILL.md) for missing alerts/traces, [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md) for breaches.

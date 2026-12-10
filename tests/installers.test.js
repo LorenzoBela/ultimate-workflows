@@ -35,7 +35,7 @@ test('Codex installs complete bundles and updates only owned files', t => {
   }
   assert.equal(fs.readFileSync(notes, 'utf8'), 'retain user notes');
   assert.ok(fs.existsSync(path.join(cwd, '.agents/skills/ultimate-research-workflow/resources/ultimate-research-workflow/research_state.py')));
-  for (const name of ['research-workflow', 'planning-workflow', 'multi-agent-invoker', 'debugging-workflow', 'review-workflow']) {
+  for (const name of ['research-workflow', 'planning-workflow', 'debugging-workflow', 'review-workflow']) {
     const dir = path.join(cwd, '.agents/skills', 'ultimate-' + name, 'resources');
     assert.ok(fs.existsSync(path.join(dir, 'ultimate-quality/casebook.py')));
     assert.ok(fs.existsSync(path.join(dir, 'ultimate-quality/guide.md')));
@@ -60,7 +60,7 @@ test('all-target install retains resource links and uses discoverable Claude bun
   for (const [folder, extension] of [['.agent/workflows', 'md'], ['.cursor/rules', 'mdc']]) {
     const dir = path.join(cwd, folder);
     const map = fs.readFileSync(path.join(dir, roleMap), 'utf8');
-    const peer = 'ultimate-multi-agent-invoker.' + extension;
+    const peer = 'ultimate-review-workflow.' + extension;
     assert.ok(map.includes('](../../' + peer + ')'));
     assert.ok(fs.existsSync(path.join(dir, peer)));
     const project = fs.readFileSync(path.join(dir, 'ultimate-project-workflow.' + extension), 'utf8');
@@ -69,8 +69,8 @@ test('all-target install retains resource links and uses discoverable Claude bun
   for (const file of ['.windsurfrules', '.clinerules', '.github/copilot-instructions.md']) {
     const combined = fs.readFileSync(path.join(cwd, file), 'utf8');
     assert.equal((combined.match(/<!-- Workflow:/g) || []).length, expected.length);
-    assert.ok(combined.includes('](#ultimate-multi-agent-invoker)'));
-    assert.ok(combined.includes('<a id="ultimate-multi-agent-invoker"></a>'));
+    assert.ok(combined.includes('](#ultimate-review-workflow)'));
+    assert.ok(combined.includes('<a id="ultimate-review-workflow"></a>'));
     assert.ok(fs.existsSync(path.join(cwd, path.dirname(file), 'resources/ultimate-shared/execution-contract.md')));
   }
 });

@@ -1,6 +1,6 @@
 ---
 name: ultimate-debugging-workflow
-description: Diagnose reproducible defects, regressions and intermittent incidents using scoped hypotheses, reproduction evidence, safe experiments and verified fixes. Supports production mitigation within existing authorization and optional fault localization, bisection, mutation analysis and parallel investigation.
+description: "Diagnose bugs, regressions and intermittent failures: reproduce, form hypotheses, run safe experiments, make the smallest fix and verify it. Use for an observed error, hang, leak or incident."
 argument-hint: "[symptom | error | regression-range | incident]"
 ---
 
@@ -8,13 +8,15 @@ Apply the [shared execution and evidence contract](resources/ultimate-shared/exe
 
 # Debugging workflow
 
-## Choose the depth
+## Depth
 
-For a routine fix, reproduce the symptom on baseline, isolate the cause, make the smallest repair, and rerun the failing case plus relevant neighboring behavior. Record the cause, actual results and any unrun check. If baseline reproduction is unavailable, distinguish the evidence that remains from a verified before/after result.
+Quick (default for small, reversible fixes): reproduce the symptom on baseline, isolate the cause, make the smallest repair, and rerun the failing case plus relevant neighboring behavior. Record the cause, actual results and any unrun check. If baseline reproduction is unavailable, distinguish the evidence that remains from a verified before/after result.
 
-Use the connected repair procedure below for consequential changes or when the work already follows the [connected quality guide](resources/ultimate-quality/guide.md). It adds evidence IDs, design feedback and independent closure. Local triage, bisection and verification apply at either depth.
+Full: use the optional connected ledger below only for multi-session work, production incidents, or work already following the [connected quality guide](resources/ultimate-quality/guide.md). Triage, bisection and verification apply at either depth.
 
-## Connected routine only: hypothesis ledger, design feedback and independent closure
+## Optional connected ledger (multi-session or production incidents only)
+
+Skip this section for ordinary single-session fixes.
 
 Assign stable hypothesis and experiment IDs. Keep competing explanations, their predicted observations and a check that could refute each. Select the safest bounded experiment that distinguishes causes rather than simply retesting the leading guess. Retain unsuccessful attempts, counterevidence and nondeterministic trial conditions/results. Missing required target/infrastructure is blocked, not a fabricated reproduction or repeated repair.
 
@@ -108,6 +110,10 @@ Complement the connected hypothesis ledger and `git bisect` template above with 
 - **Structured Regression Hunting (`trailofbits-security`):** For complex history bisection and regression adjudication, apply [regression-hunt](../trailofbits-security/plugins/regression-hunt/skills/regression-hunt/PLAYBOOK.md) ([prepare-regression](../trailofbits-security/plugins/regression-hunt/skills/prepare-regression/PLAYBOOK.md), [hunt-regressions](../trailofbits-security/plugins/regression-hunt/skills/hunt-regressions/PLAYBOOK.md), [reproduce-regression](../trailofbits-security/plugins/regression-hunt/skills/reproduce-regression/PLAYBOOK.md), [replay-regression](../trailofbits-security/plugins/regression-hunt/skills/replay-regression/PLAYBOOK.md), [adjudicate-regression](../trailofbits-security/plugins/regression-hunt/skills/adjudicate-regression/PLAYBOOK.md)).
 - **Binary/DWARF Crash & Stack Triage:** Use [dwarf-expert](../trailofbits-security/plugins/dwarf-expert/skills/dwarf-expert/PLAYBOOK.md) when diagnosing native/firmware stack dumps, inlined frames, or ABI mismatches.
 - **Root-Cause & Recovery Playbooks (`mattpocock-skills` & `addyosmani-skills`):** Apply [diagnosing-bugs](../mattpocock-skills/references/engineering/diagnosing-bugs/PLAYBOOK.md) and [debugging-and-error-recovery](../addyosmani-skills/references/debugging-and-error-recovery/PLAYBOOK.md).
+
+## Stop
+
+Stop and ask before any push, deploy, rollback, schema/data change, deletion or spend not already authorized. Done when the symptom reproduction passes after the fix, neighbors still pass, and unrun checks are listed.
 
 ## Role and handoffs
 

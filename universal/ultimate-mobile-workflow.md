@@ -1,12 +1,14 @@
 ---
 name: ultimate-mobile-workflow
-description: End-to-end mobile engineering workflow for Expo, React Native, Android, and iOS covering Continuous Native Generation (CNG), offline-first SQLite/mutation-queue sync, 60/120fps UI/gesture performance, native permissions, deep linking, push notifications, EAS builds, safe OTA updates, and store release gates. Triggers on "mobile workflow", "expo release", "offline sync", "eas build", "mobile app", or "/ultimate-mobile-workflow".
+description: "Build or change mobile app features: SDK compatibility, offline sync, permissions, deep links, performance and release checks. Use only in a repo with an Expo, React Native, Android or iOS project."
 argument-hint: "[screen | offline-sync | eas-build | ota | release]"
 ---
 
 Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve established authorization, user privacy, and Apple App Store / Google Play policies.
 
 # Mobile engineering workflow
+
+**Stop first if there is no Expo/React Native (or native Android/iOS) project in the repo.** Look for `app.json` / `app.config.*`, `package.json` with `react-native` or `expo`, `android/`, `ios/`, `build.gradle` or `*.xcodeproj`. If none exists, say so and do not continue.
 
 Build resilient, offline-capable, 60/120fps mobile applications with reproducible native builds, safe OTA updates, and zero-surprise store releases.
 
@@ -19,7 +21,7 @@ Build resilient, offline-capable, 60/120fps mobile applications with reproducibl
 
 Before writing any Expo or React Native code:
 1. Read exact `expo`, `react-native`, and native module versions from `package.json` and `app.json` / `app.config.*`.
-2. **Never trust stale training data for Expo APIs**: verify breaking changes against the exact installed SDK docs (`https://docs.expo.dev/versions/v<major>.0.0/`).
+2. **Never trust stale training data for SDK APIs**: get docs through context7 for the installed version: call `resolve-library-id` for the library (e.g. `expo`, `react-native`), then `get-library-docs` with the resolved ID and the topic. Match the docs to the version read in step 1; fall back to the official docs for that version if context7 lacks it.
 3. **Continuous Native Generation (CNG)**: If `ios/` and `android/` are generated (not committed), never edit them by hand — configure all native behavior via `app.json` / `app.config.*` and config plugins.
 4. **Package installation rule**: Always use `npx expo install <pkg>` (or `bunx expo install`) instead of bare `npm`/`bun add` so native versions match the SDK. Run `npx expo-doctor` before and after dependency changes.
 
@@ -63,6 +65,10 @@ For mobile/field apps operating on intermittent or zero connectivity:
   2. `npx expo lint` (zero lint errors)
   3. `npx expo-doctor` (zero config/version conflicts)
   4. Real-device smoke test: cold start, airplane-mode toggle, offline queue sync, background/foreground resume, permission denial path.
+
+## Stop
+
+Stop and ask before a store submission, `eas update` publish, production build, signing or credential change, or any push or deploy. Done when the depth-appropriate checks pass, device checks are run or listed as unrun, and OTA versus binary impact is stated. Run targeted tests for the changed code only; never suites that hit live backends.
 
 ## Role and handoffs
 

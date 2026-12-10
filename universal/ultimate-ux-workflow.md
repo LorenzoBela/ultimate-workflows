@@ -1,6 +1,6 @@
 ---
 name: ultimate-ux-workflow
-description: Audit or implement usable, accessible user flows with platform-aware interaction, clear feedback, state preservation, measured performance and honest automated/manual verification. Preserve existing brand and distinguish standards from design heuristics.
+description: "Audit or implement usable, accessible user flows: task flow, feedback, state preservation, keyboard and screen-reader support, with automated and manual checks. Use for UX reviews and accessibility work."
 argument-hint: "[flow | component | accessibility | usability-audit]"
 ---
 
@@ -9,6 +9,8 @@ Apply the [shared execution and evidence contract](resources/ultimate-shared/exe
 # UX and accessibility workflow
 
 Use for requested interaction/flow improvements, usability audits or accessibility work. Inputs: actual user task, audience/platform, current interface/brand, accessibility target, device/browser matrix and authorized implementation scope. An audit is read-only unless changes are authorized. Do not replace an existing design system or force a new component/list/animation library merely to follow this workflow.
+
+**Depth.** Quick (default): one component or flow, check it against sections 2-3 and run its automated scan. Full: multi-flow audit or release-gating work, all sections plus manual assistive-technology passes.
 
 ## 1. Understand the task and information architecture
 
@@ -72,7 +74,7 @@ Forms need useful labels/autocomplete/input types, understandable constraints an
 
 ## 6. Verify automated and manual scope
 
-Use actual installed scanner versions and supported rule tags. Illustrative Playwright/axe check below covers only configured machine-testable rules:
+Run targeted checks only; never run suites that hit live services. Use actual installed scanner versions and supported rule tags. Illustrative Playwright/axe check below covers only configured machine-testable rules:
 
 ```typescript
 import { test, expect } from '@playwright/test';
@@ -98,9 +100,9 @@ Record manual keyboard/assistive-technology name-role-state testing, screen-read
 
 For implemented changes, run representative user journeys across the agreed viewport/device matrix and inspect screenshots where visual layout matters. Include disabled/pending/loading/error/empty states when they actually apply; not every component needs seven fabricated states. Cross-check actual content, localization, high contrast and permissions where relevant.
 
-## Completion and recovery
+## Stop and completion
 
-Report observed usability/accessibility defects with location, concrete user scenario and effect; distinguish normative violations from measured performance findings and optional design suggestions. Provide changed flows, checks actually run, manual/unavailable limits and unresolved recovery behavior. Preserve existing user work and useful design artifacts. Research into standards or unfamiliar platform contracts uses applicable primary sources to resolve version conflicts.
+Report observed usability/accessibility defects with location, concrete user scenario and effect; distinguish normative violations from measured performance findings and optional design suggestions. Provide changed flows, checks actually run, manual/unavailable limits and unresolved recovery behavior. Preserve existing user work and useful design artifacts. Stop and ask before changing brand, copy tone, information architecture or a design system, and before any push or deploy. Research into standards or unfamiliar platform contracts uses applicable primary sources to resolve version conflicts.
 
 ## Integrated UX critique, state coverage and accessibility playbooks
 
@@ -110,9 +112,9 @@ Complement WCAG 2.2 AA and Playwright/axe checks with these installed UX and int
   - Pre-code UX planning & onboarding: [shape.md](../impeccable/reference/shape.md) and [onboard.md](../impeccable/reference/onboard.md).
   - Heuristic UX scoring & technical quality audit: [critique.md](../impeccable/reference/critique.md) ([critique-rubric.md](../impeccable/reference/critique-rubric.md)) and [audit.md](../impeccable/reference/audit.md) (or [audit.native.md](../impeccable/reference/audit.native.md) on iOS/Android).
   - Production hardening, responsive adaptation & UX copy: [harden.md](../impeccable/reference/harden.md) (i18n, text expansion, overflow, error/offline recovery), [adapt.md](../impeccable/reference/adapt.md), and [clarify.md](../impeccable/reference/clarify.md).
-- **Hallmark 8-State Controls & Multi-Viewport Linting ([hallmark](../hallmark/SKILL.md)):**
+- **Web UI only ([hallmark](../hallmark/SKILL.md)):** skip for native/mobile work.
   - Apply [interaction-and-states.md](../hallmark/references/interaction-and-states.md) and [patterns.md](../hallmark/references/patterns.md) so interactive controls define default, hover, focus-visible, active, disabled, loading, error, and success states where applicable.
-  - Run `node "../hallmark/scripts/sloplint.mjs" <target> --render --json` across 8 widths (`320px`–`1920px`) to catch contrast drops, missing `:focus-visible`, and horizontal overflow.
+  - Run `node "../hallmark/scripts/sloplint.mjs" <target> --render --json` across 8 widths (`320px`-`1920px`) to catch contrast drops, missing `:focus-visible`, and horizontal overflow.
 - **Interaction Physics, Stress Testing & Accessibility Engineering ([emil-design-eng](../emil-design-eng/SKILL.md) & [addyosmani-skills](../addyosmani-skills/SKILL.md)):**
   - Use [break-ui](../emil-design-eng/references/break-ui/PLAYBOOK.md) to stress-test interactive states, [apple-design](../emil-design-eng/references/apple-design/PLAYBOOK.md) and [mobile-native](../emil-design-eng/references/mobile-native/PLAYBOOK.md) for touch/sheet ergonomics, [review-animations](../emil-design-eng/references/review-animations/PLAYBOOK.md) for motion restraint, and [accessibility-engineering](../addyosmani-skills/references/accessibility-engineering/PLAYBOOK.md) for semantic/keyboard verification.
 

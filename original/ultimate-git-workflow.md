@@ -1,17 +1,19 @@
 ---
 name: ultimate-git-workflow
-description: >
-  Workflow for version control, stacked diffs (Meta standard),
-  conventional commits (Caveman Commit), interactive rebase sanitization, and pre-release branch protection.
-  Triggers on "ultimate git workflow", "/ultimate-git-workflow", or when staging,
-  committing, or pushing changes.
+description: "Safe version control: inspect state, stage reviewed changes, write conventional commits, resolve conflicts and prepare pushes without losing user work. Commit or push only when asked."
 argument-hint: "[commit-message | branch-name | --stacked | --rebase | --push]"
 ---
 
 Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve the user's established requirements and authorization.
 
 
-# Ultimate Git and Release Workflow
+# Git workflow
+
+**Never commit or push unless the user asks.** If on the default branch (master/main), create a branch first.
+
+## Depth
+
+Quick (default): inspect status and diff, stage explicit paths, and commit only if asked. Full: history rewrites, conflict resolution, release or tagging.
 
 ## Inputs and preservation baseline
 
@@ -38,6 +40,11 @@ Authorized private rebases may require lease-protected push; plain force is not 
 Check target remote/branch, final diff and tests before authorized push/PR creation. Use established branch prefix/template. Describe behavior, evidence and limitations. A read-only review does not authorize push.
 
 Release/tag/publication needs authorized scope and compatible data/recovery plan. Record commit/tag/artifact identity. Git revert changes code history; it cannot undo database writes, publication or external effects.
+
+## Verify and stop
+
+- **Verify:** targeted checks for the changed stack; `git diff --cached` before any commit.
+- **Stop:** ask before commit, push, force-push, tag, history rewrite, branch deletion or discarding changes. Done when the requested git operation is observed in actual command output.
 
 ## Completion evidence
 

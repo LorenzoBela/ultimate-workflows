@@ -1,10 +1,19 @@
 ---
 name: ultimate-security-audit-workflow
-description: "Audit authorized repositories and environments for reachable vulnerabilities, dependency exposure, secrets and control evidence gaps. Verify findings with scoped evidence and safe reproduction."
+description: "Scope and report security audits of authorized repos and environments (reachable vulnerabilities, dependency exposure, secrets, control gaps). Routes deep review to the security-audit and trailofbits-security skills."
 argument-hint: "[cve-scan | compliance-check | sast-audit | --owasp | --supply-chain]"
 ---
 
+Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve the user's established requirements and authorization.
+
 # Security audit
+
+This skill is the router, scope and report. Deep bug-hunting is done by the sibling [security-audit](../security-audit/SKILL.md) and [trailofbits-security](../trailofbits-security/SKILL.md) skills (see the pipeline below). Hardening work belongs to [ultimate-security-workflow](../ultimate-security-workflow/SKILL.md).
+
+## Depth
+
+- **Quick (default):** one finding, one diff or one advisory. Read-only, load only the matching companion or playbook, no audit directories.
+- **Full:** only when the user asks for a full/comprehensive audit, pen-test or report artifacts. Run the six-phase pipeline below.
 
 Record scope, deployed versions, trust boundaries, accounts, exclusions and permitted probe types. Start with read-only review. Use existing tools and applicable standard versions. Keep secrets out of logs and retain redacted scanner evidence.
 
@@ -53,7 +62,15 @@ This workflow integrates **Cloudflare's 6-Phase Security Audit Harness** ([secur
 5. **Phase 5 — Independent Record Verification:** Fresh `research` subagents verify every line citation and claim in `findings.json`, re-running `validate-findings.cjs` and `validate-coverage-ledger.cjs` after any update.
 6. **Phase 6 — Target-Neutral Reporting:** Generate `REPORT.md`, `FINDINGS-DETAIL.md`, and `NEEDS-VALIDATION.md` from the validated JSON records.
 
-## Role and handoffs
+## Verify
+
+Run `validate-coverage-ledger.cjs` and `validate-findings.cjs` (commands above) after each update. Re-check every cited line against the current tree. Reproduce only against disposable authorized targets. Never run target code or scanners that call live services.
+
+## Stop
+
+Ask before: active probes against shared or production systems, rotating credentials, rewriting history, or any push/deploy/spend. Done when every finding is `confirmed`, `needs_validation` or `rejected` with evidence, validators pass, and the report is written.
+
+## Handoffs
 
 **Security assurance auditor.** Own reachability, control evidence, and audit scope. Use [ultimate-security-workflow](../ultimate-security-workflow/SKILL.md) and [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
 

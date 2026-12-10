@@ -1,9 +1,9 @@
 # v4 fixture evaluation
 
-This directory holds **70 simulated local fixtures**: 12 each for research,
-planning, invoker, debugging and review (four normal, four failure/recovery,
+This directory holds **58 simulated local fixtures**: 12 each for research,
+planning, debugging and review (four normal, four failure/recovery,
 four misleading/negative), plus ten routine cases. Exactly two cases per group
-are held out: **58 development /12 heldout**. Heldout cases are marked in each
+are held out: **48 development / 10 heldout**. Heldout cases are marked in each
 file; exclude them from prompt/workflow tuning and disclose any accidental access.
 They are transparent regression fixtures, not a secret benchmark.
 

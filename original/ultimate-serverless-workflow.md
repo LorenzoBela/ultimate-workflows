@@ -1,38 +1,42 @@
 ---
 name: ultimate-serverless-workflow
-description: >
-  Workflow for configuring, deploying, and managing serverless backend platforms
-  (Supabase/Firebase), Edge Functions, connection poolers (PgBouncer), and ORM systems (Prisma)
-  using Model Context Protocol (MCP) integrations.
-  Triggers on "ultimate serverless workflow", "/ultimate-serverless-workflow", or when
-  configuring database schemas, deploying Edge/Cloud functions, or writing RLS security rules.
-argument-hint: "[supabase-deploy | firebase-rules | prisma-migrate | --edge | --pgbouncer]"
+description: Build and deploy serverless backends and edge/cloud functions - environment checks, RLS or security rules, retries, durable steps, migrations and rollback. Use for functions, hosted databases and event handlers.
+argument-hint: "[supabase-deploy | prisma-migrate | --edge | --pgbouncer | firebase-rules]"
 ---
 
 Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve the user's established requirements and authorization.
 
+# Serverless backend workflow
 
-# Ultimate Serverless Backend Workflow
+## Depth
 
-## Inputs and environment preflight
+- **Quick** (default): one function or policy change. Preflight, change, run locally, targeted test.
+- **Full**: new event flow, multi-step jobs, tenant data or migrations. Add durable-step design, retry/DLQ rules and recovery rehearsal.
 
-Identify provider/project/environment, runtime/version, execution limits, auth, database/queue client, schema tool, delivery semantics and owner. Discover actual MCP/CLI capabilities; don't assume exact tool names exist. Preserve provider rather than requiring Supabase/Firebase/Upstash. Confirm target before mutation and never print keys/connection strings.
+## Preflight
 
-Separate emulator, staging and production. Configuration inspection does not prove deployment/policy application. Prepare reviewable changes and recovery within authorization; never deploy to an unrelated project.
+Identify provider, project, environment, runtime, execution limits, auth, schema tool and owner. Discover which MCP or CLI tools exist; don't assume tool names. Keep the user's provider; Supabase is the common case here and Firebase is optional, not assumed. Confirm the target before any mutation and never print keys or connection strings.
 
-## Data and production migrations
+Separate local emulator, staging and production. Reading config does not prove deployment.
 
-Use provider-supported driver/pooler for runtime networking/concurrency. Ports, connection URL flags, prepared statements and Prisma datasource configuration vary with versions. Verify actual transaction/session limitations; no universal connection_limit=1 rule applies.
+## Supabase CLI fallback (MCP down)
 
-Generate/test migrations in development. Apply reviewed migrations using the installed tool's production deploy path; never run reset-capable development migration tooling in production. Detect drift; never silently reset it. Use expand-contract, resumable backfills, lock/statement timeouts and mixed-client compatibility. Recovery may be code rollback, forward fix, retained columns/data or backup/PITR restore; down SQL is not automatically lossless. Generate types and inspect breaking changes.
+When the Supabase MCP is unavailable, use the CLI against the confirmed project:
+- `supabase functions serve` to run functions locally.
+- `supabase functions deploy <name>` to deploy (production needs authorization).
+- `supabase secrets set` for secrets (names only in logs).
+- `supabase start` / `supabase db reset` for a local stack; `supabase db diff` / `supabase db push` for migrations.
+- `supabase link --project-ref <ref>` first; check the linked ref matches the intended project.
+
+## Data and migrations
+
+Use the provider's supported driver/pooler. Ports, URL flags and prepared-statement support vary; verify transaction vs session limits. Develop migrations locally; apply reviewed ones with the production deploy path; never run reset-capable tooling on production. Use expand-contract and timeouts (see [ultimate-migration-workflow](../ultimate-migration-workflow/SKILL.md)). Down SQL is not automatically lossless; plan forward fix or restore.
 
 ## Authorization and policies
 
-For client-exposed PostgreSQL enforce least-privilege grants and applicable RLS. Firebase needs its own rules/emulator checks; do not paste SQL there. Intentionally denied operations need no policy; don't grant all CRUD merely for checklist completeness.
+For client-exposed Postgres use least-privilege grants and RLS. Firebase needs its own rules and emulator tests; don't paste SQL there.
 
-Trusted tenant identity derives from verified auth/protected claims. Check claim types/nulls, membership revocation and actual runtime role. Test all CRUD, tenant reassignment, views, functions, owner/service bypass and expired credentials. Advisors are useful, not authorization proofs.
-
-Illustrative PostgreSQL policy for UUID tenant claims; adapt role/function, verify protected claim origin and current membership before use:
+Tenant identity comes from verified auth or protected claims. Test all CRUD, tenant reassignment, views, functions, service-role bypass and expired credentials. Advisors are not proof.
 
 ```sql
 ALTER TABLE tenant_records ENABLE ROW LEVEL SECURITY;
@@ -41,29 +45,26 @@ FOR ALL TO authenticated
 USING (tenant_id = ((auth.jwt() -> 'app_metadata' ->> 'tenant_id')::uuid))
 WITH CHECK (tenant_id = ((auth.jwt() -> 'app_metadata' ->> 'tenant_id')::uuid));
 ```
-
-Server-maintained claims can remain stale until token refresh. Sensitive actions may need current database membership; service/owner roles can bypass RLS. Test serving credentials.
+Illustrative: verify the claim is server-maintained. Claims can be stale until token refresh; sensitive actions may need a live membership check.
 
 ## Functions, events and durable steps
 
-Keep durable state outside ephemeral memory. Reuse safe clients, minimize dependencies and measure cold/warm p95 in target regions; no arbitrary cold-start guarantee.
+Keep state outside ephemeral memory. Bound body size, concurrency, external calls and runtime to provider limits. Verify event signatures (raw body if required) and deduplicate by event ID. Expect retries, duplicates and out-of-order delivery.
 
-Bound body, concurrency, external calls and execution to provider limits. Authenticate events using actual verifier/raw-body requirements; deduplicate trusted event/operation IDs. Expect retries, duplicates and possibly out-of-order delivery.
+For multi-step or delayed work use a durable queue/workflow engine. Define step IDs, retryable vs terminal failures, attempt budget, timeout, DLQ/alerts and compensation. Persist before acknowledging.
 
-Use the selected durable queue/workflow engine when request lifetime or delayed/retried steps require it. Define step IDs, retryable/terminal failure, attempt/time budget, timeout/cancellation, DLQ/alerts, compensation and uncertain-effect reconciliation. Persist before acknowledgement as required; don't mandate one vendor for every multistep operation.
+## Deploy and recover
 
-## Deployment, recovery and evidence
+Verify secret names exist without exposing values. Keep revision and schema compatibility. Rollback cannot undo emitted events or charges. Without deployment access, deliver reviewed source/config and mark deployment checks incomplete.
 
-Package against runtime APIs and verify secret names without exposing values. Test emulator/unit plus disposable integration where available: tenant CRUD, duplicate/out-of-order events, timeout, credential expiry, migration interruption and partial workflow failure. Keep revision/schema compatibility and release manifest. Rollback cannot undo emitted events or charges.
+## Verify
 
-Return safe project/environment identity, revision/migration IDs, actual checks and unverified limits. Without connected deployment infrastructure, deliver reviewed source/config and explicitly mark deployment/runtime checks incomplete.
+Local emulator/unit tests plus a disposable integration run: tenant CRUD, duplicate and out-of-order events, timeout, credential expiry, partial workflow failure. Never test against live services or production data.
 
-Sources: [Prisma migration environments](https://www.prisma.io/docs/orm/prisma-migrate/workflows/development-and-production), [Supabase RLS](https://supabase.com/docs/guides/database/postgres/row-level-security).
+## Stop
 
-## Role and handoffs
+Ask before deploying, pushing migrations, setting secrets, deleting resources or spending. Done when allowed and forbidden operations behave correctly under the real runtime role and redelivery causes no duplicate effect.
 
-**Cloud runtime engineer.** Own provider authorization, durable events, and retries. Use [ultimate-database-workflow](../ultimate-database-workflow/SKILL.md) and [ultimate-deployment-workflow](../ultimate-deployment-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
+## Handoffs
 
-## Representative acceptance case
-
-Exercise allowed and forbidden operations under the actual runtime role. Lose acknowledgement after a committed effect, redeliver the same event, and verify reconciliation prevents duplication.
+[ultimate-database-workflow](../ultimate-database-workflow/SKILL.md) for schema/query work, [ultimate-deployment-workflow](../ultimate-deployment-workflow/SKILL.md) for release, [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md) for deep policy review.

@@ -1,7 +1,6 @@
 ---
 name: ultimate-documentation-workflow
-description: >
-  Write implementation-grounded READMEs, validated OpenAPI references, ADRs, onboarding and operational runbooks. Use for repository and engineering documentation with actual check evidence.
+description: "Write READMEs, API references, ADRs, onboarding guides and runbooks grounded in the actual code, with commands checked. Use for repository or engineering documentation."
 argument-hint: "[readme | api-spec | onboarding | runbook]"
 ---
 
@@ -11,6 +10,10 @@ Apply the [shared execution and evidence contract](resources/ultimate-shared/exe
 # Technical documentation grounded in implementation
 
 Use for repository READMEs, API references, onboarding and operational runbooks. Preserve the project's stack, package manager and supported shells. Documentation must distinguish working commands, illustrative placeholders and unrun instructions.
+
+## Depth
+
+Quick (default): edit or add one doc and check its commands. Full: new README, API reference or runbook set, validated in a clean disposable environment.
 
 ## Inputs
 
@@ -116,9 +119,12 @@ Validate syntax/references, render Markdown where layout matters, exercise real 
 
 - **Product & Design System Documentation (`impeccable` & `hallmark`):**
   - Use [init.md](../impeccable/reference/init.md) to author `PRODUCT.md` (target audience, core jobs-to-be-done, platform, constraints) and [document.md](../impeccable/reference/document.md) or Hallmark's [design-md.md](../hallmark/references/design-md.md) to lock visual tokens and component rules in `DESIGN.md`.
-  - Follow the **Design System Lock Protocol (`PF-08`)**: uppercase `DESIGN.md` is canonical; preserve `.impeccable/design.json` or Hallmark's `tokens.css` stamp without cross-overwriting. Use [doctor.md](../impeccable/reference/doctor.md) (`impeccable.cmd doctor`) when requested to detect documentation drift.
 - **Interactive HTML Architecture Explorers (`archify`):** When documenting complex system topologies or request flows, use [archify](../archify/SKILL.md) to produce a source-linked interactive HTML diagram alongside Markdown READMEs.
 - **ADRs & Co-Authoring (`addyosmani-skills` & `mcp-builder`):** Apply [documentation-and-adrs](../addyosmani-skills/references/documentation-and-adrs/PLAYBOOK.md) for engineering runbooks/ADRs and [doc-coauthoring](../mcp-builder/references/doc-coauthoring/PLAYBOOK.md) for collaborative technical specs.
+
+## Stop
+
+Ask before overwriting existing docs the user has not named, publishing, or running commands that change real systems. Done when the doc is written, checks that ran are listed, and unrun instructions are marked.
 
 ## Role and handoffs
 

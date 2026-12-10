@@ -1,10 +1,10 @@
-# ⚡ Ultimate Workflows: 39 AI Engineering Workflows
+# ⚡ Ultimate Workflows: 40 AI Engineering Workflows
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](./LICENSE)
-[![Workflows: 39](https://img.shields.io/badge/Workflows-39%20Total-brightgreen.svg)](./universal/)
+[![Workflows: 40](https://img.shields.io/badge/Workflows-40%20Total-brightgreen.svg)](./universal/)
 [![Compatibility](https://img.shields.io/badge/Supports-Codex%20%7C%20Cursor%20%7C%20Claude%20Code%20(CC)%20%7C%20Antigravity%20(AGY)%20%7C%20Windsurf%20%7C%20Cline%20%7C%20VS%20Code-orange.svg)](#-one-line-installers)
 
-A suite of **39 engineering workflows** crafted for autonomous AI agents, coding assistants, and pair-programming environments.
+A suite of **40 engineering workflows** crafted for autonomous AI agents, coding assistants, and pair-programming environments.
 
 Workflow instructions cover scoped execution, domain-specific decisions, evidence, failure recovery, and verification. Runnable examples have targeted checks; device, production-service, visual, and live-provider results require their own evidence.
 
@@ -22,7 +22,7 @@ Install into your current project repository. Commands replace matching workflow
 npx github:LorenzoBela/ultimate-workflows codex
 ```
 
-The command installs all 39 universal workflows and their linked resources into the current project. It creates one folder per skill, preserving the workflow's `name` and `description`:
+The command installs all 40 universal workflows and their linked resources into the current project. It creates one folder per skill, preserving the workflow's `name` and `description`:
 
 ```text
 your-project/
@@ -47,7 +47,7 @@ Use $ultimate-planning-workflow to plan email sign-in for this project.
 Use $ultimate-debugging-workflow to investigate why login fails after a refresh.
 ```
 
-For an explicit parallel run, request `$ultimate-multi-agent-invoker` with a current technically ready plan review. Existing user authorization still governs execution. Installing these files supplies workflow instructions; it does not install the external tools, other skills, or MCP connections referenced by a workflow.
+For an explicit parallel run, use your host's `/swarm` skill after a plan review. Existing user authorization still governs execution. Installing these files supplies workflow instructions; it does not install the external tools, other skills, or MCP connections referenced by a workflow.
 
 **Updating:** rerun the install command from the same project. It updates files matching their recorded installation hashes. Modified or unowned conflicting files cause an error before any files are written; back up and reconcile them first. Commit `.agents/skills/` if teammates should use the same workflows. Avoid installing duplicate copies at both project and user scope.
 
@@ -167,7 +167,7 @@ Includes Codex's `.agents/skills/<name>/SKILL.md` folders alongside the other ID
 - [Codex setup and usage](#codex-desktop-app-cli-and-ide-extension)
 - [What Are Ultimate Workflows?](#-what-are-ultimate-workflows)
 - [Two Editions: Universal vs. Original](#-two-editions-universal-vs-original)
-- [Complete 39-Workflow Catalog](#-complete-39-workflow-catalog)
+- [Complete 40-Workflow Catalog](#-complete-40-workflow-catalog)
   - [1. AI & Autonomous Agent Engineering](#1-ai--autonomous-agent-engineering)
   - [2. System Architecture & Technical Planning](#2-system-architecture--technical-planning)
   - [3. Fullstack & Application Engineering](#3-fullstack--application-engineering)
@@ -215,15 +215,13 @@ ultimate-workflows/
 
 ---
 
-## 📚 Complete 39-Workflow Catalog
+## 📚 Complete 40-Workflow Catalog
 
 ### 1. AI & Autonomous Agent Engineering
 
 | Workflow | Universal File | Summary |
 | :--- | :---: | :--- |
-| **Multi-Agent Invoker** | [`ultimate-multi-agent-invoker.md`](./universal/ultimate-multi-agent-invoker.md) | Use process exit status and structured verification; retain raw logs; remove forced cleanup defaults; enforce ownership/dirty-state checks; connect budgets to actual runtime usage and persist task states. |
 | **Agent Development** | [`ultimate-agent-dev-workflow.md`](./universal/ultimate-agent-dev-workflow.md) | Provider-preserving adapters, schema validation, canonical path boundaries, real execution budgets and side-effect control. |
-| **Agent Orchestration** | [`ultimate-agent-workflow.md`](./universal/ultimate-agent-workflow.md) | Durable handoffs and versioned memory; configurable deadlines; preserve user artifacts. |
 | **NotebookLM Research** | [`ultimate-notebooklm-workflow.md`](./universal/ultimate-notebooklm-workflow.md) | Verify actual connector contracts; source provenance; authorized corpus updates and bounded jobs. |
 
 ---
@@ -234,7 +232,6 @@ ultimate-workflows/
 | :--- | :---: | :--- |
 | **Graphify Code Intelligence** | [`ultimate-graphify-workflow.md`](./universal/ultimate-graphify-workflow.md) | Source-content freshness, extractor version, uncertain/dynamic edges and reachability corroboration. |
 | **System Architecture** | [`ultimate-architecture-workflow.md`](./universal/ultimate-architecture-workflow.md) | Proportionate boundaries; monolith baseline; complete outbox, deduplication and evolution guidance when applicable. |
-| **Brainstorming & Scoping** | [`ultimate-brainstorm-workflow.md`](./universal/ultimate-brainstorm-workflow.md) | Include incremental/do-nothing baselines; separate evidence from estimated scores; test sensitivity to assumptions. |
 | **Implementation Planning** | [`ultimate-planning-workflow.md`](./universal/ultimate-planning-workflow.md) | Consequence-based planning, explicit assumptions and acceptance criteria, realistic platform constraints and recovery. |
 | **Project & Sprint Tracking** | [`ultimate-project-workflow.md`](./universal/ultimate-project-workflow.md) | Portable task ledger with stable IDs, owners, blockers, scope decisions and evidence links. |
 
@@ -266,9 +263,7 @@ ultimate-workflows/
 
 | Workflow | Universal File | Summary |
 | :--- | :---: | :--- |
-| **Embedded Programming** | [`ultimate-embedded-programming-workflow.md`](./universal/ultimate-embedded-programming-workflow.md) | Safe byte decoding, supported atomics/queues, target-specific timing and watchdog verification. |
-| **Hardware PCB Design** | [`ultimate-hardware-design-workflow.md`](./universal/ultimate-hardware-design-workflow.md) | Chemistry/BOM-specific charging/protection, topology-specific termination, stackup and rating checks. |
-| **IoT Hardware & Firmware** | [`ultimate-iot-hardware-workflow.md`](./universal/ultimate-iot-hardware-workflow.md) | Inactive-partition updates, real image signatures, configured rollback and health acknowledgement. |
+| **Hardware & Firmware** | [`ultimate-hardware-firmware-workflow.md`](./universal/ultimate-hardware-firmware-workflow.md) | Exact component ratings, target-specific timing and watchdogs, signed dual-bank OTA with rollback. |
 | **IoT Software & Cloud** | [`ultimate-iot-software-workflow.md`](./universal/ultimate-iot-software-workflow.md) | Scoped identity lifecycle, telemetry deduplication, ordered/versioned state and safe command replay handling. |
 
 ---
@@ -295,8 +290,7 @@ ultimate-workflows/
 | Workflow | Universal File | Summary |
 | :--- | :---: | :--- |
 | **Scripting & Automation** | [`ultimate-automation-workflow.md`](./universal/ultimate-automation-workflow.md) | Apply the same lock fix; scope destructive targets regardless of object count; await async command actions; define interruption/startup recovery. |
-| **Document Intelligence** | [`ultimate-document-intelligence-workflow.md`](./universal/ultimate-document-intelligence-workflow.md) | Parser contracts, layout-aware OCR, resource limits and source-coordinate provenance. |
-| **Document Engineering** | [`ultimate-document-workflow.md`](./universal/ultimate-document-workflow.md) | Tool discovery, OOXML preservation, accurate revision attribution and rendered-page inspection. |
+| **Document Engineering** | [`ultimate-document-workflow.md`](./universal/ultimate-document-workflow.md) | Word editing with OOXML preservation, plus PDF/scan extraction with OCR and source provenance. |
 | **Natural English** | [`ultimate-natural-english-workflow.md`](./universal/ultimate-natural-english-workflow.md) | Semantic preservation and calibrated uncertainty instead of mechanical word bans. |
 | **Technical Documentation** | [`ultimate-documentation-workflow.md`](./universal/ultimate-documentation-workflow.md) | Correct OpenAPI operations, parameters, responses and schema references; fix nested fences; validate quickstart examples and attribution. |
 | **Deep Research Strategy** | [`ultimate-research-workflow.md`](./universal/ultimate-research-workflow.md) | Focused lookup, comparative research, explicit full runs, checkpointed collection, source deduplication, claim-level consensus, and disagreement review. |
@@ -371,7 +365,7 @@ records, and does not establish truth. Its tests use explicitly synthetic inputs
 
 ## Start with the project orchestrator
 
-Invoke [Ultimate Project Workflow](original/ultimate-project-workflow.md) with the outcome you want. It selects specialists across all 39 roles and chooses a direct, coordinated, or production route. On hosts with supported worker tools, it can dispatch authorized independent tasks in parallel and verify the integrated result. Its specialist links resolve in an installed bundle.
+Invoke [Ultimate Project Workflow](original/ultimate-project-workflow.md) with the outcome you want. It selects specialists across all 40 roles and chooses a direct, coordinated, or production route. On hosts with supported worker tools, it can dispatch authorized independent tasks in parallel and verify the integrated result. Its specialist links resolve in an installed bundle.
 
 For production work, the connected routine is **Research when needed → Plan → Plan Review → Invoke → Debug when needed → Final Code Review**. The five quality workflows share a local
 [casebook and usage guide](original/resources/ultimate-quality/guide.md):
@@ -404,7 +398,7 @@ python scripts/build.py
 npm test
 ```
 
-The build exports 39 bundles and SHA-256 provenance; validation checks metadata,
+The build exports 40 bundles and SHA-256 provenance; validation checks metadata,
 resource links and edition parity. Tests cover checkpoint/consensus behavior,
 corrected examples where executable, and isolated installer/update behavior.
 See [v4 verification status](docs/verification-v4.md) and the

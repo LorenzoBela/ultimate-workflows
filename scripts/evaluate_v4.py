@@ -16,7 +16,7 @@ import sys
 
 BASELINE = "9d8e606"
 BASELINE_REVISION = "9d8e606f7898e310e722ff31b63b182281eee573"
-WORKFLOWS = ("research", "planning", "invoker", "debugging", "review", "routine")
+WORKFLOWS = ("research", "planning", "debugging", "review", "routine")
 PHASES = ("offline_contract", "synthetic_calibration", "behavioral_transcript")
 PROVIDERS = ("Tavily", "Context7", "You.com", "Exa", "Jina", "SERPdive",
              "Linkup", "Parallel Search", "SerpApi", "GitHub", "Firecrawl",
@@ -50,8 +50,8 @@ def load_corpus(directory):
         if case.get("baseline_commit") != BASELINE or not case["fixture"].get("input"):
             raise ValueError("Fixture requires fixed baseline and real input data")
         cases[case["id"]] = case
-    if len(cases) != 70:
-        raise ValueError(f"Expected70 cases, got{len(cases)}")
+    if len(cases) != 58:
+        raise ValueError(f"Expected 58 cases, got {len(cases)}")
     for workflow in WORKFLOWS:
         group = [c for c in cases.values() if c["workflow"] == workflow]
         if len(group) != (10 if workflow == "routine" else 12):
@@ -62,8 +62,8 @@ def load_corpus(directory):
             for category in ("normal", "failure_recovery", "misleading_negative"):
                 if sum(c["category"] == category for c in group) != 4:
                     raise ValueError(f"Wrong category coverage: {workflow}/{category}")
-    if sum(c["split"] == "development" for c in cases.values()) != 58:
-        raise ValueError("Expected58 development cases")
+    if sum(c["split"] == "development" for c in cases.values()) != 48:
+        raise ValueError("Expected 48 development cases")
     return cases
 
 

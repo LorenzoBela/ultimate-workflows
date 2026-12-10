@@ -1,19 +1,17 @@
 ---
 name: ultimate-caching-workflow
-description: >
-  Workflow for caching architectures and runtime performance tuning.
-  Coordinates multi-tier caching (L1 In-Memory + L2 Distributed Redis + L3 Edge CDN),
-  cache stampede / dogpiling mutex prevention, Stale-While-Revalidate (SWR), tag-based invalidations,
-  and bundle virtualization.
-  Triggers on "ultimate caching workflow", "/ultimate-caching-workflow", or when
-  designing application caching or resolving latency bottlenecks.
+description: "Add or fix caching for a measured latency or load problem: define freshness, add one cache layer, prevent stampedes, invalidate safely and measure. Use when a slow operation justifies caching."
 argument-hint: "[cache-strategy | latency-issue | --stampede | --swr | --redis]"
 ---
 
 Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve the user's established requirements and authorization.
 
 
-# Ultimate Caching and Performance Workflow
+# Caching workflow
+
+**Depth.** Quick (default): one operation, one cache layer, a TTL and an invalidation rule. Full: shared or multi-tenant data, or several layers, with stampede and outage handling.
+
+**Measure first, then add one layer at a time.** Record the baseline latency and query rate, add the cheapest layer that fixes it (framework or process cache before a shared cache, shared cache before CDN), re-measure, and add another only if the target is still missed. Do not build L1+L2+L3 up front.
 
 ## Inputs and freshness contract
 
@@ -95,6 +93,10 @@ Choose fail-open to backend, serve-stale within an explicit age bound, or fail-c
 Inject lease expiry: A's cleanup cannot remove B's newer lock. Exercise cancellation, hung adapter, backend rejection, cache outage, tenant partition, negative cache and stale publication. Record actual deadline behavior and freshness limits. Compare load tests on equivalent workload; report untested provider adapter/lease assumptions. Roll back by disabling the cache or moving namespace while monitoring backend capacity.
 
 Source: [Redis lock ownership and expiry](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/).
+
+## Verify and stop
+
+Verify with targeted tests for the cache code (hit, miss, expiry, invalidation, tenant partition) and a before/after measurement on the same workload; never run suites that hit live services. Stop and ask before adding a new cache service, caching authenticated or sensitive data, or any push or deploy. Done when the target is met and the freshness contract and rollback are written down.
 
 ## Role and handoffs
 

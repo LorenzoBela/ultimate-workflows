@@ -1,16 +1,25 @@
 ---
 name: ultimate-notion-workflow
-description: >
-  Manage project plans, tasks, progress, blockers, review evidence and delivery in Notion. Resolve the current project from a validated binding or repository identity, reuse existing records, and recover uncertain tracking writes. Use for Notion-backed project tracking or the project orchestrator's mandatory tracking handoff.
+description: "Record project plans, tasks, progress and delivery in Notion. Use when the user asks for Notion tracking or the project is linked to a Notion project. Reuses existing records and recovers uncertain writes."
 ---
 
 # Notion project operations
 
-Own Notion project identity and tracking while the project orchestrator owns the user's overall result. The orchestrator must use this specialist for its required tracking checkpoints. One assistant can apply both workflows sequentially. Use connected tools actually exposed by the current host and preserve the user's existing authorization.
+Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve the user's established requirements and authorization.
+
+If Notion is not connected (no Notion tools exposed or access fails), say so and stop. Do not simulate tracking.
+
+Writes are opt-in: write to Notion only when the user asks, or when the project is linked to a Notion project (an existing binding). A failed write never blocks work: keep local evidence, record a pending update and report it.
+
+## Depth
+
+Quick (default): update one existing task or page. Full: set up or match a project, or reconcile after an interruption.
+
+Own Notion project identity and tracking while the [project orchestrator](../ultimate-project-workflow/SKILL.md) owns the user's overall result. Use connected tools actually exposed by the current host and preserve the user's existing authorization.
 
 ## Resolve and inspect
 
-Apply the [shared strict tracking guide](../ultimate-project-workflow/resources/ultimate-project-workflow/notion-tracking.md). It defines the canonical repository key, shared private registry, lifecycle checkpoints and interruption behavior. The [read-only identity resolver](../ultimate-project-workflow/resources/ultimate-project-workflow/notion_project.py) supports local binding discovery without creating or updating Notion records.
+Apply the [tracking guide](../ultimate-project-workflow/resources/ultimate-project-workflow/notion-tracking.md). It defines the canonical repository key, shared private registry, lifecycle checkpoints and interruption behavior. The [read-only identity resolver](../ultimate-project-workflow/resources/ultimate-project-workflow/notion_project.py) supports local binding discovery without creating or updating Notion records.
 
 First honor a recorded project-specific user exclusion. A tracking_disabled_by_user result skips Notion tracking for that project and must not trigger page recreation. Only an explicit user instruction can create or remove that exclusion. Resolve the repository actually affected by the task, not an incidental chat directory. Honor explicit project selection, fetch saved targets and verify their identity. Search when unbound, reuse one clear match and ask when multiple matches remain plausible. For a new project, follow the host's Notion project-setup guidance and private draft default when no shared destination was selected. Preserve existing trackers and their schema.
 
@@ -37,13 +46,18 @@ Use a stable project key, run/task/document key and event ID. The designated par
 
 Persist recoverable pending events before uncertain writes and retain returned IDs immediately. A timeout leaves the outcome unknown until the original object/event is reconciled. Read retained target IDs before recreating records; recent search results can lag. Merge a newer human edit within scope or report a conflict.
 
-Strict mode blocks new tracked implementation, release and full completion while required project identity or tracking writes are unresolved. Read-only discovery and safe checkpointing can continue. Keep the implementation result separate from sync state so a failed Notion update never repeats the original code or release side effect. Apply a temporary exception only when the user explicitly authorizes its scope.
+Keep the implementation result separate from sync state so a failed Notion update never repeats the original code or release side effect.
 
 ## Return to the orchestrator
 
-Return the project and task/doc URLs, stable IDs, actual state and evidence, update warnings, pending events and the next action. Mark a tracking checkpoint satisfied only when the actual write or read establishes it. The [project orchestrator](../ultimate-project-workflow/SKILL.md) decides when implementation may continue and when the overall task is complete.
+Return the project and task/doc URLs, stable IDs, actual state and evidence, update warnings, pending events and the next action. Mark a checkpoint satisfied only when the actual write or read establishes it. The orchestrator decides when the overall task is complete.
 
 The workflow runs while an agent uses it. Tool availability, credentials, permissions and host concurrency determine execution. A saved binding or installed skill does not establish a running background integration.
+
+## Verify and stop
+
+- **Verify:** fetch the written page or record and compare it with the intended state; check data-source schema before database writes.
+- **Stop:** ask before creating a new project, sharing, moving or deleting pages, or writing to a destination the user has not chosen. Done when the intended record is read back correctly or the pending update is reported.
 
 ## Role and handoffs
 
@@ -52,6 +66,6 @@ The workflow runs while an agent uses it. Tool availability, credentials, permis
 ## Representative acceptance cases
 
 - Equivalent SSH/HTTPS repository remotes and linked worktrees resolve to one saved project and reuse its task IDs.
-- An ambiguous destination blocks tracker writes and new implementation until identity is resolved.
+- An ambiguous destination blocks tracker writes until identity is resolved; implementation work continues.
 - A write timeout is reconciled against the original object/event before replay, preserving human edits and preventing duplicate records.
-- A verified local change with failed Notion sync remains pending for tracking; it is not reimplemented to repair the sync gap.
+- A verified local change with failed Notion sync stays pending for tracking; it is not reimplemented and is not blocked.

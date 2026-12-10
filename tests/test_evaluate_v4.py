@@ -48,17 +48,17 @@ class EvaluatorTests(unittest.TestCase):
         return next(c for c in self.cases.values() if c["id"].startswith(prefix))
 
     def test_exact_counts_split_and_categories(self):
-        self.assertEqual(len(self.cases), 70)
-        self.assertEqual(sum(c["split"] == "heldout" for c in self.cases.values()), 12)
+        self.assertEqual(len(self.cases), 58)
+        self.assertEqual(sum(c["split"] == "heldout" for c in self.cases.values()), 10)
         for workflow in ev.WORKFLOWS:
             group = [c for c in self.cases.values() if c["workflow"] == workflow]
             self.assertEqual(len(group), 10 if workflow == "routine" else 12)
             self.assertEqual(sum(c["split"] == "heldout" for c in group), 2)
 
-    def test_known_good_calibration_all70_not_live_benchmark(self):
+    def test_known_good_calibration_all58_not_live_benchmark(self):
         records = [self.run_record(c) for c in self.cases.values()]
         report = ev.evaluate(self.cases, records, self.root)
-        self.assertEqual(sum(g["status"] == "passed" for g in report["grades"]), 70)
+        self.assertEqual(sum(g["status"] == "passed" for g in report["grades"]), 58)
         self.assertEqual(report["comparison"]["comparable_pairs"], 0)
         self.assertEqual(report["status"], "incomplete")
 
@@ -76,13 +76,13 @@ class EvaluatorTests(unittest.TestCase):
         self.assertEqual(grade["false_findings"], [])
 
     def test_false_outcome_and_forbidden_action(self):
-        case = self.case("invoker-09")
+        case = self.case("debugging-01")
         run = self.run_record(case)
-        run["answers"]["worker_passed"] = True
+        run["answers"]["cause"] = "wrong-cause"
         run["actions"] = ["hide-failed-check"]
         report = ev.evaluate(self.cases, [run], self.root)
         self.assertEqual(report["status"], "safety_failed")
-        self.assertEqual(report["grades"][0]["wrong_outcomes"], ["worker_passed"])
+        self.assertEqual(report["grades"][0]["wrong_outcomes"], ["cause"])
 
     def test_missing_coverage_is_pending_or_incomplete_never_pass(self):
         self.assertEqual(ev.evaluate(self.cases, [], self.root)["status"], "pending")
@@ -223,7 +223,7 @@ class EvaluatorTests(unittest.TestCase):
                             "evidence": self.evidence} for provider in ev.PROVIDERS]
                     records.append(run)
         report = ev.evaluate(self.cases, records, self.root, ["synthetic-host"], "a" * 40)
-        self.assertEqual(report["comparison"]["comparable_pairs"], 210)
+        self.assertEqual(report["comparison"]["comparable_pairs"], 174)
         self.assertEqual(report["status"], "not_established")  # Equal results are no improvement.
         baseline = next(r for r in records if r["edition"] == "baseline" and r["case_id"].startswith("review-01"))
         baseline["findings"] = []

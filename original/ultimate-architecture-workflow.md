@@ -1,7 +1,6 @@
 ---
 name: ultimate-architecture-workflow
-description: >
-  Design system boundaries, domain models, event delivery and architecture decisions. Use for architecture or ADR work; justify distributed complexity and scale modeling to the actual system.
+description: "Design system boundaries, domain models, event flows and ADRs, and compare options when a choice is unsettled (alternatives, sensitivity, bounded spikes). Use for architecture decisions or an open design choice."
 argument-hint: "[system-boundary | event-flow | adr]"
 ---
 
@@ -10,11 +9,28 @@ Apply the [shared execution and evidence contract](resources/ultimate-shared/exe
 
 # System architecture and domain boundaries
 
+## Depth
+
+Quick (default): one decision, a short comparison and a recommendation. Full: boundary changes, event delivery, migrations or lasting decisions, with ADR and spike. Task breakdown belongs to [ultimate-planning-workflow](../ultimate-planning-workflow/SKILL.md); this skill owns boundaries, alternatives and ADRs.
+
 Use for architecture decisions, domain models and event flows. Start from the actual system and the simplest viable boundary, including an existing modular monolith. Distributed services, event buses, DDD and three C4 diagrams are choices to justify, not prerequisites for every change.
 
 ## Inputs
 
 Record business outcome, current implementation and topology, deployment/runtime constraints, data ownership, authorization boundaries, availability/latency/recovery needs, workload evidence and migration limits. Separate measured facts from estimates. Use focused evidence for a narrow technical question and comparative research for a material design decision.
+
+## Compare options when a choice is unsettled
+
+Skip when the implementation is already settled; do not invent alternatives. Brainstorming does not authorize cloud provisioning or production experiments.
+
+1. Include the do-nothing or incremental option as a baseline, plus two to four genuinely different feasible options. State why an option violates a hard constraint instead of scoring it low.
+2. Per option record mechanism, operational cost, failure modes, reversibility, performance evidence and unknowns. Use a decision matrix only if it clarifies; label scores measured, estimated or unknown.
+3. Check sensitivity: vary plausible weights or assumptions and disclose if the winner changes. A narrow lead is not decisive.
+4. Recommend one option with accepted tradeoffs, rejected alternatives and the observation that would change the decision.
+5. List credible risks with mitigation, owner and trigger. A short pre-mortem is enough.
+6. When one uncertainty decides the outcome, run a bounded spike in an isolated workspace. Write down the question, dataset/environment, time/cost limit and success criterion first; capture actual results; do not merge exploratory shortcuts; remove only owned disposable code.
+
+When requirements or vocabulary are unclear, use [grill-with-docs](../mattpocock-skills/references/engineering/grill-with-docs/PLAYBOOK.md) (or [grill-me](../mattpocock-skills/references/productivity/grill-me/PLAYBOOK.md) for non-code decisions); store glossary and ADR notes in the project record, `docs/` or the scratchpad. Pressure-test with [idea-refine](../addyosmani-skills/references/idea-refine/PLAYBOOK.md) and [doubt-driven-development](../addyosmani-skills/references/doubt-driven-development/PLAYBOOK.md).
 
 ## 1. Boundaries and decisions
 
@@ -75,9 +91,14 @@ Complete with diagrams/contracts relevant to the scope, decision evidence, actua
 - **Source-backed interactive HTML diagrams (`archify`):** When the user asks for an interactive architecture walkthrough, system explorer, or visual codebase map beyond inline Mermaid blocks, apply [archify](../archify/SKILL.md) (and its review/tuning guides in [archify-review](../archify/references/companion-skills/archify-review/PLAYBOOK.md) and [archify-tuning](../archify/references/companion-skills/archify-tuning/PLAYBOOK.md)) to generate a self-contained HTML diagram grounded in real repository file links and execution paths.
 - **Deep modules and domain modeling (`mattpocock-skills` & `addyosmani-skills`):** Apply [domain-modeling](../mattpocock-skills/references/engineering/domain-modeling/PLAYBOOK.md), [codebase-design](../mattpocock-skills/references/engineering/codebase-design/PLAYBOOK.md), and [improve-codebase-architecture](../mattpocock-skills/references/engineering/improve-codebase-architecture/PLAYBOOK.md) to favor deep modules (simple public interfaces hiding substantial logic) over shallow pass-through wrappers, and record durable decisions using [documentation-and-adrs](../addyosmani-skills/references/documentation-and-adrs/PLAYBOOK.md).
 
+## Verify and stop
+
+- **Verify:** run the project's targeted tests or typecheck for touched contracts; mark unrun runtime, load and production checks. Never hit live services.
+- **Stop:** ask before provisioning, deploying, deleting or spending, and for a tradeoff only the user can decide. Done when the decision, evidence, risks and recovery owner are recorded.
+
 ## Role and handoffs
 
-**Systems architect.** Own boundaries, consistency, and operating costs. Use [ultimate-fullstack-workflow](../ultimate-fullstack-workflow/SKILL.md) and [ultimate-planning-workflow](../ultimate-planning-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
+**Systems architect.** Own boundaries, consistency, and operating costs. Use [ultimate-research-workflow](../ultimate-research-workflow/SKILL.md), [ultimate-fullstack-workflow](../ultimate-fullstack-workflow/SKILL.md) and [ultimate-planning-workflow](../ultimate-planning-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
 
 ## Representative acceptance case
 

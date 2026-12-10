@@ -1,100 +1,72 @@
 ---
 name: ultimate-automation-workflow
-description: >
-  Workflow for developer CLI utilities, task runners, build automations,
-  durable step workflows, POSIX-compliant scripting, and idempotent cron schedulers.
-  Triggers on "ultimate automation workflow", "/ultimate-automation-workflow", or when
-  writing local automation scripts, build flows, or CLI utilities.
-argument-hint: "[cli-script | build-automation | task-runner | --dry-run | --cron]"
+description: Write local automation - CLI scripts, build tasks and scheduled jobs that are safe to re-run, with dry runs, lock files against overlapping runs, and Task Scheduler or cron setup. Use when scripting or scheduling repeated work.
+argument-hint: "[cli-script | build-automation | task-runner | --dry-run | --schedule]"
 ---
 
 Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve the user's established requirements and authorization.
 
+# Automation workflow
 
-# Ultimate Automation and Scripting Workflow
+## Depth
+
+- **Quick** (default): one script with a dry run, safe re-runs and, if scheduled, a lock file.
+- **Full**: destructive operations, shared resources, several machines or external side effects. Add a manifest, checkpoints and reconciliation.
 
 ## Inputs and boundaries
 
-Identify the requested operation, resolved target roots/resources, shell/OS, credentials scope, rerun semantics, destructive effects and recovery needs. Keep local tasks local; use distributed scheduling only when needed. Discover installed parser, scheduler and locking APIs. Existing authorization persists; a dry run does not authorize additional targets.
+Identify the operation, resolved target roots, shell/OS, credential scope, rerun behavior, destructive effects and recovery needs. Keep local tasks local; don't add distributed scheduling unless needed. A dry run does not authorize extra targets.
 
-## Safe execution contract
+## Safe execution
 
-1. Validate flags, paths and environment before mutation. Destructive operations need a useful dry run regardless of object count. Show exact resolved targets, proposed changes and exclusions. Reject filesystem root, allowed-root escape, unexpected symlink/junction traversal and unapproved recursive scope. Use native shell file APIs end-to-end.
-2. Preserve user files. Use a unique task scratch directory and manifest; do not delete a pre-existing shared `scratch/`. Write replacements atomically where supported. Record checkpoints before irreversible boundaries.
-3. Repeated runs must have defined effects: stable record keys, compare-before-write, transactional updates or resumable operation IDs. Not every operation can be repeated safely; document reconciliation for uncertain external outcomes.
-4. Separate machine output (stdout) from progress/diagnostics (stderr). Redact credentials and private data. Use documented nonzero failure statuses; avoid assuming arbitrary code numbers are portable conventions.
-5. Bound network calls, retries, concurrency, total runtime and output size. Honor cancellation; distinguish retryable transport failures from validation/auth failures. Do not retry side effects without a deduplication/reconciliation protocol.
+1. Validate flags, paths and env before mutating. Destructive operations get a real dry run that prints exact resolved targets, changes and exclusions. Reject filesystem root, escapes from the allowed root, unexpected symlink/junction traversal and unapproved recursive scope.
+2. Preserve user files. Use a unique scratch directory and a manifest; never delete a pre-existing shared `scratch/`. Write replacements atomically where supported. Record a checkpoint before any irreversible step.
+3. **Safe re-runs (idempotent)**: use stable record keys, compare-before-write, transactional updates or resumable operation IDs, so running twice equals running once. If an operation cannot be repeated safely, document how to reconcile an unknown outcome and stop automatic replay.
+4. Machine output to stdout, progress and diagnostics to stderr. Redact credentials. Return nonzero on failure.
+5. Bound network calls, retries, concurrency, runtime and output size. Don't retry side effects without a dedup or reconciliation step.
 
-## Await async CLI actions
+Code samples (async CLI, lock files): [code-examples.md](resources/ultimate-automation-workflow/code-examples.md).
 
-Illustrative Commander integration; verify installed version and actual operation implementation. Await async parsing; set exitCode rather than exiting before pending output flushes. `executeCleanup` must enforce the target policy above, not merely log a dry-run banner.
+## Lock files (no overlapping runs)
 
-```javascript
-import { Command } from 'commander';
+- Create the lock exclusively at start (fails if it exists), write PID and start time, remove it in `finally`/`trap`.
+- A lock whose process is gone or that is older than the job's maximum runtime is stale: log it, then replace it.
+- On lock conflict, skip and exit with a clear message (for scheduled jobs) or fail (for manual runs). Don't wait forever.
+- Use a shared store (database row, Redis owner-token) only if several machines can run the job.
 
-export async function runCli(argv, executeCleanup) {
-  const program = new Command();
-  program.name('artifact-cleaner')
-    .requiredOption('--path <dir>', 'Explicit cleanup target')
-    .option('--dry-run', 'List proposed changes without mutation', false)
-    .action(async (options) => {
-      await executeCleanup(options.path, { dryRun: options.dryRun });
-    });
-  await program.parseAsync(argv);
-}
-// Entry point: await runCli(process.argv, executeCleanup).catch(error => {
-//   console.error(safeError(error)); process.exitCode = 1;
-// });
+## Scheduling
+
+Record timezone/DST behavior, run identity, overlap policy, missed-run behavior, retry budget, alert destination and how to disable the job.
+
+**Windows Task Scheduler** (create and inspect with the elevated rights the task needs):
+```powershell
+schtasks /Create /TN "MyJob" /SC DAILY /ST 02:00 /TR "powershell -NoProfile -File C:\jobs\job.ps1"
+schtasks /Query /TN "MyJob" /V /FO LIST
+schtasks /Run /TN "MyJob"
+schtasks /Delete /TN "MyJob" /F
 ```
+Use full absolute paths and a working directory inside the script; the task does not inherit your shell environment. Log to a file with timestamps. In the task's settings, choose "Do not start a new instance" for overlap, and keep the lock file anyway.
 
-## Owner-token lock example
-
-Executable JavaScript with the same atomic adapter contract as the caching workflow: acquisition is SET NX PX; release compares token and deletes atomically. Adapter honors signal and uses network timeouts. Throw on contention so the caller chooses skip, retry or failure. Never terminate the whole process inside a reusable lock helper.
-
-```javascript
-import { randomUUID } from 'node:crypto';
-
-export async function withLock({ store, key, task, leaseMs = 60000,
-  timeoutMs = 30000, signal }) {
-  if (!(leaseMs > 0 && timeoutMs > 0 && timeoutMs < leaseMs)) {
-    throw new RangeError('Task deadline must be positive and shorter than lease');
-  }
-  const bounded = signal
-    ? AbortSignal.any([signal, AbortSignal.timeout(timeoutMs)])
-    : AbortSignal.timeout(timeoutMs);
-  const token = randomUUID();
-  if (!await store.tryAcquire(key, token, { leaseMs, signal: bounded })) {
-    throw new Error('Lock conflict');
-  }
-  try {
-    bounded.throwIfAborted();
-    return await task({ signal: bounded });
-  } finally {
-    try {
-      await store.releaseIfOwner(key, token, { signal: AbortSignal.timeout(500) });
-    } catch { /* Lease expires; report cleanup failure through telemetry. */ }
-  }
-}
+**cron** (`crontab -e`):
 ```
+0 2 * * * cd /srv/job && /usr/bin/flock -n /tmp/job.lock ./job.sh >> /var/log/job.log 2>&1
+```
+`flock -n` skips the run if the previous one still holds the lock. Cron uses a minimal environment: set `PATH` and use absolute paths. Mind server timezone and DST (avoid 02:00-03:00 for local-time jobs).
 
-A nominal deadline shorter than lease is not a correctness guarantee during process suspension or ignored cancellation. Use fencing/transaction constraints at the actual resource for exclusive writes. An expired owner must never delete its successor's lock; a plain DEL is forbidden. Local process/file locking may be more appropriate than Redis for a local script.
+Creating the schedule twice must not create duplicates: delete or update by name first (`/F` with `/Create` replaces the task).
 
-## Interruptions and schedules
+## Interruptions
 
-Handle SIGINT/SIGTERM with an idempotent shutdown path and bounded cleanup. Exit hooks cannot await arbitrary async work and cannot guarantee cleanup on power loss/SIGKILL; inspect the manifest on next startup and resume/reconcile safely. Do not erase unresolved work automatically.
+Handle SIGINT/SIGTERM with an idempotent shutdown and bounded cleanup. Exit hooks can't await async work and don't run on power loss or SIGKILL; on next start inspect the manifest and resume or reconcile. Never erase unresolved work automatically.
 
-For scheduled jobs, explicitly record timezone/DST behavior, run identity, overlapping-run policy, missed-run/coalescing behavior, retry budget, delivery authentication, duplicate-event handling, alert destination and disabled-job rollback. Match the selected scheduler's actual semantics; creating a schedule twice must not create accidental duplicates.
+## Verify
 
-## Completion evidence
+With disposable files or stubs (never live deletion): dry run changes nothing; escaped or symlinked target is rejected; a rejected async action exits nonzero; stdout is valid machine data; a second concurrent run is blocked by the lock; a stale lock is recovered; running twice leaves the same end state; an interrupted run resumes. Report untested scheduler assumptions and the manifest location.
 
-Verify dry run causes no mutation; escaped/symlinked target is rejected; rejected async action exits nonzero; pipes contain valid machine data; lock A cannot unlock successor B; concurrent runs and interrupted resume preserve invariants. Use disposable files/stubs, never live deletion as a test. Report actual checks, untested scheduler/provider assumptions and recovery manifest location.
+## Stop
 
-Sources: [Commander async actions](https://github.com/tj/commander.js#action-handler), [Redis lock ownership](https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/).
+Ask before deleting real data, registering a scheduled task, running with elevated rights or touching targets beyond the stated roots. Done when the checks above pass and the schedule (if any) is created, queried and documented.
 
-## Role and handoffs
+## Handoffs
 
-**Operations automation engineer.** Own idempotent jobs, scheduling, and recovery. Use [ultimate-deployment-workflow](../ultimate-deployment-workflow/SKILL.md) and [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
-
-## Representative acceptance case
-
-Stop a job after the effect commits but before its checkpoint. Resume with the same operation identity and verify exactly one effect. If the destination has no reconciliation mechanism, mark outcome unknown and stop automatic replay.
+[ultimate-deployment-workflow](../ultimate-deployment-workflow/SKILL.md) for release automation, [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) for test design, [ultimate-data-workflow](../ultimate-data-workflow/SKILL.md) for import jobs.

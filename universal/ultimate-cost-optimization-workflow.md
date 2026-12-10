@@ -1,6 +1,6 @@
 ---
 name: ultimate-cost-optimization-workflow
-description: Audit and reduce cloud, database, bandwidth/egress, serverless, CI, and LLM API costs using FinOps Foundation principles (Inform, Optimize, Operate), unit-economics attribution, and SLO-preserving guardrails. Triggers on "cost optimization", "finops", "reduce bill", "cut egress", "token cost", or "/ultimate-cost-optimization-workflow".
+description: "Audit and reduce cloud, database, egress, serverless, CI and LLM API costs: baseline spend, fix the top drivers one at a time, and keep SLOs. Use for bill reviews, cost spikes and token-cost reduction."
 argument-hint: "[vercel | supabase | cloud | llm | egress | audit]"
 ---
 
@@ -30,8 +30,15 @@ Never optimize blind; capture actual billing/usage receipts first:
 | **Serverless / Edge (Vercel / Lambda)** | Short-interval client polling, uncached dynamic SSR, oversized memory/timeout, redundant middleware on static assets | Add CDN/ISR/`Cache-Control: s-maxage, stale-while-revalidate`, replace polling with SSE/webhooks, exclude static paths from middleware matcher, right-size memory |
 | **Egress / Bandwidth** | Uncompressed JSON, `SELECT *` over-fetching, unoptimized PNG/JPEG uploads, hot-linked blobs, missing `ETag`/304 | Enforce `br`/`gzip`, project exact columns, serve AVIF/WebP via CDN with immutable `Cache-Control`, move large files to object storage + CDN |
 | **Database (Supabase / Postgres)** | Full-table `Seq Scan` burning CPU/IOPS, unpruned audit/telemetry tables, idle oversized compute, unpooled connections | Fix top queries via `pg_stat_statements` + indexes, partition/TTL old logs, use PgBouncer/Supavisor pooling, right-size compute tier |
-| **LLM / AI APIs** | Frontier model used for classification/routing/extraction, uncached repeated system prompts, unbounded chat history, retry storms | Tiered model routing (small/fast model for simple tasks), enable prompt caching, compact/summarize context, use Batch API for async jobs, cap `max_tokens` and retry budgets |
+| **LLM / AI APIs** | Frontier model used for classification/routing/extraction, uncached repeated system prompts, unbounded chat history, retry storms | See LLM levers below |
 | **CI / Build** | Full monorepo rebuilds on every push, uncached `node_modules`/Docker/Gradle layers, parallel duplicate PR runs | Enable remote build cache (Turbo/Nx/EAS), scope CI to affected packages, enable `concurrency: cancel-in-progress: true` |
+
+### LLM cost levers
+
+- **Prompt-cache TTL.** Cache the stable prefix (system prompt, tools, reference docs) and put variable content after it. Pick the short TTL for bursty traffic where the prefix is reused within minutes; pick the longer TTL when the same prefix is reused at gaps beyond the short window, since a cache miss costs a full re-write. Check the provider's current TTL options and prices before choosing.
+- **Model routing.** Send simple steps (classification, extraction, routing, formatting) to a cheaper model and keep the stronger model for hard reasoning. Measure quality on a sample before switching a step.
+- **Clear or compact context.** Drop stale tool output and finished sub-tasks, summarize long history, and start a fresh context between unrelated tasks instead of carrying it forward.
+- **Also:** Batch API for async work, cap `max_tokens` and retry budgets, and attribute cost per feature or user.
 
 ## 3. Apply & verify (SLO-preservation gate)
 
@@ -47,6 +54,8 @@ For each optimization lever:
 Prevent regressions from creeping back next month:
 - Configure billing anomaly & budget alerts at **50% / 80% / 100%** of monthly forecast.
 - Enforce hard runtime caps: API rate limits, LLM per-user/per-request token & step budgets, DB statement timeouts, and log/storage retention TTLs.
+
+**Depth, stop.** Quick (default) is the targeted leak fix. Stop and ask before changing plans, tiers, regions or contracts, deleting data or retention, or any push or deploy. Done when the lever is verified by targeted tests (never suites that hit live services) and savings are shown from billing or usage data, not estimates alone.
 
 ## Role and handoffs
 

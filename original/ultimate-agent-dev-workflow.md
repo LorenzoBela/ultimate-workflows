@@ -1,7 +1,6 @@
 ---
 name: ultimate-agent-dev-workflow
-description: >
-  Design and implement agent applications, verified provider adapters, scoped tool contracts, execution budgets, durable state and evaluations. Use for agent runtime development; preserve the requested SDK and model provider.
+description: "Build agent applications: scoped tool contracts, execution budgets, durable state and evaluations. Use for agent runtime work; keep the requested SDK and provider. Anthropic SDK / Claude API work goes to the claude-api skill."
 argument-hint: "[agent-runtime | tool-contract | evaluation]"
 ---
 
@@ -9,6 +8,13 @@ Apply the [shared execution and evidence contract](resources/ultimate-shared/exe
 
 
 # Agent application development
+
+For Anthropic SDK / Claude API work (models, params, streaming, tool use, caching), hand off to the `claude-api` skill and follow it for API details.
+
+## Depth
+
+- **Quick (default):** one tool contract, one budget check or one eval case.
+- **Full:** a new runtime, persistence layer or multi-tool agent; cover sections 1-4.
 
 Use for building an agent runtime, custom tools, persistence or evaluation. Preserve the user's chosen model provider and SDK. This does not authorize creating cloud accounts, uploading private code, sending messages, pushing commits or deploying.
 
@@ -65,19 +71,21 @@ Log structured task/attempt/tool IDs, durations, status, actual usage/cost when 
 
 Build evaluation cases from real task failures: expected successful outcome, wrong-shaped output, malformed tool args, path/symlink escape, prompt injection, timeout/cancellation, duplicate mutation, quota exhaustion and restart after unknown outcome. Use deterministic assertions on final state and tool effects; a model's self-rating is not verification. Record pinned environment, sample size, baseline and candidate results, latency/cost and unrun checks.
 
+## Verify
+
+Run the project's own targeted tests and eval cases against mocks or recorded fixtures. Do not call live model providers or external services from automated checks unless the user approves the spend.
+
+## Stop
+
+Ask before: spending on live model calls beyond the agreed budget, creating accounts, sending messages, pushing or deploying. Done when tool schemas, budgets and recovery pass their deterministic checks.
+
 ## Completion and handoff
 
 Deliver implementation/config changes, verified tool schemas, actual check commands/results, known limits, checkpoint location and recovery steps. Distinguish runnable adapters from pseudocode and mocked checks from live provider evidence. Commit/push/deploy only within established authorization.
 
-## LLM/Agent security auditing, MCP server construction and skill evaluation
+## Handoffs
 
-- **Prompt Injection, Confused-Deputy Tools & Spend Amplification (`security-audit` & `trailofbits-security`):** Audit every agent tool contract, RAG/memory boundary, output renderer, and CI workflow against Cloudflare's [AI-AND-LLM.md](../security-audit/AI-AND-LLM.md) and Trail of Bits' [agentic-actions-auditor](../trailofbits-security/plugins/agentic-actions-auditor/skills/agentic-actions-auditor/PLAYBOOK.md).
-- **MCP Server Engineering (`mcp-builder`):** When building or validating Model Context Protocol (MCP) servers in TypeScript or Python, apply [mcp-builder](../mcp-builder/SKILL.md) (and its reference guides in `../mcp-builder/reference/`).
-- **Agent Skill Authoring & Evaluation (`skill-creator` & `addyosmani-skills`):** When authoring or benchmarking `SKILL.md` bundles, apply [skill-creator](../mcp-builder/references/skill-creator/PLAYBOOK.md) and [context-engineering](../addyosmani-skills/references/context-engineering/PLAYBOOK.md).
-
-## Role and handoffs
-
-**Agent systems engineer.** Own tool contracts, budgets, and durable runtime state. Use [ultimate-security-workflow](../ultimate-security-workflow/SKILL.md) and [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
+**Agent systems engineer.** Own tool contracts, budgets, and durable runtime state. Use the `claude-api` skill for Anthropic SDK work, [mcp-builder](../mcp-builder/SKILL.md) for MCP servers, [ultimate-security-workflow](../ultimate-security-workflow/SKILL.md) (prompt-injection and confused-deputy review via [AI-AND-LLM.md](../security-audit/AI-AND-LLM.md)) and [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
 
 ## Representative acceptance case
 

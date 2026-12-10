@@ -1,18 +1,20 @@
 ---
 name: ultimate-security-workflow
-description: >
-  Workflow for application security hardening, zero-trust architectures,
-  cryptographic protection, input sanitization, automated CORS/CSP headers, Upstash rate limiting,
-  and database Row-Level Security (RLS).
-  Triggers on "ultimate security workflow", "/ultimate-security-workflow", or when
-  handling authentication, user data, cryptographic functions, or production hardening.
+description: "Harden application security: auth and sessions, input validation, secrets, webhooks, CSP/CORS headers, rate limits and tenant isolation (RLS). Use for building or hardening controls, not for hunting bugs."
 argument-hint: "[security-audit | auth-flow | rls-policy | --hardening | --zero-trust]"
 ---
 
 Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve the user's established requirements and authorization.
 
 
-# Ultimate Application Security Workflow
+# Application Security Workflow
+
+Boundary: this skill hardens (headers, auth, secrets, rate limits); [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md) and the `security-audit` skill find bugs.
+
+## Depth
+
+- **Quick (default):** one control or one endpoint; apply the relevant section and run its negative tests.
+- **Full:** new auth/tenant model, production hardening or several surfaces; map threats to controls first, then test each.
 
 ## Inputs, threat model and scope
 
@@ -70,7 +72,11 @@ Cross-check defensive implementations and negative authorization tests against t
 - **Rate Limits, Queue/Worker Quotas & Operator-Spend Protection:** [RESOURCE-EXHAUSTION-AND-AVAILABILITY.md](../security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md).
 - **Fail-Closed Defaults, Misuse Resistance & Constant-Time Crypto:** Apply Trail of Bits' [sharp-edges](../trailofbits-security/plugins/sharp-edges/skills/sharp-edges/PLAYBOOK.md), [insecure-defaults](../trailofbits-security/plugins/insecure-defaults/commands/audit.md), and [constant-time-analysis](../trailofbits-security/plugins/constant-time-analysis/skills/constant-time-analysis/PLAYBOOK.md) when reviewing secret comparisons, token verification, or configuration fallbacks.
 
-## Role and handoffs
+## Stop
+
+Ask before changing production auth, rotating keys, enabling HSTS preload, or any push/deploy/spend. Done when each in-scope control has a passing negative test and unresolved risks are listed.
+
+## Handoffs
 
 **Application security engineer.** Own threat controls and negative authorization cases. Use [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md) and [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
 

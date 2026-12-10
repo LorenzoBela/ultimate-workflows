@@ -1,6 +1,6 @@
 ---
 name: ultimate-review-workflow
-description: Review a versioned implementation plan or actual integrated code in explicit plan/code modes. Return ready, needs_revision or blocked using consequence-based findings, semantic plan hashes, exact code revisions and independent repair verification. Preserve raw evidence and avoid manufactured findings or automatic writes.
+description: "Review a plan or code change and return ready, needs_revision or blocked with consequence-based findings tied to exact revisions. Use for plan review, diff, branch or PR review, and final code review."
 argument-hint: "[plan | code | plan-file | diff | branch | pull-request | --sarif]"
 ---
 
@@ -108,18 +108,30 @@ SARIF output must use the selected schema, stable actual rule IDs, real repo-rel
 
 Preserve raw evidence, selected revisions and commands for a resumed review. If source changes while reviewing, record the new head and revisit affected findings; do not report locations from a stale diff as current. An interrupted review returns completed scope, unresolved candidates and remaining checks without claiming completion.
 
-## Code-mode deterministic CLI oracles and adversarial review plugins
+## Code-mode oracles
 
-In **code** mode, combine static/behavioral review with these installed deterministic CLI oracles and specialist verification playbooks:
+Run an oracle only when the diff touches what it checks: UI oracles only for UI diffs, the security oracle only for security-relevant diffs. Skip the rest and say so. Severity mappings follow the [connected quality guide](resources/ultimate-quality/guide.md).
 
-| Domain | CLI Command / Playbook Oracle | Verdict & Severity Mapping (`guide.md`) |
+| Oracle | Command or playbook | Verdict mapping |
 |---|---|---|
-| **Web UI Anti-Slop & Wiring (`hallmark`)** | `node "../hallmark/scripts/sloplint.mjs" <target-or-url> --render [--kept] --json` | Assert `notRun == null` (a truthy `notRun` means Puppeteer/Chrome did not execute -> **`blocked`**). Any `FAIL` or `FAIL kept` (missing link/input/handler/`data-testid`) -> **`P1` (`needs_revision`)**. Unwaived `REFLEX` -> **`P2`**. Cold-eye subagent runs [review-finish.md](../hallmark/references/review-finish.md). |
-| **Company/Showcase Visual Rhythm (`design-taste-frontend`)** | `node "../design-taste-frontend/scripts/consistency.mjs" <target-or-url> --page <kind> --profile .taste-skill/chrome-review --port 5210` | Exit `1` (`FAIL` on spill, contrast, overlap, >4 WebGL contexts, or fake address) -> **`P1`/`P2` (`needs_revision`)**. Exit `2` (target unreadable) -> **`blocked`**. |
-| **62-Rule UI Detector & SARIF (`impeccable`)** | `cmd /c "set DO_NOT_TRACK=1&& "../impeccable/scripts/impeccable.cmd" detect --sarif --report-unused-ignores <path>"` | Exit `0` = clean. Exit `2` = findings emitted in SARIF 2.1.0 (map P0/P1 rules to `needs_revision`; stale `impeccable-disable` comments to `P2`). Exit `1`/`127` = scanner failure (`blocked`). Use [critique-rubric.md](../impeccable/reference/critique-rubric.md) for fresh-context UX grading. |
-| **Interactive Browser E2E (`agent-browser`)** | `agent-browser --session review open <url>` -> `agent-browser --session review snapshot -i` ([agent-browser](../agent-browser/SKILL.md), [dogfood](../agent-browser/references/dogfood/PLAYBOOK.md)) | Verifies interactive element refs (`@e1`), keyboard/focus reachability, and hit-target occlusion (fails if click target is covered or off-viewport). |
-| **Motion & Animation Review (`emil-design-eng`)** | [review-animations](../emil-design-eng/references/review-animations/PLAYBOOK.md) & [animation-performance](../emil-design-eng/references/animation-performance/PLAYBOOK.md) | Flags layout-thrashing animations, slow `ease-in` entrances, uninterruptible transitions, and missing `prefers-reduced-motion`. |
-| **Security & Spec Compliance (`security-audit` & `trailofbits-security`)** | `node "../security-audit/validate-findings.cjs" <findings.json>` + [spec-to-code-compliance](../trailofbits-security/plugins/spec-to-code-compliance/skills/spec-to-code-compliance/PLAYBOOK.md), [differential-review](../trailofbits-security/plugins/differential-review/skills/differential-review/PLAYBOOK.md), [fp-check](../trailofbits-security/plugins/fp-check/skills/fp-check/PLAYBOOK.md), [trailmark-review-gate](../trailofbits-security/plugins/trailmark/skills/trailmark-review-gate/PLAYBOOK.md) | Verified boundary violation (`confirmed` critical/high) -> **`P0`/`P1` (`needs_revision`)**. Unrefuted spec divergence -> **`P1`**. Apply [code-review-and-quality](../addyosmani-skills/references/code-review-and-quality/PLAYBOOK.md) for maintainability closure. |
+| Web UI anti-slop and wiring (`hallmark`) | `node "../hallmark/scripts/sloplint.mjs" <target-or-url> --render [--kept] --json` | Truthy `notRun`: **blocked**. `FAIL` or `FAIL kept`: **P1**. Unwaived `REFLEX`: **P2**. |
+| Visual rhythm (`design-taste-frontend`) | `node "../design-taste-frontend/scripts/consistency.mjs" <target-or-url> --page <kind> --profile .taste-skill/chrome-review --port 5210` | Exit 1: **P1/P2**. Exit 2 (target unreadable): **blocked**. |
+| UI rule detector (`impeccable`) | `cmd /c "set DO_NOT_TRACK=1&& "../impeccable/scripts/impeccable.cmd" detect --sarif --report-unused-ignores <path>"` | Exit 0 clean. Exit 2 findings: P0/P1 rules **needs_revision**, stale ignores **P2**. Exit 1/127: **blocked**. |
+| UX critique (`impeccable`) | [critique-rubric.md](../impeccable/reference/critique-rubric.md) | Fresh-context grading; findings per rubric severity. |
+| Browser E2E (`agent-browser`) | `agent-browser --session review open <url>` then `agent-browser --session review snapshot -i` ([agent-browser](../agent-browser/SKILL.md), [dogfood](../agent-browser/references/dogfood/PLAYBOOK.md)) | Covered or off-viewport click target, or unreachable focus: **P1**. |
+| Motion (`emil-design-eng`) | [review-animations](../emil-design-eng/references/review-animations/PLAYBOOK.md), [animation-performance](../emil-design-eng/references/animation-performance/PLAYBOOK.md) | Layout-thrashing or uninterruptible animation, missing `prefers-reduced-motion`: **P2** unless it blocks use. |
+| Findings validator (`security-audit`) | `node "../security-audit/validate-findings.cjs" <findings.json>` | Invalid findings file: fix before reporting. |
+| Spec compliance (`trailofbits-security`) | [spec-to-code-compliance](../trailofbits-security/plugins/spec-to-code-compliance/skills/spec-to-code-compliance/PLAYBOOK.md) | Unrefuted spec divergence: **P1**. |
+| Differential review (`trailofbits-security`) | [differential-review](../trailofbits-security/plugins/differential-review/skills/differential-review/PLAYBOOK.md) | Confirmed boundary violation: **P0/P1**. |
+| False-positive check (`trailofbits-security`) | [fp-check](../trailofbits-security/plugins/fp-check/skills/fp-check/PLAYBOOK.md) | Run on security candidates before reporting. |
+| Review gate (`trailofbits-security`) | [trailmark-review-gate](../trailofbits-security/plugins/trailmark/skills/trailmark-review-gate/PLAYBOOK.md) | Gate failure: **needs_revision**. |
+| Maintainability (`addyosmani-skills`) | [code-review-and-quality](../addyosmani-skills/references/code-review-and-quality/PLAYBOOK.md) | Closure check; **P2/P3** unless it hides a defect. |
+
+## Depth, verify and stop
+
+- **Depth:** Quick (default) for a small diff: inspect the diff and callers, run targeted checks, report. Full for consequential or high-risk changes: plan hash, independent closure, oracles above.
+- **Verify:** run the project's own targeted tests, typecheck or lint on the changed code. Never run suites that hit live services.
+- **Stop:** ask before posting comments, approving, merging, pushing or spending. Done when every finding has a verdict-bound status and unrun checks are listed.
 
 ## Role and handoffs
 
