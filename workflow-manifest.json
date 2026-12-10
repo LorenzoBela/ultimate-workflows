@@ -183,6 +183,13 @@
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
+    "ultimate-performance-booster-workflow": {
+      "files": {
+        "SKILL.md": "4b987cd9506276df1a4310167bbe8389acd5dcde8f44d2ecde9b701b794e761a",
+        "resources/ultimate-performance-booster-workflow/best-practices-playbook.md": "0c647971fe3e0aecda7437b43dae1b8814d4dfb0bd8b8c07f259fd672fd17c9a",
+        "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
+      }
+    },
     "ultimate-planning-workflow": {
       "files": {
         "SKILL.md": "ad9c3fd44d226a331d8abae9b4938bb7f8062bf532cb9587fcf342bfb1e529d4",
