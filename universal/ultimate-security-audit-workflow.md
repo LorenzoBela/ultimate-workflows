@@ -23,12 +23,12 @@ This workflow integrates **Cloudflare's 6-Phase Security Audit Harness** ([secur
 
 ### 1. Operating Mode Gate
 - **Guidance Mode (Default):** For security questions, focused PR/diff reviews, or single-finding triage, load only the relevant domain companion or Trail of Bits playbook below. Do not create external audit directories unless requested.
-- **Full Audit Mode:** Triggered when the user explicitly requests a full/comprehensive codebase security audit, pen-test, or report artifacts. Execute all 6 phases in [security-audit/SKILL.md](../security-audit/SKILL.md), writing artifacts outside the target repository (`<Artifact Directory Path>/security-audit/<repo-name>/run-<N>` or `~/security-audit-skill/<repo-name>/run-<N>`).
+- **Full Audit Mode:** Triggered when the user explicitly requests a full/comprehensive codebase security audit, pen-test, or report artifacts. Execute all 6 phases in [security-audit/SKILL.md](../security-audit/SKILL.md), writing artifacts outside the target repository (the repo's `docs/` or the session scratchpad (`security-audit/<repo-name>/run-<N>`)).
 
 ### 2. Six-Phase Pipeline & Zero-Dependency Schema Validators
 1. **Phase 1 — Reconnaissance ([RECONNAISSANCE.md](../security-audit/RECONNAISSANCE.md) + [audit-context-building](../trailofbits-security/plugins/audit-context-building/skills/audit-context-building/PLAYBOOK.md)):** Map architecture, trust boundaries, input surfaces, and deterministic audit units in `architecture.md` and `coverage-ledger.json`. Validate immediately with:
    ```powershell
-   node "C:/Users/Lorenzo Bela/.gemini/config/skills/security-audit/validate-coverage-ledger.cjs" <run-dir>/coverage-ledger.json
+   node "../security-audit/validate-coverage-ledger.cjs" <run-dir>/coverage-ledger.json
    ```
 2. **Phase 2 — Coverage-Led Hunting Waves ([HUNTING.md](../security-audit/HUNTING.md) & [ATTACK-CLASSES.md](../security-audit/ATTACK-CLASSES.md)):** Dispatch isolated read-only hunters (`invoke_subagent(TypeName="research")`) per ledger unit using the matching domain companions:
    - Web, HTTP Framing, Cache & Auth: [WEB-PROTOCOL-AND-AUTH.md](../security-audit/WEB-PROTOCOL-AND-AUTH.md)
@@ -47,7 +47,7 @@ This workflow integrates **Cloudflare's 6-Phase Security Audit Harness** ([secur
    - **OS Sandbox 4-Control Gate (`R5`):** Never execute target-controlled builds, tests, or binaries unless an OS-enforced sandbox provides: (1) no external network, (2) allowlisted clean env, (3) read-only target with writes confined to `<run-dir>/scratch/<agent-id>/`, and (4) CPU/memory/time limits. If unavailable on the host, keep the lead as `needs_validation` with the exact missing fact and a safe validation plan.
 4. **Phase 4 — Structured Output (`findings.json`):** Write `confirmed`, `needs_validation` (never assigned a severity!), and `rejected` records to `findings.json` and validate against [report-schema.json](../security-audit/report-schema.json):
    ```powershell
-   node "C:/Users/Lorenzo Bela/.gemini/config/skills/security-audit/validate-findings.cjs" <run-dir>/findings.json
+   node "../security-audit/validate-findings.cjs" <run-dir>/findings.json
    ```
    When CVSS v4.0 vectors or static-analysis triage are requested, apply [cvss-scoring](../trailofbits-security/plugins/cvss-scoring/skills/cvss-scoring/PLAYBOOK.md), [codeql](../trailofbits-security/plugins/static-analysis/skills/codeql/PLAYBOOK.md), [semgrep](../trailofbits-security/plugins/static-analysis/skills/semgrep/PLAYBOOK.md), [sarif-parsing](../trailofbits-security/plugins/static-analysis/skills/sarif-parsing/PLAYBOOK.md), and [variant-analysis](../trailofbits-security/plugins/variant-analysis/skills/variant-analysis/PLAYBOOK.md).
 5. **Phase 5 — Independent Record Verification:** Fresh `research` subagents verify every line citation and claim in `findings.json`, re-running `validate-findings.cjs` and `validate-coverage-ledger.cjs` after any update.

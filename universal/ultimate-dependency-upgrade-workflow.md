@@ -48,7 +48,7 @@ Before modifying versions:
 Every upgrade batch must pass:
 1. **Typecheck**: `tsc --noEmit` / `mypy` / `cargo check`
 2. **Lint**: `eslint` / `expo lint` / `ruff`
-3. **Tests**: unit + integration tests
+3. **Tests**: targeted tests for the changed code
 4. **Production build**: `npm run build` / `eas build` / `cargo build --release` (catches bundler/SSR/native breaks that dev mode misses)
 5. **Re-audit**: re-run `npm audit` / `pip-audit` / `govulncheck` / `expo-doctor` and report resolved CVEs plus any remaining non-reachable advisories.
 

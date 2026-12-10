@@ -76,9 +76,9 @@ Select **one primary layout/token engine** per frontend task before editing so s
 - If `.impeccable/design.json` exists alongside `DESIGN.md`, `impeccable` owns the token sidecar; if `tokens.css` carries a `/* Hallmark · ... */` line-1 stamp, `hallmark` owns it. Both engines treat `DESIGN.md` as locked brand truth and never overwrite the other's sidecar.
 
 ### Deterministic Browser Verification Oracles (`PF-02`, `PF-03`, `PF-04`)
-- **Hallmark Render Check:** Run `node "C:/Users/Lorenzo Bela/.gemini/config/skills/hallmark/scripts/sloplint.mjs" <target-or-url> --render --json`. Assert `exit 0`, **`notRun == null`** (a truthy `notRun` means Puppeteer/Chrome did not execute and must be treated as **unverified/blocked**, never a pass), `0 FAIL`, and all `REFLEX` findings fixed or waived with guard evidence.
-- **Taste-Skill Render Check:** Run `node "C:/Users/Lorenzo Bela/.gemini/config/skills/design-taste-frontend/scripts/consistency.mjs" <target-or-url> --page <kind> --profile .taste-skill/chrome-consistency --port 5200`.
-- **Impeccable Detector Check:** Run `cmd /c "set DO_NOT_TRACK=1&& "C:/Users/Lorenzo Bela/.gemini/config/skills/impeccable/scripts/impeccable.cmd" detect <path-or-url>"` (exit `0` = clean, exit `2` = findings to triage, exit `1`/`127` = scanner error).
+- **Hallmark Render Check:** Run `node "../hallmark/scripts/sloplint.mjs" <target-or-url> --render --json`. Assert `exit 0`, **`notRun == null`** (a truthy `notRun` means Puppeteer/Chrome did not execute and must be treated as **unverified/blocked**, never a pass), `0 FAIL`, and all `REFLEX` findings fixed or waived with guard evidence.
+- **Taste-Skill Render Check:** Run `node "../design-taste-frontend/scripts/consistency.mjs" <target-or-url> --page <kind> --profile .taste-skill/chrome-consistency --port 5200`.
+- **Impeccable Detector Check:** Run `cmd /c "set DO_NOT_TRACK=1&& "../impeccable/scripts/impeccable.cmd" detect <path-or-url>"` (exit `0` = clean, exit `2` = findings to triage, exit `1`/`127` = scanner error).
 
 ## Role and handoffs
 

@@ -83,7 +83,7 @@ A nominal deadline shorter than lease is not a correctness guarantee during proc
 
 Handle SIGINT/SIGTERM with an idempotent shutdown path and bounded cleanup. Exit hooks cannot await arbitrary async work and cannot guarantee cleanup on power loss/SIGKILL; inspect the manifest on next startup and resume/reconcile safely. Do not erase unresolved work automatically.
 
-For scheduled jobs, explicitly record timezone/DST behavior, run identity, overlapping-run policy, missed-run/coalescing behavior, retry budget, delivery authentication, duplicate-event handling, alert destination and disabled-job rollback. Match the selected scheduler's actual semantics; creating a schedule twice must not create accidental duplicates. Codex reminder/chat automation uses its automation tools rather than application cron code.
+For scheduled jobs, explicitly record timezone/DST behavior, run identity, overlapping-run policy, missed-run/coalescing behavior, retry budget, delivery authentication, duplicate-event handling, alert destination and disabled-job rollback. Match the selected scheduler's actual semantics; creating a schedule twice must not create accidental duplicates.
 
 ## Completion evidence
 

@@ -53,13 +53,13 @@ When refactoring, restyling, or modernizing frontend interfaces or deep module b
 
 1. **Pre-edit DOM & Wiring Snapshot (`hallmark`):** Before modifying markup, components, or styles on an existing web UI, follow [redesign.md](../hallmark/references/redesign.md) and run:
    ```powershell
-   node "C:/Users/Lorenzo Bela/.gemini/config/skills/hallmark/scripts/sloplint.mjs" <target> --before
+   node "../hallmark/scripts/sloplint.mjs" <target> --before
    ```
    This records every link (`href`), form, input field (`name`, `type`), event handler, heading, `id`, and `data-testid` in `.hallmark/before.json` and captures baseline screenshots in `.hallmark/before/`.
 2. **Explicit Redesign Depth:** Select `polish` (fix tells/tokens in-place, keep layout and system), `restyle` (keep layout and wiring, replace visual system), or `full` (recompose layout and system while preserving 100% of content and wiring), or use Impeccable's [distill.md](../impeccable/reference/distill.md) to strip incidental UI complexity.
 3. **Post-edit Wiring Equivalence Proof (`--kept`):** Run:
    ```powershell
-   node "C:/Users/Lorenzo Bela/.gemini/config/skills/hallmark/scripts/sloplint.mjs" <target> --render --kept --json
+   node "../hallmark/scripts/sloplint.mjs" <target> --render --kept --json
    ```
    Assert `notRun == null` and zero unapproved `FAIL kept` findings. Any dropped link, field, handler, test hook, or script selector fails the gate (`FAIL kept`) unless explicitly authorized by the user and recorded in the CSS stamp (`/* Hallmark · dropped ... · reason */`). Inspect `.hallmark/compare.html` for side-by-side before/after verification.
 4. **Module & Dependency Simplification (`mattpocock-skills`, `addyosmani-skills`, `archify`):** For code-level structural refactors, apply [improve-codebase-architecture](../mattpocock-skills/references/engineering/improve-codebase-architecture/PLAYBOOK.md) (consolidating shallow coupled modules into deep testable interfaces), [code-simplification](../addyosmani-skills/references/code-simplification/PLAYBOOK.md), [deprecation-and-migration](../addyosmani-skills/references/deprecation-and-migration/PLAYBOOK.md), and [simplify-codebase](../archify/references/companion-skills/simplify-codebase/PLAYBOOK.md).

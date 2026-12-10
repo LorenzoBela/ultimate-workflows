@@ -20,10 +20,10 @@ Reconcile extracted and skipped pages/rows, report parse failures and retain res
 
 When extracting, inspecting, or validating PDFs and spreadsheets, load the installed official toolkits:
 
-- **PDF Extraction & Form Inspection ([pdf](../pdf/SKILL.md) & [FORMS.md](../pdf/FORMS.md)):** Use the scripts in `C:/Users/Lorenzo Bela/.gemini/config/skills/pdf/scripts/` (`extract_form_field_info.py`, `check_bounding_boxes.py`, `convert_pdf_to_images.py`) for form-field metadata, bounding-box verification, and page-region inspection.
+- **PDF Extraction & Form Inspection ([pdf](../pdf/SKILL.md) & [FORMS.md](../pdf/FORMS.md)):** Use the scripts in `../pdf/scripts/` (`extract_form_field_info.py`, `check_bounding_boxes.py`, `convert_pdf_to_images.py`) for form-field metadata, bounding-box verification, and page-region inspection.
 - **Spreadsheet Parsing & Formula Evaluation ([xlsx](../xlsx/SKILL.md)):**
-  - Run `python "C:/Users/Lorenzo Bela/.gemini/config/skills/xlsx/scripts/office/validate.py" <file.xlsx>` for dependency-free OOXML package and schema validation.
-  - For formula recalculation (`python "C:/Users/Lorenzo Bela/.gemini/config/skills/xlsx/scripts/recalc.py" <file.xlsx>`), first check whether LibreOffice (`soffice.exe`) is installed (`PF-12`). If `soffice` is unavailable on the host, retain static cell/formula extraction and explicitly record live formula recalculation as `unverified (soffice unavailable)`.
+  - Run `python "../xlsx/scripts/office/validate.py" <file.xlsx>` for dependency-free OOXML package and schema validation.
+  - For formula recalculation (`python "../xlsx/scripts/recalc.py" <file.xlsx>`), first check whether LibreOffice (`soffice.exe`) is installed (`PF-12`). If `soffice` is unavailable on the host, retain static cell/formula extraction and explicitly record live formula recalculation as `unverified (soffice unavailable)`.
 
 ## Role and handoffs
 

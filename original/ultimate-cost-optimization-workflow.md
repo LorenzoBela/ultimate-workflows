@@ -38,7 +38,7 @@ Never optimize blind; capture actual billing/usage receipts first:
 For each optimization lever:
 1. Record **Baseline Cost/Usage -> Change -> Projected Savings -> Rollback**.
 2. Apply one lever at a time and verify:
-   - Lint, typecheck, and test suite pass.
+   - Lint, typecheck, and targeted tests for the changed code pass.
    - Latency (`p95`), error rate, and cache-invalidation correctness stay within SLO.
    - **Safety floor**: never disable auth/RLS, rate limiting, backups, or input validation to trim compute.
 

@@ -17,9 +17,9 @@ Identify the requested output, source/template, authoring tool and render enviro
 
 Alongside [docx](../docx/SKILL.md), use the installed Anthropic Office suites for multi-format document production and verification:
 
-- **Presentations ([pptx](../pptx/SKILL.md)):** Follow [pptx/SKILL.md](../pptx/SKILL.md), and validate unpackaged/repackaged OOXML slide decks with `python "C:/Users/Lorenzo Bela/.gemini/config/skills/pptx/scripts/office/validate.py" <file.pptx>`.
-- **Spreadsheets ([xlsx](../xlsx/SKILL.md)):** Validate OOXML structure with `python "C:/Users/Lorenzo Bela/.gemini/config/skills/xlsx/scripts/office/validate.py" <file.xlsx>`. Run `recalc.py` when LibreOffice (`soffice.exe`) is available; otherwise report formula recalculation as `unverified (soffice unavailable)` (`PF-12`).
-- **PDF Assembly & Forms ([pdf](../pdf/SKILL.md)):** Use `fill_fillable_fields.py` and `check_bounding_boxes.py` in `C:/Users/Lorenzo Bela/.gemini/config/skills/pdf/scripts/` when generating or filling PDF artifacts.
+- **Presentations ([pptx](../pptx/SKILL.md)):** Follow [pptx/SKILL.md](../pptx/SKILL.md), and validate unpackaged/repackaged OOXML slide decks with `python "../pptx/scripts/office/validate.py" <file.pptx>`.
+- **Spreadsheets ([xlsx](../xlsx/SKILL.md)):** Validate OOXML structure with `python "../xlsx/scripts/office/validate.py" <file.xlsx>`. Run `recalc.py` when LibreOffice (`soffice.exe`) is available; otherwise report formula recalculation as `unverified (soffice unavailable)` (`PF-12`).
+- **PDF Assembly & Forms ([pdf](../pdf/SKILL.md)):** Use `fill_fillable_fields.py` and `check_bounding_boxes.py` in `../pdf/scripts/` when generating or filling PDF artifacts.
 
 ## Role and handoffs
 

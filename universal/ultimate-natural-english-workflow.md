@@ -54,7 +54,7 @@ When drafting or polishing web UI copy, landing pages, product microcopy, or age
   - **Gate 63 (Floor):** Never use middle-dot-joined meta strings (`Fast · Secure · Scalable`) or decorative arrows glued to link text.
   - **Gate 58 (Floor):** Keep screen copy density within ~80 words per screen; hero copy is one headline (`<= 7` words / `50` chars) and one sentence (`<= 12` words).
 - **Taste-Skill Copy Linter ([copy.md](../design-taste-frontend/references/copy.md), [copy-tells.md](../design-taste-frontend/references/copy-tells.md), [copy-registers.md](../design-taste-frontend/references/copy-registers.md)):**
-  - Run `node "C:/Users/Lorenzo Bela/.gemini/config/skills/design-taste-frontend/scripts/copy-lint.mjs" <file>` on HTML/UI files.
+  - Run `node "../design-taste-frontend/scripts/copy-lint.mjs" <file>` on HTML/UI files.
   - Never place captions or descriptions beneath photographs/visuals (license credits belong in one expandable footer line). Use `.example` domains and street+district-only addresses when placeholder contact details are required.
 - **UX Microcopy & Agent Instructions:** Use Impeccable's [clarify.md](../impeccable/reference/clarify.md) for actionable error messages, empty states, and control labels, and Matt Pocock's [writing-for-agents](../mattpocock-skills/references/productivity/writing-for-agents/PLAYBOOK.md) when authoring `SKILL.md` or `AGENTS.md` files.
 

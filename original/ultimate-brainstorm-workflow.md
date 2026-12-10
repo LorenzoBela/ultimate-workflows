@@ -39,7 +39,7 @@ Deliver goal/constraints, evidence and unknowns, options, decision/rationale, ri
 
 When requirements, domain vocabulary, or problem boundaries are underspecified:
 
-- **Grill with docs (`mattpocock-skills`):** Apply [grill-with-docs](../mattpocock-skills/references/engineering/grill-with-docs/PLAYBOOK.md) (or [grill-me](../mattpocock-skills/references/productivity/grill-me/PLAYBOOK.md) for non-code decisions) to surface hidden assumptions through focused questioning and maintain a shared **Ubiquitous Language Glossary** and ADR notes. Do not run `/setup-matt-pocock-skills`; store resulting glossary/ADR artifacts in the active project record or `<Artifact Directory Path>`.
+- **Grill with docs (`mattpocock-skills`):** Apply [grill-with-docs](../mattpocock-skills/references/engineering/grill-with-docs/PLAYBOOK.md) (or [grill-me](../mattpocock-skills/references/productivity/grill-me/PLAYBOOK.md) for non-code decisions) to surface hidden assumptions through focused questioning and maintain a shared **Ubiquitous Language Glossary** and ADR notes. Do not run `/setup-matt-pocock-skills`; store resulting glossary/ADR artifacts in the active project record or the repo's `docs/` or the session scratchpad.
 - **Challenge premature consensus (`addyosmani-skills`):** Apply [idea-refine](../addyosmani-skills/references/idea-refine/PLAYBOOK.md) and [doubt-driven-development](../addyosmani-skills/references/doubt-driven-development/PLAYBOOK.md) to pressure-test optimistic assumptions before committing to an implementation architecture.
 
 ## Role and handoffs
