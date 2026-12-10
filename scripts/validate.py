@@ -35,6 +35,8 @@ for name, entry in manifest["workflows"].items():
                     continue
                 target = posixpath.normpath(posixpath.join(name, posixpath.dirname(relative), link.split("#")[0]))
                 skill, _, resource = target.partition("/")
+                if not skill.startswith("ultimate-"):
+                    continue  # sibling skill installed outside this repo
                 assert resource in manifest["workflows"].get(skill, {}).get("files", {}), (
                     name, relative, "unbundled link", link
                 )

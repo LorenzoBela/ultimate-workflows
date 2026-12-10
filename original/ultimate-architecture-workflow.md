@@ -70,6 +70,11 @@ Plan compatible rollout, data backfill/reconciliation, mixed-version operation a
 
 Complete with diagrams/contracts relevant to the scope, decision evidence, actual checks, unresolved risks and migration/recovery ownership. Mark unrun runtime/load/production checks explicitly.
 
+## Interactive HTML architecture maps and deep-module design
+
+- **Source-backed interactive HTML diagrams (`archify`):** When the user asks for an interactive architecture walkthrough, system explorer, or visual codebase map beyond inline Mermaid blocks, apply [archify](../archify/SKILL.md) (and its review/tuning guides in [archify-review](../archify/references/companion-skills/archify-review/PLAYBOOK.md) and [archify-tuning](../archify/references/companion-skills/archify-tuning/PLAYBOOK.md)) to generate a self-contained HTML diagram grounded in real repository file links and execution paths.
+- **Deep modules and domain modeling (`mattpocock-skills` & `addyosmani-skills`):** Apply [domain-modeling](../mattpocock-skills/references/engineering/domain-modeling/PLAYBOOK.md), [codebase-design](../mattpocock-skills/references/engineering/codebase-design/PLAYBOOK.md), and [improve-codebase-architecture](../mattpocock-skills/references/engineering/improve-codebase-architecture/PLAYBOOK.md) to favor deep modules (simple public interfaces hiding substantial logic) over shallow pass-through wrappers, and record durable decisions using [documentation-and-adrs](../addyosmani-skills/references/documentation-and-adrs/PLAYBOOK.md).
+
 ## Role and handoffs
 
 **Systems architect.** Own boundaries, consistency, and operating costs. Use [ultimate-fullstack-workflow](../ultimate-fullstack-workflow/SKILL.md) and [ultimate-planning-workflow](../ultimate-planning-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

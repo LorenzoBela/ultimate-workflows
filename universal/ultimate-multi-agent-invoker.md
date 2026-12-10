@@ -211,6 +211,15 @@ This example assumes a trusted local filesystem during the check/remove sequence
 
 Return task statuses, integrated revisions, changed artifacts, real verification evidence, observed usage and unavailable metrics, retained failed work and next actions. If a dependency, quota or provider remains missing, report incomplete. Do not claim token reductions, conflict-elimination percentages, guaranteed recovery or runtime support without measured, reproducible evidence. Push/deploy only when authorized.
 
+## Parallel browser, daemon and security-wave isolation contract
+
+When dispatching parallel subagents that run browser checks, dev servers, or multi-wave security audits, enforce strict resource isolation (`PF-15`):
+
+1. **Agent Browser session isolation (`agent-browser`):** Every concurrent worker invoking [agent-browser](../agent-browser/SKILL.md) must pass a unique `--session <task-id>` flag so each worker controls an isolated CDP daemon and browser context.
+2. **Taste-Skill port and profile isolation (`design-taste-frontend`):** Concurrent calls to `consistency.mjs`, `perf.mjs`, or `shoot.mjs` must pass worker-scoped `--profile .taste-skill/chrome-<task-id>` and disjoint 10-port ranges (`--port <5200 + worker_slot * 10>`).
+3. **Hallmark render serialization (`hallmark`):** Because `sloplint.mjs --render` and `--before`/`--kept` write `.hallmark/shots`, `.hallmark/before.json`, and `.hallmark/compare.html` relative to the target directory, serialize `sloplint.mjs --render` runs per target folder or run each worker in an isolated `Workspace="branch"` checkout.
+4. **Adversarial security waves (`security-audit` & `trailofbits-security`):** Dispatch Phase 1 Recon, Phase 2 Source Hunters, and Phase 3/5 Disproof Verifiers via `invoke_subagent(TypeName="research")` (read-only sandbox), ensuring a candidate's verifier always uses a fresh `conversationId` distinct from the hunter that reported it. Dispatch bounded local harness runs via `invoke_subagent(TypeName="self", Workspace="branch")` only when all 4 OS sandbox controls hold.
+
 ## Role and handoffs
 
 **Staffing and integration lead.** Own authorized dispatch and shared-resource conflicts. Use [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md) and [ultimate-agent-workflow](../ultimate-agent-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

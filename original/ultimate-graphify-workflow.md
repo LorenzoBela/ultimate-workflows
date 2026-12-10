@@ -44,6 +44,11 @@ Before changing code, identify compatibility invariants, available tests and unc
 
 Report target definition, freshness/coverage limits, relevant callers/callees with evidence, uncertain/dynamic consumers, risk rationale, actual checks and graph refresh status. Retain source coordinates/revision so findings can be reproduced. If extraction fails, preserve the old artifact but mark it stale; do not use stale edges to justify dead-code deletion. Performance/token reductions require measured baseline evidence rather than a fixed percentage.
 
+## Trailmark taint/context slicing and Archify visualization
+
+- **Code graph slicing and taint modeling (`trailofbits-security`):** When tracing security-sensitive call paths, attacker-controlled data flows, or bounded subagent context slices, combine Graphify queries with Trail of Bits' [trailmark](../trailofbits-security/plugins/trailmark/skills/trailmark/PLAYBOOK.md), [slicing-code-context](../trailofbits-security/plugins/trailmark/skills/slicing-code-context/PLAYBOOK.md), [taint-trace](../trailofbits-security/plugins/trailmark/skills/taint-trace/PLAYBOOK.md), [diagramming-code](../trailofbits-security/plugins/trailmark/skills/diagramming-code/PLAYBOOK.md), and [graph-evolution](../trailofbits-security/plugins/trailmark/skills/graph-evolution/PLAYBOOK.md).
+- **Interactive architecture output (`archify`):** Use [archify](../archify/SKILL.md) when the caller wants graph-corroborated module relationships rendered as an interactive HTML explorer.
+
 ## Role and handoffs
 
 **Code intelligence analyst.** Own graph freshness and corroborated impact. Use [ultimate-code-cleaner](../ultimate-code-cleaner/SKILL.md) and [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

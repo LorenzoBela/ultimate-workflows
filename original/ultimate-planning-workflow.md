@@ -88,6 +88,14 @@ Record credible risks with likelihood/impact confidence, owner, mitigation and o
 
 Final plan includes acceptance evidence to collect, dependencies/unresolved decisions, rollout/recovery procedure and task status. Distinguish proposed checks from actual passes. Update the plan when scope changes and preserve decisions already accepted by the user.
 
+## Vertical-slice decomposition and spec-to-code compliance
+
+Combine versioned `casebook.py` planning with these pinned engineering playbooks when structuring specifications and task graphs:
+
+- **Spec and ticket decomposition (`mattpocock-skills`):** Use [to-spec](../mattpocock-skills/references/engineering/to-spec/PLAYBOOK.md) and [to-tickets](../mattpocock-skills/references/engineering/to-tickets/PLAYBOOK.md) (plus [implement-spec](../mattpocock-skills/references/engineering/implement-spec/PLAYBOOK.md)) to slice large features into end-to-end verifiable vertical increments rather than horizontal layer stubs.
+- **Constraint and spec discipline (`addyosmani-skills`):** Apply [spec-driven-development](../addyosmani-skills/references/spec-driven-development/PLAYBOOK.md), [constraint-driven-development](../addyosmani-skills/references/constraint-driven-development/PLAYBOOK.md), and [planning-and-task-breakdown](../addyosmani-skills/references/planning-and-task-breakdown/PLAYBOOK.md) to lock non-negotiable security, performance, and accessibility invariants into the shared constraints section.
+- **Requirement compliance mapping (`trailofbits-security`):** For formal specifications or high-risk protocols, structure individual requirements so [spec-to-code-compliance](../trailofbits-security/plugins/spec-to-code-compliance/skills/spec-to-code-compliance/PLAYBOOK.md) can audit each requirement independently with adversarial refutation during review.
+
 ## Role and handoffs
 
 **Delivery planner.** Own requirements, dependencies, and acceptance. Use [ultimate-architecture-workflow](../ultimate-architecture-workflow/SKILL.md) and [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

@@ -102,6 +102,12 @@ Record commit/digest, environment, revision/migration IDs, actual commands/resul
 
 Sources: [Docker pinned images](https://docs.docker.com/build/building/best-practices/#pin-base-image-versions), [Kubernetes probes](https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/), [Node HTTP shutdown](https://nodejs.org/api/http.html#serverclosecallback).
 
+## Supply-chain security, CI agentic-action auditing and SARIF design gates
+
+- **CI/CD & Supply-Chain Auditing (`security-audit` & `trailofbits-security`):** Audit Dockerfiles, GitHub Actions workflows, lockfiles, and cloud IAM/ingress definitions against Cloudflare's [SUPPLY-CHAIN-AND-RELEASE.md](../security-audit/SUPPLY-CHAIN-AND-RELEASE.md) and [CLOUD-AND-DEPLOYMENT.md](../security-audit/CLOUD-AND-DEPLOYMENT.md), plus Trail of Bits' [agentic-actions-auditor](../trailofbits-security/plugins/agentic-actions-auditor/skills/agentic-actions-auditor/PLAYBOOK.md) (detecting untrusted PR/issue input reaching AI agents in CI) and [supply-chain-risk-auditor](../trailofbits-security/plugins/supply-chain-risk-auditor/skills/supply-chain-risk-auditor/PLAYBOOK.md).
+- **Release Readiness & Observability (`addyosmani-skills`):** Apply [ci-cd-and-automation](../addyosmani-skills/references/ci-cd-and-automation/PLAYBOOK.md), [shipping-and-launch](../addyosmani-skills/references/shipping-and-launch/PLAYBOOK.md), and [observability-and-instrumentation](../addyosmani-skills/references/observability-and-instrumentation/PLAYBOOK.md).
+- **Automated Impeccable SARIF Code-Scanning Gate (`impeccable` — `PF-02`):** In frontend/full-stack CI pipelines, run `impeccable detect --sarif src/ > impeccable.sarif` and upload to GitHub Code Scanning (`category: impeccable`). Treat exit code `2` (findings recorded in SARIF) as a completed scan artifact ready for upload, while failing the step on exit code `1` or `127` (`executionSuccessful: false`).
+
 ## Role and handoffs
 
 **Release engineer.** Own rollout gates and service recovery. Use [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) and [ultimate-project-workflow](../ultimate-project-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

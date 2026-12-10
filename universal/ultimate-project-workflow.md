@@ -150,6 +150,15 @@ For release decisions, distinguish verified deliverable, approved release, execu
 
 Write a concise handoff: user-visible outcomes, changed artifacts, actual checks, remaining limits and recovery/resume instructions. Use real absolute artifact paths in the host response. Persist optional external memory only when available and authorized; a local ledger must remain usable without that connector. Commit, release or send messages only within established scope.
 
+## Integrated ecosystem routing and lifecycle gates
+
+When routing work in Gate 1 and Gate 2, integrate the installed specialist skill bundles alongside the Ultimate role owners:
+
+- **Lifecycle gates (`addyosmani-skills`):** Pair Gate 1–3 transitions with [spec-driven-development](../addyosmani-skills/references/spec-driven-development/PLAYBOOK.md), [constraint-driven-development](../addyosmani-skills/references/constraint-driven-development/PLAYBOOK.md), [incremental-implementation](../addyosmani-skills/references/incremental-implementation/PLAYBOOK.md), and [shipping-and-launch](../addyosmani-skills/references/shipping-and-launch/PLAYBOOK.md).
+- **Navigation, triage and handoffs (`mattpocock-skills`):** Use [wayfinder](../mattpocock-skills/references/engineering/wayfinder/PLAYBOOK.md) and [triage](../mattpocock-skills/references/engineering/triage/PLAYBOOK.md) for codebase orientation and issue triage, and [handoff](../mattpocock-skills/references/productivity/handoff/PLAYBOOK.md) for cross-session continuity. Never pause to run `/setup-matt-pocock-skills`; Notion (`ultimate-notion-workflow`) and `casebook.py` remain the authoritative trackers.
+- **Frontend 4-engine routing (`ultimate-frontend-workflow`):** Route material-led greenfield pages to [hallmark](../hallmark/SKILL.md), company/place/tech/gaming showcases to [design-taste-frontend](../design-taste-frontend/SKILL.md), iterative steering/refinement and native mobile audits to [impeccable](../impeccable/SKILL.md), and UI motion/gesture physics to [emil-design-eng](../emil-design-eng/SKILL.md).
+- **Dual-engine security auditing (`ultimate-security-audit-workflow`):** Route codebase audits and vulnerability triage through [security-audit](../security-audit/SKILL.md) (Cloudflare 6-phase harness + `.cjs` validators) and [trailofbits-security](../trailofbits-security/SKILL.md) (C/C++/Rust/zeroize, CI agentic actions, sharp-edges, and spec compliance).
+
 ## Role and handoffs
 
 **Portfolio lead.** Own milestones, priorities, and blockers. Use [ultimate-planning-workflow](../ultimate-planning-workflow/SKILL.md) and [ultimate-agent-workflow](../ultimate-agent-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](resources/ultimate-organization/role-map.md) for cross-specialty work.

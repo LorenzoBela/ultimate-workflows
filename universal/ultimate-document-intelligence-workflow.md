@@ -16,6 +16,15 @@ Bound archive expansion, pages, pixels, cells, memory and elapsed time. Treat fi
 
 Reconcile extracted and skipped pages/rows, report parse failures and retain restart checkpoints for large jobs. Check a born-digital page against its extracted text and an OCR table against source regions. Report uncertainty in values and structure where the source remains ambiguous.
 
+## Anthropic PDF and XLSX extraction and validation toolkits
+
+When extracting, inspecting, or validating PDFs and spreadsheets, load the installed official toolkits:
+
+- **PDF Extraction & Form Inspection ([pdf](../pdf/SKILL.md) & [FORMS.md](../pdf/FORMS.md)):** Use the scripts in `C:/Users/Lorenzo Bela/.gemini/config/skills/pdf/scripts/` (`extract_form_field_info.py`, `check_bounding_boxes.py`, `convert_pdf_to_images.py`) for form-field metadata, bounding-box verification, and page-region inspection.
+- **Spreadsheet Parsing & Formula Evaluation ([xlsx](../xlsx/SKILL.md)):**
+  - Run `python "C:/Users/Lorenzo Bela/.gemini/config/skills/xlsx/scripts/office/validate.py" <file.xlsx>` for dependency-free OOXML package and schema validation.
+  - For formula recalculation (`python "C:/Users/Lorenzo Bela/.gemini/config/skills/xlsx/scripts/recalc.py" <file.xlsx>`), first check whether LibreOffice (`soffice.exe`) is installed (`PF-12`). If `soffice` is unavailable on the host, retain static cell/formula extraction and explicitly record live formula recalculation as `unverified (soffice unavailable)`.
+
 ## Role and handoffs
 
 **Document extraction specialist.** Own oCR, table fidelity, and source provenance. Use [ultimate-document-workflow](../ultimate-document-workflow/SKILL.md) and [ultimate-research-workflow](../ultimate-research-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

@@ -60,6 +60,26 @@ Deliver changed routes/assets, behavior, actual checks and limitations. Retain p
 
 Sources: [Web Vitals](https://web.dev/articles/vitals), [WCAG 2.2](https://www.w3.org/TR/WCAG22/), [Next.js boundaries](https://nextjs.org/docs/app/getting-started/server-and-client-components).
 
+## Four-engine frontend router and anti-slop verification
+
+Select **one primary layout/token engine** per frontend task before editing so styles and conventions never collide, while composing read-only linters and motion playbooks as needed:
+
+| Task Archetype | Primary Build Engine | Composable Checkers & Motion Playbooks | Governing Artifacts & Rules |
+|---|---|---|---|
+| **1. Greenfield Marketing / Editorial / SaaS Page (Material-led)** | **[hallmark](../hallmark/SKILL.md)** (`theme.mjs deal/draw/scaffold`, `--stage hero`) | `sloplint.mjs --render --json`, `impeccable.cmd detect --sarif`, [emil-design-eng](../emil-design-eng/SKILL.md) | `tokens.css`, `base.css`, Line-1 CSS Stamp, `.hallmark/log.json`, Hallmark **16 Floor Rules** (all colors/fonts via `:root` tokens, `overflow-x: clip`, `minmax(0, 1fr)`, `:focus-visible`, `prefers-reduced-motion`, no eyebrows/tracked-caps, no single italic/colored word in headings, hero visible at `1280x800`). |
+| **2. Company / Showcase / Place / Tech / Gaming Site (1-section-per-screen or WebGL)** | **[design-taste-frontend](../design-taste-frontend/SKILL.md)** (`start.mjs deal --page <kind>`, `assets/layout/deal.mjs`, `effects.mjs`, `moments.mjs`, `photos.mjs`, `icons.mjs`) | `consistency.mjs`, `copy-lint.mjs`, `perf.mjs`, `gate.mjs` | `<html data-type>`, `<meta name="site-kind">`, `1440x900` 1-section-per-screen cadence, equal left/right edges, **WebGL/shaders strictly limited to `software`/`tech`/`gaming` (`<= 4` contexts, static mobile/reduced-motion fallback)**, zero captions under images (footer license credit only). |
+| **3. Existing App / Dashboard / Component Iteration or Token Extraction** | **[impeccable](../impeccable/SKILL.md)** (`context`, `bolder`, `quieter`, `distill`, `colorize`, `typeset`, `layout`, `animate`, `delight`, `overdrive`, `polish`, `extract`, `document`) | `impeccable.cmd detect`, [frontend-ui-engineering](../addyosmani-skills/references/frontend-ui-engineering/PLAYBOOK.md), [emil-design-eng](../emil-design-eng/SKILL.md) | `PRODUCT.md`, `DESIGN.md`, `.impeccable/config.json` (`"telemetry": false`, `DO_NOT_TRACK=1`). |
+| **4. Motion, Gestures & Choreographed UI Physics** | **[emil-design-eng](../emil-design-eng/SKILL.md)** ([animate](../emil-design-eng/references/animate/PLAYBOOK.md), [choreograph](../emil-design-eng/references/choreograph/PLAYBOOK.md), [gestures](../emil-design-eng/references/gestures/PLAYBOOK.md), [remove-animations](../emil-design-eng/references/remove-animations/PLAYBOOK.md), [pick-ui-library](../emil-design-eng/references/pick-ui-library/PLAYBOOK.md)) | [review-animations](../emil-design-eng/references/review-animations/PLAYBOOK.md), [animation-performance](../emil-design-eng/references/animation-performance/PLAYBOOK.md) | Correct enter/exit easing (`ease-out` for entrances, never slow `ease-in`), interruptible 1:1 gesture tracking, zero superfluous motion on keyboard shortcuts or repeated tooltips. |
+
+### Design System Lock Protocol (`DESIGN.md` — `PF-08`)
+- Canonical root filename is uppercase `DESIGN.md`.
+- If `.impeccable/design.json` exists alongside `DESIGN.md`, `impeccable` owns the token sidecar; if `tokens.css` carries a `/* Hallmark · ... */` line-1 stamp, `hallmark` owns it. Both engines treat `DESIGN.md` as locked brand truth and never overwrite the other's sidecar.
+
+### Deterministic Browser Verification Oracles (`PF-02`, `PF-03`, `PF-04`)
+- **Hallmark Render Check:** Run `node "C:/Users/Lorenzo Bela/.gemini/config/skills/hallmark/scripts/sloplint.mjs" <target-or-url> --render --json`. Assert `exit 0`, **`notRun == null`** (a truthy `notRun` means Puppeteer/Chrome did not execute and must be treated as **unverified/blocked**, never a pass), `0 FAIL`, and all `REFLEX` findings fixed or waived with guard evidence.
+- **Taste-Skill Render Check:** Run `node "C:/Users/Lorenzo Bela/.gemini/config/skills/design-taste-frontend/scripts/consistency.mjs" <target-or-url> --page <kind> --profile .taste-skill/chrome-consistency --port 5200`.
+- **Impeccable Detector Check:** Run `cmd /c "set DO_NOT_TRACK=1&& "C:/Users/Lorenzo Bela/.gemini/config/skills/impeccable/scripts/impeccable.cmd" detect <path-or-url>"` (exit `0` = clean, exit `2` = findings to triage, exit `1`/`127` = scanner error).
+
 ## Role and handoffs
 
 **Frontend engineer.** Own uI behavior, rendering, and performance. Use [ultimate-ux-workflow](../ultimate-ux-workflow/SKILL.md) and [ultimate-best-practices-workflow](../ultimate-best-practices-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

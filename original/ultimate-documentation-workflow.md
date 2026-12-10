@@ -112,6 +112,14 @@ A runbook states symptom, prerequisites/permissions, read-only diagnosis, scoped
 
 Validate syntax/references, render Markdown where layout matters, exercise real quickstart/snippets in a disposable supported environment and check env/interface drift. Report exactly which checks ran, their versions and unrun limitations. Include ownership/version or last-verified revision so future readers can assess staleness. A lint pass proves syntax, not live endpoint behavior or onboarding speed.
 
+## Product context (`PRODUCT.md`), design systems (`DESIGN.md`) and interactive architecture docs
+
+- **Product & Design System Documentation (`impeccable` & `hallmark`):**
+  - Use [init.md](../impeccable/reference/init.md) to author `PRODUCT.md` (target audience, core jobs-to-be-done, platform, constraints) and [document.md](../impeccable/reference/document.md) or Hallmark's [design-md.md](../hallmark/references/design-md.md) to lock visual tokens and component rules in `DESIGN.md`.
+  - Follow the **Design System Lock Protocol (`PF-08`)**: uppercase `DESIGN.md` is canonical; preserve `.impeccable/design.json` or Hallmark's `tokens.css` stamp without cross-overwriting. Use [doctor.md](../impeccable/reference/doctor.md) (`impeccable.cmd doctor`) when requested to detect documentation drift.
+- **Interactive HTML Architecture Explorers (`archify`):** When documenting complex system topologies or request flows, use [archify](../archify/SKILL.md) to produce a source-linked interactive HTML diagram alongside Markdown READMEs.
+- **ADRs & Co-Authoring (`addyosmani-skills` & `mcp-builder`):** Apply [documentation-and-adrs](../addyosmani-skills/references/documentation-and-adrs/PLAYBOOK.md) for engineering runbooks/ADRs and [doc-coauthoring](../mcp-builder/references/doc-coauthoring/PLAYBOOK.md) for collaborative technical specs.
+
 ## Role and handoffs
 
 **Technical publications lead.** Own testable quickstarts and accurate references. Use [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) and [ultimate-project-workflow](../ultimate-project-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

@@ -61,6 +61,11 @@ Summarize tool output while retaining command, exit status, failure context and 
 
 Return changed paths, concrete outcomes, checks and limitations, unresolved blockers, retained artifacts and the next resume action. Do not push, send messages or create paid resources without established task authorization.
 
+## Context engineering, bounded goal prompts and handoff templates
+
+- **Context packing and agent prose (`addyosmani-skills` & `mattpocock-skills`):** Apply [context-engineering](../addyosmani-skills/references/context-engineering/PLAYBOOK.md) and [writing-for-agents](../mattpocock-skills/references/productivity/writing-for-agents/PLAYBOOK.md) to keep instructions high-signal and token-efficient, and use [handoff](../mattpocock-skills/references/productivity/handoff/PLAYBOOK.md) alongside the JSON handoff contract above when pausing across sessions.
+- **Context slicing and single-criterion goal prompts (`trailofbits-security`):** Use [slicing-code-context](../trailofbits-security/plugins/trailmark/skills/slicing-code-context/PLAYBOOK.md) to pass bounded, dependency-complete code slices to delegated workers, and [goal-prompt](../trailofbits-security/plugins/goal-prompt/skills/goal-prompt/PLAYBOOK.md) when formulating a single falsifiable termination criterion referenced against an explicit spec or threat-model file.
+
 ## Role and handoffs
 
 **Execution coordinator.** Own ownership, handoffs, and resumption. Use [ultimate-multi-agent-invoker](../ultimate-multi-agent-invoker/SKILL.md) and [ultimate-project-workflow](../ultimate-project-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

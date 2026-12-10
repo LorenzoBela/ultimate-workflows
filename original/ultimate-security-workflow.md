@@ -60,6 +60,16 @@ Return control/threat mapping, actual results and unresolved risks without certi
 
 Sources: [OWASP CSRF](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html), [OWASP authorization](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html), [Stripe signature verification](https://docs.stripe.com/webhooks/signature).
 
+## Companion hardening checklists (`security-audit`, `trailofbits-security`, `addyosmani-skills`)
+
+Cross-check defensive implementations and negative authorization tests against these installed domain references:
+
+- **HTTP Framing, Auth & Session Boundaries:** [WEB-PROTOCOL-AND-AUTH.md](../security-audit/WEB-PROTOCOL-AND-AUTH.md) and [security-and-hardening](../addyosmani-skills/references/security-and-hardening/PLAYBOOK.md).
+- **DOM, Client Storage, postMessage & UI Redress:** [CLIENT-SIDE.md](../security-audit/CLIENT-SIDE.md).
+- **Multi-Tenant Cache, Search, Export, Backup & Deletion Isolation:** [DATA-ISOLATION-AND-LIFECYCLE.md](../security-audit/DATA-ISOLATION-AND-LIFECYCLE.md).
+- **Rate Limits, Queue/Worker Quotas & Operator-Spend Protection:** [RESOURCE-EXHAUSTION-AND-AVAILABILITY.md](../security-audit/RESOURCE-EXHAUSTION-AND-AVAILABILITY.md).
+- **Fail-Closed Defaults, Misuse Resistance & Constant-Time Crypto:** Apply Trail of Bits' [sharp-edges](../trailofbits-security/plugins/sharp-edges/skills/sharp-edges/PLAYBOOK.md), [insecure-defaults](../trailofbits-security/plugins/insecure-defaults/commands/audit.md), and [constant-time-analysis](../trailofbits-security/plugins/constant-time-analysis/skills/constant-time-analysis/PLAYBOOK.md) when reviewing secret comparisons, token verification, or configuration fallbacks.
+
 ## Role and handoffs
 
 **Application security engineer.** Own threat controls and negative authorization cases. Use [ultimate-security-audit-workflow](../ultimate-security-audit-workflow/SKILL.md) and [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

@@ -102,6 +102,20 @@ For implemented changes, run representative user journeys across the agreed view
 
 Report observed usability/accessibility defects with location, concrete user scenario and effect; distinguish normative violations from measured performance findings and optional design suggestions. Provide changed flows, checks actually run, manual/unavailable limits and unresolved recovery behavior. Preserve existing user work and useful design artifacts. Research into standards or unfamiliar platform contracts uses applicable primary sources to resolve version conflicts.
 
+## Integrated UX critique, state coverage and accessibility playbooks
+
+Complement WCAG 2.2 AA and Playwright/axe checks with these installed UX and interaction specialists:
+
+- **Impeccable UX & Edge-Case Playbooks ([impeccable](../impeccable/SKILL.md)):**
+  - Pre-code UX planning & onboarding: [shape.md](../impeccable/reference/shape.md) and [onboard.md](../impeccable/reference/onboard.md).
+  - Heuristic UX scoring & technical quality audit: [critique.md](../impeccable/reference/critique.md) ([critique-rubric.md](../impeccable/reference/critique-rubric.md)) and [audit.md](../impeccable/reference/audit.md) (or [audit.native.md](../impeccable/reference/audit.native.md) on iOS/Android).
+  - Production hardening, responsive adaptation & UX copy: [harden.md](../impeccable/reference/harden.md) (i18n, text expansion, overflow, error/offline recovery), [adapt.md](../impeccable/reference/adapt.md), and [clarify.md](../impeccable/reference/clarify.md).
+- **Hallmark 8-State Controls & Multi-Viewport Linting ([hallmark](../hallmark/SKILL.md)):**
+  - Apply [interaction-and-states.md](../hallmark/references/interaction-and-states.md) and [patterns.md](../hallmark/references/patterns.md) so interactive controls define default, hover, focus-visible, active, disabled, loading, error, and success states where applicable.
+  - Run `node "C:/Users/Lorenzo Bela/.gemini/config/skills/hallmark/scripts/sloplint.mjs" <target> --render --json` across 8 widths (`320px`–`1920px`) to catch contrast drops, missing `:focus-visible`, and horizontal overflow.
+- **Interaction Physics, Stress Testing & Accessibility Engineering ([emil-design-eng](../emil-design-eng/SKILL.md) & [addyosmani-skills](../addyosmani-skills/SKILL.md)):**
+  - Use [break-ui](../emil-design-eng/references/break-ui/PLAYBOOK.md) to stress-test interactive states, [apple-design](../emil-design-eng/references/apple-design/PLAYBOOK.md) and [mobile-native](../emil-design-eng/references/mobile-native/PLAYBOOK.md) for touch/sheet ergonomics, [review-animations](../emil-design-eng/references/review-animations/PLAYBOOK.md) for motion restraint, and [accessibility-engineering](../addyosmani-skills/references/accessibility-engineering/PLAYBOOK.md) for semantic/keyboard verification.
+
 ## Role and handoffs
 
 **User experience and accessibility specialist.** Own task flow, accessibility, and user recovery. Use [ultimate-frontend-workflow](../ultimate-frontend-workflow/SKILL.md) and [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

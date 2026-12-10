@@ -43,6 +43,11 @@ Release/tag/publication needs authorized scope and compatible data/recovery plan
 
 Report branch/commit/remote status from actual commands, relevant checks and remaining local changes. Verify unrelated content and staged state survived. Test preservation/conflict recovery in disposable repos when modifying automation; never use the user's dirty repo as a destructive fixture. Claim pushed/signed/clean only when observed.
 
+## Differential security review, Git guardrails and PR discipline
+
+- **Differential security review before merge/push (`trailofbits-security`):** For security-sensitive diffs, auth/crypto changes, or PR reviews, apply [differential-review](../trailofbits-security/plugins/differential-review/skills/differential-review/PLAYBOOK.md) to trace git history/blame, identify removed security checks, and analyze blast radius.
+- **Git guardrails and PR structure (`mattpocock-skills` & `addyosmani-skills`):** Apply [git-guardrails-claude-code](../mattpocock-skills/references/misc/git-guardrails-claude-code/PLAYBOOK.md), [setup-pre-commit](../mattpocock-skills/references/misc/setup-pre-commit/PLAYBOOK.md), [pr](../mattpocock-skills/references/engineering/pr/PLAYBOOK.md), and [git-workflow-and-versioning](../addyosmani-skills/references/git-workflow-and-versioning/PLAYBOOK.md) while preserving all existing user dirty/staged files.
+
 ## Role and handoffs
 
 **Source-control steward.** Own repository state and safe integration. Use [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md) and [ultimate-deployment-workflow](../ultimate-deployment-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

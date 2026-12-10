@@ -20,6 +20,19 @@ Use existing runners and representative fixtures. Choose seams where they preser
 
 Report exact commands, target, pass/fail/unrun checks and baseline issues. Verify what matters, such as actual side-effect counts, rather than substituting coverage percentages or matching response IDs.
 
+## Installed browser, mutation, fuzzing and schema verification runners
+
+Select the appropriate installed runner for the risk class under test and preserve raw command receipts for `casebook.py record-check`:
+
+| Verification Need | Installed Runner / Playbook | Required Isolation & Assertion Rule |
+|---|---|---|
+| **Interactive Browser E2E & Accessibility (`agent-browser` & `addyosmani-skills`)** | [agent-browser](../agent-browser/SKILL.md) (`agent-browser --session <id> open/snapshot -i/click/close`) & [browser-testing-with-devtools](../addyosmani-skills/references/browser-testing-with-devtools/PLAYBOOK.md) | Pass unique `--session <task-id>` per parallel worker (`PF-15`). A click on an obscured, disabled, or off-viewport element fails deterministically. |
+| **Multi-Width UI Layout & Refactor Wiring (`hallmark`)** | `node "C:/Users/Lorenzo Bela/.gemini/config/skills/hallmark/scripts/sloplint.mjs" <file-or-url> --render [--kept] --json` | Assert `exit 0`, **`notRun == null`** (`PF-03`), and `0 FAIL` (plus `0 FAIL kept` on refactors). Serialize per target folder. |
+| **Visual Consistency & Asset Performance (`design-taste-frontend`)** | `node "C:/Users/Lorenzo Bela/.gemini/config/skills/design-taste-frontend/scripts/consistency.mjs" <target> --page <kind> --profile .taste-skill/chrome-<id> --port <5200..5290>` & `perf.mjs` | Isolate `--profile` and `--port` across concurrent workers (`PF-04`, `PF-15`). |
+| **UI Anti-Pattern & SARIF Detection (`impeccable`)** | `cmd /c "set DO_NOT_TRACK=1&& "C:/Users/Lorenzo Bela/.gemini/config/skills/impeccable/scripts/impeccable.cmd" detect <path-or-url>"` | Exit `0` = pass; exit `2` = findings detected; exit `1`/`127` = runner error. |
+| **Property-Based, Mutation & Fuzz Testing (`trailofbits-security` & `archify`)** | [property-based-testing](../trailofbits-security/plugins/property-based-testing/skills/property-based-testing/PLAYBOOK.md), [mutation-testing](../trailofbits-security/plugins/mutation-testing/skills/mutation-testing/PLAYBOOK.md), [testing-handbook-skills](../trailofbits-security/plugins/testing-handbook-skills/skills/harness-writing/PLAYBOOK.md) (`address-sanitizer`, `libfuzzer`, `cargo-fuzz`, `atheris`), and [test-value](../archify/references/companion-skills/test-value/PLAYBOOK.md) | Use to evaluate assertion strength, parser boundaries, and equivalent/surviving mutants alongside [test-driven-development](../addyosmani-skills/references/test-driven-development/PLAYBOOK.md). |
+| **Security Audit Ledger & Findings Schema (`security-audit`)** | `node "C:/Users/Lorenzo Bela/.gemini/config/skills/security-audit/validate-coverage-ledger.cjs" <ledger.json>` & `node "C:/Users/Lorenzo Bela/.gemini/config/skills/security-audit/validate-findings.cjs" <findings.json>` | Both must exit `0` before any full security audit report is marked complete. |
+
 ## Role and handoffs
 
 **Verification engineer.** Own outcome assertions and failure coverage. Use [ultimate-review-workflow](../ultimate-review-workflow/SKILL.md) and [ultimate-debugging-workflow](../ultimate-debugging-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

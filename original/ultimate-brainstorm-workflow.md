@@ -35,6 +35,13 @@ When one uncertainty decides the outcome, design a bounded spike in an isolated 
 
 Deliver goal/constraints, evidence and unknowns, options, decision/rationale, risks, testable acceptance criteria and next implementation steps. Record an ADR when the decision has lasting architectural consequence; a short note is sufficient otherwise. Do not manufacture benchmark gains, testimonial quotes or certainty through numeric scoring.
 
+## Interview-driven alignment and ubiquitous language
+
+When requirements, domain vocabulary, or problem boundaries are underspecified:
+
+- **Grill with docs (`mattpocock-skills`):** Apply [grill-with-docs](../mattpocock-skills/references/engineering/grill-with-docs/PLAYBOOK.md) (or [grill-me](../mattpocock-skills/references/productivity/grill-me/PLAYBOOK.md) for non-code decisions) to surface hidden assumptions through focused questioning and maintain a shared **Ubiquitous Language Glossary** and ADR notes. Do not run `/setup-matt-pocock-skills`; store resulting glossary/ADR artifacts in the active project record or `<Artifact Directory Path>`.
+- **Challenge premature consensus (`addyosmani-skills`):** Apply [idea-refine](../addyosmani-skills/references/idea-refine/PLAYBOOK.md) and [doubt-driven-development](../addyosmani-skills/references/doubt-driven-development/PLAYBOOK.md) to pressure-test optimistic assumptions before committing to an implementation architecture.
+
 ## Role and handoffs
 
 **Design facilitator.** Own options and decision-changing experiments. Use [ultimate-research-workflow](../ultimate-research-workflow/SKILL.md) and [ultimate-planning-workflow](../ultimate-planning-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

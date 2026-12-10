@@ -109,6 +109,12 @@ Twin updates use scoped versions/ETags and optimistic concurrency. Commands incl
 
 Exercise cross-tenant publish/subscribe, credential expiry/revocation, duplicate/out-of-order telemetry, conflicting twins, expired/replayed commands, DB/broker outages, queue overflow and restart replay in disposable environments. Record actual persisted side effects and recovery latency against a declared budget. Staged OTA promotion requires health/error criteria, abort/recovery thresholds and compatible signed device firmware; the historical 5%/25% illustration is not a deployment policy.
 
+## Broker/RPC protocol security, formal protocol modeling and observability
+
+- **MQTT/Broker, Protobuf & Local IPC Security (`security-audit`):** Audit topic wildcard ACLs, retained-message poisoning, protobuf/CBOR framing, webhook replay, and device daemon IPC against Cloudflare's [PROTOCOLS-RPC-AND-MESSAGING.md](../security-audit/PROTOCOLS-RPC-AND-MESSAGING.md) and [DESKTOP-MOBILE-AND-LOCAL-IPC.md](../security-audit/DESKTOP-MOBILE-AND-LOCAL-IPC.md).
+- **Cryptographic Protocol Diagrams & ProVerif Modeling (`trailofbits-security`):** For mTLS provisioning, device-twin command signing, and key-rotation state machines, apply [crypto-protocol-diagram](../trailofbits-security/plugins/trailmark/skills/crypto-protocol-diagram/PLAYBOOK.md) and [mermaid-to-proverif](../trailofbits-security/plugins/trailmark/skills/mermaid-to-proverif/PLAYBOOK.md).
+- **Telemetry Observability (`addyosmani-skills`):** Apply [observability-and-instrumentation](../addyosmani-skills/references/observability-and-instrumentation/PLAYBOOK.md) for structured correlation IDs, ingest lag metrics, and redacted audit logging.
+
 ## Role and handoffs
 
 **Connected device backend engineer.** Own broker identity, telemetry, and command lifecycle. Use [ultimate-security-workflow](../ultimate-security-workflow/SKILL.md) and [ultimate-data-workflow](../ultimate-data-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

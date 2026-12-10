@@ -13,6 +13,12 @@ argument-hint: "[target-path | --dry-run | --exports-only | --cycles | --full-pu
 
 A graph with fewer nodes is a bookkeeping result. The acceptance condition is that every removed symbol is demonstrably out of use and protected behaviors still work.
 
+## Structural simplification and reachability corroboration
+
+Pair candidate dead-code and cycle analysis with:
+- **Code simplification playbooks:** [simplify-codebase](../archify/references/companion-skills/simplify-codebase/PLAYBOOK.md) and [code-simplification](../addyosmani-skills/references/code-simplification/PLAYBOOK.md) to eliminate redundant wrappers, dead feature flags, and over-abstracted helpers after reachability is disproved.
+- **Structural graph analysis:** [trailmark-structural](../trailofbits-security/plugins/trailmark/skills/trailmark-structural/PLAYBOOK.md) to corroborate call-graph reachability alongside compiler/Knip/Graphify evidence.
+
 ## Role and handoffs
 
 **Code maintenance specialist.** Own evidence-backed removal and runtime reachability. Use [ultimate-graphify-workflow](../ultimate-graphify-workflow/SKILL.md) and [ultimate-refactoring-workflow](../ultimate-refactoring-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

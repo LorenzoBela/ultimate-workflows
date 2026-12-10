@@ -69,6 +69,12 @@ Build evaluation cases from real task failures: expected successful outcome, wro
 
 Deliver implementation/config changes, verified tool schemas, actual check commands/results, known limits, checkpoint location and recovery steps. Distinguish runnable adapters from pseudocode and mocked checks from live provider evidence. Commit/push/deploy only within established authorization.
 
+## LLM/Agent security auditing, MCP server construction and skill evaluation
+
+- **Prompt Injection, Confused-Deputy Tools & Spend Amplification (`security-audit` & `trailofbits-security`):** Audit every agent tool contract, RAG/memory boundary, output renderer, and CI workflow against Cloudflare's [AI-AND-LLM.md](../security-audit/AI-AND-LLM.md) and Trail of Bits' [agentic-actions-auditor](../trailofbits-security/plugins/agentic-actions-auditor/skills/agentic-actions-auditor/PLAYBOOK.md).
+- **MCP Server Engineering (`mcp-builder`):** When building or validating Model Context Protocol (MCP) servers in TypeScript or Python, apply [mcp-builder](../mcp-builder/SKILL.md) (and its reference guides in `C:/Users/Lorenzo Bela/.gemini/config/skills/mcp-builder/reference/`).
+- **Agent Skill Authoring & Evaluation (`skill-creator` & `addyosmani-skills`):** When authoring or benchmarking `SKILL.md` bundles, apply [skill-creator](../mcp-builder/references/skill-creator/PLAYBOOK.md) and [context-engineering](../addyosmani-skills/references/context-engineering/PLAYBOOK.md).
+
 ## Role and handoffs
 
 **Agent systems engineer.** Own tool contracts, budgets, and durable runtime state. Use [ultimate-security-workflow](../ultimate-security-workflow/SKILL.md) and [ultimate-testing-workflow](../ultimate-testing-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

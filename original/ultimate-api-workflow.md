@@ -63,6 +63,11 @@ Report contract/version diff, actual commands/results, query count baseline, ide
 
 Sources: [DataLoader](https://github.com/graphql/dataloader#caching-per-request), [HTTP Problem Details](https://www.rfc-editor.org/rfc/rfc9457), [Protobuf compatibility](https://protobuf.dev/programming-guides/proto3/#updating).
 
+## Misuse-resistant API design (Sharp Edges) and protocol auditing
+
+- **Pit-of-success & footgun audit (`trailofbits-security`):** Apply [sharp-edges](../trailofbits-security/plugins/sharp-edges/skills/sharp-edges/PLAYBOOK.md) across public endpoints, SDK methods, and configuration schemas (4-phase workflow: Surface Identification $ightarrow$ Edge Case Probing $ightarrow$ Threat Modeling $ightarrow$ Validate Findings). Eliminate silent verification bypasses (e.g., empty key/token parameters defaulting to permissive mode), stringly-typed security primitives, and ignorable error return values.
+- **Interface lifecycle & protocol boundaries (`addyosmani-skills` & `security-audit`):** Apply [api-and-interface-design](../addyosmani-skills/references/api-and-interface-design/PLAYBOOK.md) and [deprecation-and-migration](../addyosmani-skills/references/deprecation-and-migration/PLAYBOOK.md) for contract evolution, and cross-check HTTP/RPC framing, cache keys, and webhook verification against Cloudflare's [WEB-PROTOCOL-AND-AUTH.md](../security-audit/WEB-PROTOCOL-AND-AUTH.md) and [PROTOCOLS-RPC-AND-MESSAGING.md](../security-audit/PROTOCOLS-RPC-AND-MESSAGING.md).
+
 ## Role and handoffs
 
 **API contract engineer.** Own compatibility, authorization, and retry semantics. Use [ultimate-database-workflow](../ultimate-database-workflow/SKILL.md) and [ultimate-fullstack-workflow](../ultimate-fullstack-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.

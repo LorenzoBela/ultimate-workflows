@@ -86,6 +86,13 @@ The scheduling example assumes transmitTelemetryData/serviceNetworkState are bou
 
 Before declaring OTA safe, run target/HIL cases for corrupted/unsigned/wrong-target images, active-partition protection, interrupted download, power loss while selecting an image, reset before health acknowledgement and successful confirmation. Confirm the exact rollback partition selected and availability after anti-rollback updates. Test brownout, stuck peripheral and watchdog starvation. Host mocks do not prove bootloader recovery, secure provisioning, thermal safety or sleep current; mark unavailable target evidence explicitly and retain that gate before production rollout.
 
+## Firmware security, cryptographic zeroization and unit verification
+
+Cross-check Phase 2–4 firmware, bootloader/OTA signature validation, and sensor/power calculations with:
+- **C/C++/Rust & Memory Safety Audits:** Cloudflare's [MEMORY-SAFETY-AND-BINARY.md](../security-audit/MEMORY-SAFETY-AND-BINARY.md) and Trail of Bits' [c-review](../trailofbits-security/plugins/c-review/skills/c-review/PLAYBOOK.md) and [rust-review](../trailofbits-security/plugins/rust-review/skills/rust-review/PLAYBOOK.md).
+- **Key Zeroization & Constant-Time Boot Verification:** [zeroize-audit](../trailofbits-security/plugins/zeroize-audit/skills/zeroize-audit/PLAYBOOK.md) and [constant-time-analysis](../trailofbits-security/plugins/constant-time-analysis/skills/constant-time-analysis/PLAYBOOK.md) to ensure OTA/flash-encryption keys are not leaked via timing side channels or dead-store elimination.
+- **Physical Unit Consistency:** [dimensional-analysis](../trailofbits-security/plugins/dimensional-analysis/skills/dimensional-analysis/PLAYBOOK.md) for ADC voltage dividers, NTC thermal cutoffs, sleep-current budgets, and watchdog timeout math.
+
 ## Role and handoffs
 
 **Device and OTA engineer.** Own update validation, boot selection, and recovery. Use [ultimate-embedded-programming-workflow](../ultimate-embedded-programming-workflow/SKILL.md) and [ultimate-iot-software-workflow](../ultimate-iot-software-workflow/SKILL.md) when they own the next decision or check, and return the result and evidence to the task owner. Use the [workflow organization](../ultimate-project-workflow/resources/ultimate-organization/role-map.md) for cross-specialty work.
