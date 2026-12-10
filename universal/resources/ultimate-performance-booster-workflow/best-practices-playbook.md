@@ -75,3 +75,36 @@ Concrete, high-leverage patterns across APIs, JSON/serialization, databases, cac
 ## 8. Build & CI
 
 - Enable persistent build/task caching (Turbo/Nx/Bun/Gradle/EAS cache), parallelize independent lint/typecheck/test jobs, and scope CI checks to affected packages in monorepos.
+
+## 9. Profiling CLI Cheat-Sheet
+
+| Layer | Command | What It Exposes |
+|---|---|---|
+| **Node / API CPU** | `node --cpu-prof app.js` | V8 `.cpuprofile` flamegraph of hot functions |
+| **HTTP Load** | `npx autocannon -c 20 -d 15 http://localhost:3000/api/hot` | Requests/sec, p50/p95/p99 latency, throughput |
+| **Web Vitals** | `npx lighthouse http://localhost:3000 --output=json --only-categories=performance` | LCP, INP/TBT, CLS, render-blocking assets |
+| **Next.js Bundle** | `ANALYZE=true npm run build` (with `@next/bundle-analyzer`) | Oversized chunks, duplicate deps, barrel leaks |
+| **Postgres Query** | `EXPLAIN (ANALYZE, BUFFERS) <query>;` | `Seq Scan`, buffer misses, sort spills, row estimates |
+| **Postgres Top Slow** | `SELECT query, calls, mean_exec_time, total_exec_time FROM pg_stat_statements ORDER BY total_exec_time DESC LIMIT 15;` | Highest total-time queries across workload |
+| **Android Frame Jank** | `adb shell dumpsys gfxinfo <pkg> framestats` | Dropped frames, 90th/95th/99th frame render times |
+| **RN Bundle** | `npx react-native-bundle-visualizer` | Heavy JS modules inflating mobile startup TTI |
+
+## 10. Drop-In Guardrail Templates
+
+- **Lighthouse CI (`lighthouserc.json`)**:
+  ```json
+  { "ci": { "assert": { "assertions": { "largest-contentful-paint": ["error", { "maxNumericValue": 2500 }], "cumulative-layout-shift": ["error", { "maxNumericValue": 0.1 }] } } } }
+  ```
+- **Bundle Budget (`package.json` with `size-limit`)**:
+  ```json
+  "size-limit": [{ "path": "dist/index.js", "limit": "150 kB" }]
+  ```
+- **Postgres Slow-Query Logging**:
+  ```sql
+  ALTER DATABASE app SET log_min_duration_statement = '200ms';
+  ```
+- **Repeatable Bench Gate**:
+  ```bash
+  python resources/perf_ledger.py bench --cmd "<cmd>" --warmup 3 --runs 10 --out after.json
+  python resources/perf_ledger.py compare --before baseline.json --after after.json --min-gain-pct 5.0
+  ```

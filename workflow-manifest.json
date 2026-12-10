@@ -185,8 +185,9 @@
     },
     "ultimate-performance-booster-workflow": {
       "files": {
-        "SKILL.md": "4b987cd9506276df1a4310167bbe8389acd5dcde8f44d2ecde9b701b794e761a",
-        "resources/ultimate-performance-booster-workflow/best-practices-playbook.md": "0c647971fe3e0aecda7437b43dae1b8814d4dfb0bd8b8c07f259fd672fd17c9a",
+        "SKILL.md": "55639df08611276d4ecc0d8d85cd8bf0e40fb12992b532c351fbb477a66aa523",
+        "resources/ultimate-performance-booster-workflow/best-practices-playbook.md": "ec480af690540be7e29da5c5b1d0cb5240a035c6cb0b8141095d0f7e8700c3a3",
+        "resources/ultimate-performance-booster-workflow/perf_ledger.py": "95e0b1811524e17deae8ffc9929d1f7a9242de2298ac9137b6464942724ddbd4",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },

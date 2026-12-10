@@ -29,7 +29,7 @@ Default experiment bounds: **3 optimization attempts per chokepoint** under exis
 Before editing any code:
 1. **Lock the target and primary metric**: name the exact route, screen, query, job, or build step and its concrete budget (e.g., p50/p95/p99 latency, FPS/frame-time distribution, LCP/INP/CLS/TTI, JS/CSS gzipped bundle bytes, RSS/heap retained bytes, SQL execution time + buffer hits, throughput req/s).
 2. **Record environment fingerprint**: OS, CPU/device class, runtime/framework/DB versions, build mode (`production` / release build unless explicitly optimizing dev/CI speed), dataset scale, and warm vs. cold cache state.
-3. **Capture a repeatable baseline**: run a deterministic benchmark or profiler command with warmup + multiple iterations (report median/p95 and variance, not a single lucky run). If no harness exists, write the smallest reusable benchmark script outside production code paths.
+3. **Capture a repeatable baseline**: run a deterministic benchmark or profiler command with **>= 3 warmup runs** and **>= 10 measured iterations** (report `p50`/`p95`/`p99` + `stddev`, never a single lucky run). Use [perf_ledger.py](resources/ultimate-performance-booster-workflow/perf_ledger.py) (`bench` and `compare`) to record JSON baselines and auto-check gains against the **>= 5% and > 1σ noise-floor** threshold. If no harness exists, write the smallest reusable benchmark script outside production code paths.
 
 ## 2. Profile and rank chokepoints
 
