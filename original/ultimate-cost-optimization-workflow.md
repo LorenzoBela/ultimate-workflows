@@ -1,41 +1,57 @@
 ---
 name: ultimate-cost-optimization-workflow
-description: Audit and reduce cloud, database, bandwidth/egress, serverless, and LLM API costs without degrading reliability, security, or user-facing latency. Triggers on "cost optimization", "finops", "reduce bill", "cut egress", "token cost", or "/ultimate-cost-optimization-workflow".
+description: Audit and reduce cloud, database, bandwidth/egress, serverless, CI, and LLM API costs using FinOps Foundation principles (Inform, Optimize, Operate), unit-economics attribution, and SLO-preserving guardrails. Triggers on "cost optimization", "finops", "reduce bill", "cut egress", "token cost", or "/ultimate-cost-optimization-workflow".
 argument-hint: "[vercel | supabase | cloud | llm | egress | audit]"
 ---
 
-Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve reliability, security controls, and user-facing SLOs.
+Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Never degrade security controls, auth/RLS, data durability, or user-facing SLOs to save money.
 
 # Cost optimization (FinOps) workflow
 
-Measure real spend drivers first, eliminate waste with high-leverage levers, and verify both cost reduction and zero SLO regression.
+Measure real spend drivers first, apply high-leverage architectural/config levers one at a time, and prove both cost reduction and zero SLO regression.
 
-## 1. Baseline spend & unit economics
+## Choose the depth
 
-Capture actual billing/usage data before optimizing:
-- Break down monthly spend by **compute/invocations**, **egress/bandwidth**, **database/storage**, **third-party APIs**, and **LLM tokens**.
-- Identify unit cost (e.g., cost per 1k requests, per active user, per 1k agent runs) and rank the top 2–3 line items driving >= 70% of the bill.
+- **Targeted leak fix** (egress spike, runaway serverless invocations, bloated LLM token bill): isolate the top offending route/query/prompt, apply the minimal fix, and verify projected unit-cost drop with zero regression.
+- **Full FinOps audit** (monthly cloud/SaaS bill review): follow **Inform -> Optimize -> Operate** across compute, egress, database, LLM/AI, and CI, and install automated spend/usage guardrails.
 
-## 2. High-leverage cost levers by layer
+## 1. Inform — baseline spend & unit economics
 
-| Layer | Common Waste | Concrete Fix |
+Never optimize blind; capture actual billing/usage receipts first:
+1. Break down monthly spend by category: **Compute/Serverless**, **Egress/Bandwidth**, **Database/Storage**, **LLM/AI Tokens**, **Third-Party APIs**, and **CI/Build**.
+2. Compute **unit economics** so growth isn't confused with waste:
+   - `$/1k API requests`, `$/MAU`, `$/GB egress`, `$/1k LLM runs`, `$/CI merge`.
+3. Apply Pareto 80/20: rank the top 2–3 line items driving `>= 70%` of total spend and ignore pennies.
+
+## 2. Optimize — high-leverage cost levers by layer
+
+| Layer | Common Spend Leaks | Concrete High-Leverage Fix |
 |---|---|---|
-| **Serverless / Edge** | Polling loops, uncached dynamic SSR, oversized memory/duration, cold-start loops | Add CDN/ISR/`Cache-Control` caching, replace polling with webhooks/SSE, right-size function memory & timeouts |
-| **Egress / Bandwidth** | Uncompressed JSON, `SELECT *` over-fetching, unoptimized images, hot-linked blobs | Enable `br`/`gzip`, project exact fields, serve WebP/AVIF via CDN with long `Cache-Control`, move static assets to object storage + CDN |
-| **Database (Supabase / Postgres)** | Idle oversized instances, unindexed full-table scans burning CPU/IOPS, bloated logs/audit tables | Fix top slow queries (`pg_stat_statements`), archive/TTL old log tables, use connection pooling, right-size compute tier |
-| **LLM / AI APIs** | Frontier model used for trivial routing/extraction, uncached repeated system prompts, bloated context | Route simple tasks to fast/cheap models, enable prompt caching, trim/summarize context, cap max output tokens & retry budgets |
-| **CI / Build** | Full rebuilds on every commit, uncached `node_modules`/Docker layers, redundant matrix jobs | Enable remote build cache, scope CI to affected packages, cancel superseded PR runs |
+| **Serverless / Edge (Vercel / Lambda)** | Short-interval client polling, uncached dynamic SSR, oversized memory/timeout, redundant middleware on static assets | Add CDN/ISR/`Cache-Control: s-maxage, stale-while-revalidate`, replace polling with SSE/webhooks, exclude static paths from middleware matcher, right-size memory |
+| **Egress / Bandwidth** | Uncompressed JSON, `SELECT *` over-fetching, unoptimized PNG/JPEG uploads, hot-linked blobs, missing `ETag`/304 | Enforce `br`/`gzip`, project exact columns, serve AVIF/WebP via CDN with immutable `Cache-Control`, move large files to object storage + CDN |
+| **Database (Supabase / Postgres)** | Full-table `Seq Scan` burning CPU/IOPS, unpruned audit/telemetry tables, idle oversized compute, unpooled connections | Fix top queries via `pg_stat_statements` + indexes, partition/TTL old logs, use PgBouncer/Supavisor pooling, right-size compute tier |
+| **LLM / AI APIs** | Frontier model used for classification/routing/extraction, uncached repeated system prompts, unbounded chat history, retry storms | Tiered model routing (small/fast model for simple tasks), enable prompt caching, compact/summarize context, use Batch API for async jobs, cap `max_tokens` and retry budgets |
+| **CI / Build** | Full monorepo rebuilds on every push, uncached `node_modules`/Docker/Gradle layers, parallel duplicate PR runs | Enable remote build cache (Turbo/Nx/EAS), scope CI to affected packages, enable `concurrency: cancel-in-progress: true` |
 
-## 3. Apply & verify (cost + latency guard)
+## 3. Apply & verify (SLO-preservation gate)
 
-1. Apply one cost lever at a time with an explicit **Before vs. After** estimate and rollback plan.
-2. Verify latency, error rates, and tests stay within SLO — never trade away correctness or auth/rate-limit safety for savings.
-3. Add hard spend/usage guardrails (billing alerts, rate limits, LLM token/step budgets, storage retention TTLs).
+For each optimization lever:
+1. Record **Baseline Cost/Usage -> Change -> Projected Savings -> Rollback**.
+2. Apply one lever at a time and verify:
+   - Lint, typecheck, and test suite pass.
+   - Latency (`p95`), error rate, and cache-invalidation correctness stay within SLO.
+   - **Safety floor**: never disable auth/RLS, rate limiting, backups, or input validation to trim compute.
+
+## 4. Operate — automated spend guardrails
+
+Prevent regressions from creeping back next month:
+- Configure billing anomaly & budget alerts at **50% / 80% / 100%** of monthly forecast.
+- Enforce hard runtime caps: API rate limits, LLM per-user/per-request token & step budgets, DB statement timeouts, and log/storage retention TTLs.
 
 ## Role and handoffs
 
-**FinOps engineer.** Own spend attribution, waste elimination, and budget guardrails. Hand off query/runtime tuning to [ultimate-performance-booster-workflow](../ultimate-performance-booster-workflow/SKILL.md), caching design to [ultimate-caching-workflow](../ultimate-caching-workflow/SKILL.md), and alerting to [ultimate-observability-workflow](../ultimate-observability-workflow/SKILL.md).
+**FinOps engineer.** Own spend attribution, waste elimination, and budget guardrails. Hand off deep query/runtime profiling to [ultimate-performance-booster-workflow](../ultimate-performance-booster-workflow/SKILL.md), cache invalidation design to [ultimate-caching-workflow](../ultimate-caching-workflow/SKILL.md), and budget/anomaly alerting to [ultimate-observability-workflow](../ultimate-observability-workflow/SKILL.md).
 
 ## Representative acceptance case
 
-Audit a spiking Supabase + Vercel bill: attribute 80% of egress to an uncached polling endpoint returning full rows, switch to projected fields + `stale-while-revalidate` caching, prove zero functional regression, and verify projected egress drops > 70%.
+Audit a spiking Supabase + Vercel bill: attribute 78% of egress to an uncached 5-second polling endpoint returning `SELECT *`, switch to projected fields + `ETag`/304 + `stale-while-revalidate`, verify zero functional/latency regression, and confirm projected egress drops > 75%.

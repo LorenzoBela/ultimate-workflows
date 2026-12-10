@@ -59,7 +59,7 @@
     },
     "ultimate-cost-optimization-workflow": {
       "files": {
-        "SKILL.md": "b0da44b4b9b41e284c7ba2dfe20dcd723497a21cbae7da81dfcaace3b22d3c13",
+        "SKILL.md": "53d736c3a8c8b45ae751de1e03d157d96a077aefd0d22a8d5d039cfacdd39fe7",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
@@ -86,7 +86,7 @@
     },
     "ultimate-dependency-upgrade-workflow": {
       "files": {
-        "SKILL.md": "9ad82c3ba1534dc41b0a61ead30fa7b26e0e44568e0ecf06822f7b7e92882b26",
+        "SKILL.md": "3f8af127f39a1d7324915f48efb4e21469bece0762234866825944b4f225d11a",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
@@ -152,7 +152,7 @@
     },
     "ultimate-incident-response-workflow": {
       "files": {
-        "SKILL.md": "558be55ad9f078f99d5e4bfdf74fa6f271facc53868aa5d3eae6d71f8dd3282c",
+        "SKILL.md": "90ea48b2cad9caecd6ecc2dc81d21b9bae68ed1aa5acaecc83d5d7c5425ed356",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
@@ -170,13 +170,13 @@
     },
     "ultimate-migration-workflow": {
       "files": {
-        "SKILL.md": "2ac24727dee6913c288956514cbc03c1926199816893123f96d2db51b0273a0b",
+        "SKILL.md": "5aacccf1101b48b287c454c9290fc6d34190f33d3429005e199b75930d51965b",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
     "ultimate-mobile-workflow": {
       "files": {
-        "SKILL.md": "4e1c7b9eb4d42666afc233e016d5e0ac000bf5ba5dea356a078b46dd7d744df2",
+        "SKILL.md": "9149c9c5ab68bab3ecd10e1dd9d7af854fe17eb42187fd6f04cdcfe64834e660",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },
@@ -215,7 +215,7 @@
     },
     "ultimate-observability-workflow": {
       "files": {
-        "SKILL.md": "2cd06ff8d9c9db54f1c99aa0e8c27e97fafaa54b18938a8addf2cdd49bc0c97d",
+        "SKILL.md": "f91c28a95c9e16d3019474d9636a29f3839412fffee53f9193ab04ea9e80360e",
         "resources/ultimate-shared/execution-contract.md": "a1811701e6e683b7bf15fcaa6ed0e928e508316817117216f3d45e49251d6b82"
       }
     },

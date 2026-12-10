@@ -1,50 +1,73 @@
 ---
 name: ultimate-mobile-workflow
-description: End-to-end mobile engineering workflow for Expo, React Native, Android, and iOS covering offline-first sync, EAS builds and OTA updates, native permissions, deep linking, push notifications, and store release gates. Triggers on "mobile workflow", "expo release", "offline sync", "eas build", "mobile app", or "/ultimate-mobile-workflow".
+description: End-to-end mobile engineering workflow for Expo, React Native, Android, and iOS covering Continuous Native Generation (CNG), offline-first SQLite/mutation-queue sync, 60/120fps UI/gesture performance, native permissions, deep linking, push notifications, EAS builds, safe OTA updates, and store release gates. Triggers on "mobile workflow", "expo release", "offline sync", "eas build", "mobile app", or "/ultimate-mobile-workflow".
 argument-hint: "[screen | offline-sync | eas-build | ota | release]"
 ---
 
-Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve established authorization and platform store policies.
+Apply the [shared execution and evidence contract](resources/ultimate-shared/execution-contract.md) when coordinating tools, state, verification or recovery. Preserve established authorization, user privacy, and Apple App Store / Google Play policies.
 
 # Mobile engineering workflow
 
-Build resilient, offline-capable, 60fps mobile apps with reproducible native builds, safe OTA updates, and zero-surprise store releases.
+Build resilient, offline-capable, 60/120fps mobile applications with reproducible native builds, safe OTA updates, and zero-surprise store releases.
 
-## 1. Lock SDK & native baseline
+## Choose the depth
 
-Before touching mobile code:
-1. Read exact `expo`, `react-native`, and native dependency versions from `package.json` and `app.json`/`app.config.*`.
-2. Verify whether Continuous Native Generation (CNG) is used (no manual edits to generated `ios/`/`android/` folders; configure via config plugins).
-3. Use `npx expo install <pkg>` (or `bunx`) so native module versions match the installed SDK; run `npx expo-doctor` to catch mismatches early.
+- **Feature / screen pass**: verify SDK compatibility, build with Expo Router + safe-area/keyboard/a11y hygiene, test offline/slow-network states, and pass `tsc --noEmit` + `expo lint` + `expo-doctor`.
+- **Full release / native change**: audit CNG config plugins, offline sync durability, native permissions & store privacy disclosures, EAS build profiles, `runtimeVersion` OTA compatibility, and real-device smoke tests before store submission.
 
-## 2. Offline-first & field reliability
+## 1. Lock SDK, CNG & dependency baseline
 
-For field/mobile apps operating on spotty networks:
-- Persist critical state locally (SQLite / MMKV / AsyncStorage) with schema versioning.
-- Queue mutations offline with idempotency keys, exponential backoff retries, conflict resolution rules (last-write-wins vs. server-merge), and clear UI sync-status indicators.
-- Never block app startup on a network request; render cached state immediately and hydrate in the background.
+Before writing any Expo or React Native code:
+1. Read exact `expo`, `react-native`, and native module versions from `package.json` and `app.json` / `app.config.*`.
+2. **Never trust stale training data for Expo APIs**: verify breaking changes against the exact installed SDK docs (`https://docs.expo.dev/versions/v<major>.0.0/`).
+3. **Continuous Native Generation (CNG)**: If `ios/` and `android/` are generated (not committed), never edit them by hand — configure all native behavior via `app.json` / `app.config.*` and config plugins.
+4. **Package installation rule**: Always use `npx expo install <pkg>` (or `bunx expo install`) instead of bare `npm`/`bun add` so native versions match the SDK. Run `npx expo-doctor` before and after dependency changes.
 
-## 3. Navigation, permissions & device UX
+## 2. Offline-first & field reliability architecture
 
-- Use Expo Router (`src/app/`) with typed routes and verified deep-link schemes (`intentFilters` / `associatedDomains`).
-- Request native permissions (camera, location, notifications, background GPS) just-in-time with clear rationale and graceful fallback when denied.
-- Respect safe areas, keyboard avoidance, touch targets (`>= 44x44pt`), and accessibility labels.
+For mobile/field apps operating on intermittent or zero connectivity:
 
-## 4. Performance & battery hygiene
+| Concern | Industry-Standard Pattern | Concrete Rule |
+|---|---|---|
+| **Local persistence** | `expo-sqlite` (structured relational data) or MMKV (fast sync KV) | Version local schemas with forward migrations; never block first paint on network calls |
+| **Mutation queue (Outbox)** | Durable local queue table (`id`, `idempotency_key`, `payload`, `attempts`, `next_retry_at`, `status`) | Generate client UUID `idempotency_key` before enqueueing; server must deduplicate on it |
+| **Retry & backoff** | Exponential backoff with jitter (`min(base * 2^n, cap) + rand`) | Pause retries when offline (`NetInfo`); resume automatically on reconnect & foreground |
+| **Conflict resolution** | Explicit per-entity policy (server-wins, client-wins, field-merge, or `updated_at`/version check) | Surface unresolved conflicts clearly in UI; never silently drop field-captured user data |
+| **Media / photo uploads** | Compress/resize locally first (`expo-image-manipulator`), upload via resumable/signed URL | Persist local file URI until server confirms upload; clean up temp files after sync |
 
-- Virtualize lists (`FlashList` / tuned `FlatList`), keep animations on the UI thread (`react-native-reanimated`), use `expo-image` for caching/downscaling, and clean up GPS/Bluetooth/socket listeners on unmount.
-- For deep frame-drop or TTI tuning, hand off to [ultimate-performance-booster-workflow](../ultimate-performance-booster-workflow/SKILL.md).
+## 3. Navigation, deep links, permissions & mobile UX
 
-## 5. EAS builds, OTA updates & release gates
+- **Routing**: Use Expo Router (`src/app/`) with typed routes; keep non-route code (`components/`, `hooks/`, `lib/`) outside `src/app/`.
+- **Deep linking**: Configure Universal Links (`associatedDomains`) and Android App Links (`intentFilters` with `autoVerify: true`), and test cold-start + warm-start link handling.
+- **Permissions**: Request camera, location (foreground vs. background), Bluetooth, and notifications **just-in-time** with a clear in-app rationale first. Handle `denied` and `blocked` states gracefully with a direct link to OS Settings (`Linking.openSettings()`).
+- **Mobile UX floor**: Respect `SafeAreaView`/insets, `KeyboardAvoidingView`, minimum `44x44pt` / `48x48dp` touch targets, `accessibilityLabel`/`accessibilityRole`, and reduced-motion preferences.
 
-- **Development builds** (`eas build --profile development`): required whenever native code/plugins change.
-- **OTA updates** (`eas update`): JS/asset-only changes matching the active `runtimeVersion`; never ship native-API-dependent JS to an older binary.
-- **Pre-release gate**: run `npx tsc --noEmit`, `npx expo lint`, `npx expo-doctor`, verify production env vars/secrets, test on a real device (cold start, offline toggle, background/foreground resume), then promote via `eas build --profile production` and `eas submit`.
+## 4. Performance, memory & battery hygiene
+
+- **Lists**: Use `FlashList` (or tuned `FlatList` with `keyExtractor` and memoized rows); zero inline anonymous render closures.
+- **60/120fps animations & gestures**: Run on the UI thread via `react-native-reanimated` worklets and `react-native-gesture-handler`; never drive animations from JS `setState`.
+- **Images & memory**: Use `expo-image` with disk/memory caching and downscaled dimensions; unsubscribe GPS, WebSocket, and native event listeners on unmount/background to prevent battery drain and leaks.
+- For deep profiling (Hermes TTI, `dumpsys gfxinfo`, bundle visualizer), hand off to [ultimate-performance-booster-workflow](../ultimate-performance-booster-workflow/SKILL.md).
+
+## 5. EAS builds, OTA updates & store release gates
+
+- **Build profiles (`eas.json`)**:
+  - `development`: dev client with native debugging (required whenever native code/plugins change).
+  - `preview`: internal distribution (APK / TestFlight) matching production env shape.
+  - `production`: signed AAB / IPA with `autoIncrement` build numbers and production secrets.
+- **Safe OTA (`eas update`)**:
+  - Lock `runtimeVersion` using `{ "policy": "appVersion" }` or `"fingerprint"` so JS bundles never load on an incompatible native binary.
+  - Only ship JS/asset changes via OTA; any native plugin, permission, or SDK bump requires a new store binary build.
+- **Pre-release gate (all mandatory)**:
+  1. `npx tsc --noEmit` (zero type errors)
+  2. `npx expo lint` (zero lint errors)
+  3. `npx expo-doctor` (zero config/version conflicts)
+  4. Real-device smoke test: cold start, airplane-mode toggle, offline queue sync, background/foreground resume, permission denial path.
 
 ## Role and handoffs
 
-**Mobile engineer.** Own Expo/RN/native architecture, offline sync, and EAS release hygiene. Route profiling to [ultimate-performance-booster-workflow](../ultimate-performance-booster-workflow/SKILL.md), backend contracts to [ultimate-api-workflow](../ultimate-api-workflow/SKILL.md), and crashes to [ultimate-debugging-workflow](../ultimate-debugging-workflow/SKILL.md).
+**Mobile engineer.** Own Expo/RN/native architecture, offline sync, and EAS release hygiene. Route frame/TTI profiling to [ultimate-performance-booster-workflow](../ultimate-performance-booster-workflow/SKILL.md), backend API contracts to [ultimate-api-workflow](../ultimate-api-workflow/SKILL.md), native crashes to [ultimate-debugging-workflow](../ultimate-debugging-workflow/SKILL.md), and store/security audits to [ultimate-security-workflow](../ultimate-security-workflow/SKILL.md).
 
 ## Representative acceptance case
 
-Add an offline-capable field form: persist drafts locally, queue submissions with idempotency keys while airplane mode is on, verify automatic sync on reconnect without duplicates, and pass `tsc --noEmit`, `expo lint`, and `expo-doctor`.
+Implement an offline-capable field capture screen: save drafts to local SQLite, enqueue submissions with UUID idempotency keys while offline, verify automatic deduplicated sync on reconnect, confirm `FlashList` scrolls without jank, and pass `tsc --noEmit`, `expo lint`, and `expo-doctor`.
